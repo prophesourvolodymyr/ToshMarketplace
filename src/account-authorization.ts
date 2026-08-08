@@ -4,7 +4,7 @@ import type { MarketplaceStore } from "./storage";
 
 export interface ToshAccountIdentity {
   accountID: ID;
-  publisherID: ID;
+  publisherID?: ID;
 }
 
 export interface ToshAccountService {

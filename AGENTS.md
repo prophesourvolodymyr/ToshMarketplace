@@ -25,7 +25,7 @@ When opening this project, determine which state the project is in:
 ### State C: Has `features/`, `CYCLES.md`, active feature docs
 1. Read `features/DOCKS.md`, `CYCLES.md`, active feature's DOCKS.md + dependencies.
 2. Ask user: "Continue Cycle N for FXX?" or "Start next feature?"
-3. If starting: run AUDIT. If continuing: pick up from last verified phase.
+3. If starting: run AUDIT. If continuing: pick up from the last human-reviewed phase.
 
 ### State D: Existing codebase with old/missing documentation — needs conversion
 1. Run Project Conversion Protocol (P07).
@@ -55,7 +55,7 @@ Project/
 ├── features/              ← finalized, approved features — ready to build
 │   ├── DOCKS.md           ← root index of every feature
 │   ├── F01-name/          ← feature folder (promoted from genesis when solid)
-│   │   ├── DOCKS.md       ← comprehensive spec — what it is, what it owns, verification
+│   │   ├── DOCKS.md       ← comprehensive spec — what it is, what it owns, implementation context
 │   │   ├── F01-AUDIT.md   ← optional, pre-build audit output
 │   │   ├── F01-A-sub/     ← sub-feature (alphabetical nesting)
 │   │   │   ├── DOCKS.md   ← every sub-feature gets its own DOCKS.md
@@ -94,7 +94,7 @@ genesis/FXX-raw/DOCKS.md   ← Stage 1: Raw incubation. Same DOCKS.md structure.
 features/FXX-name/DOCKS.md ← Stage 2: Promoted. Solid, approved, ready to build.
     │
     ▼
-features/_archive/FXX/     ← Stage 3: Built, verified, done. Reference only.
+features/_archive/FXX/     ← Stage 3: Built, human-reviewed, done. Reference only.
 ```
 
 **Key rule:** User can create raw features in `genesis/` without committing to building them. A raw feature is explored and upgraded until it's solid enough to promote to `features/`. Promotion happens manually — user says "move FXX to features/."
@@ -118,7 +118,6 @@ Every DOCKS.md — feature, sub-feature, or sub-sub-feature — must be **compre
 - How it behaves in **every** state
 - **Every** animation, transition, edge case
 - What it depends on and what depends on it
-- How to verify it works
 
 If the feature has 8 states, all 8 must be documented. If it has 12 animation configurations, all 12 must be listed. Write every nuance. Write every small thing. Brevity is the enemy of correct implementation.
 
@@ -155,12 +154,12 @@ Parent DOCKS.md files summarize the system and link to child docs. Child and sub
 
 ### Documentation Is Not a Todo List
 
-DOCKS.md contains requirements, decisions, behavior, architecture, and verification evidence. It must not contain a second actionable todo list.
+DOCKS.md contains requirements, decisions, behavior, architecture, and implementation context. It must not contain project todos, completion checklists, verification evidence, screenshots, logs, or device-review records.
 
 - All project todos live only in `CYCLES.md`
 - Do not add `[ ]` task checkboxes to DOCKS.md, prompts, audits, or other feature docs
-- DOCKS.md may describe verification requirements as prose, tables, or test scenarios
-- After testing, write the result as evidence in DOCKS.md and mark the matching todo `[x]` only in CYCLES.md
+- DOCKS.md may describe expected behavior, states, edge cases, and decisions, but never tracks whether implementation passed
+- Any follow-up task belongs in `CYCLES.md`; the final response lists every implemented item for human review
 - Open questions may be written as a documented list, but actionable follow-up belongs in CYCLES.md
 
 ### Feature Folder Rules
@@ -201,19 +200,13 @@ Component diagram or view hierarchy. Every piece.
 - `path/File.ext` — what it does
 
 ## Dependencies
-- FXX-A — must be verified before this starts (check evidence)
+- FXX-A — must be implemented and human-reviewed before this starts; track the work in `CYCLES.md`
 
 ## Reference
 - `genesis/REFERENCE/` — check for repos, images, or links related to this feature
 - AI must read REFERENCE/ before building — copy patterns or learn and build your own
 - If user marks a reference as **direct**, copy the relevant open-source code/structure when its license permits and preserve attribution
 
-## Verification
-Describe the required test scenarios and evidence format. Do not create todo checkboxes here.
-
-| Test Scenario | Expected Result | Evidence |
-|---|---|---|
-| [scenario] | [expected behavior] | [pending / evidence summary] |
 ```
 
 ---
@@ -231,14 +224,14 @@ F01 → F02 → F03 → F04 → F05 → F06 → F07 → F08
 ```
 Later features branch into parallelizable groups that don't block each other. But the core chain (F01→...→F08) is sequential — each feature depends on the ones before it.
 
-You cannot start a feature until the ones it depends on pass verification.
+You cannot start a feature until the ones it depends on are implemented and human-reviewed.
 
 ### When Features CAN Run in Parallel
 
 **Two features can be built simultaneously if:**
 1. Neither feature appears in the other's `Dependencies` section
 2. They don't share files that would cause merge conflicts
-3. Both dependencies (if any) are already verified
+3. Both dependencies (if any) are already implemented and human-reviewed
 
 **AI must check this BEFORE building.** Read each feature's DOCKS.md → `Dependencies` section. If F03 lists no dependency on F02, and F02 doesn't list F03, they can be built in the same cycle by different agents or sessions.
 
@@ -258,13 +251,13 @@ Before generating prompts, AI checks whether two or more small features can be c
 
 **Bundle features only when:**
 1. Every included feature is independent of the others
-2. All dependencies are already verified
+2. All dependencies are already implemented and human-reviewed
 3. They do not share files that would cause conflicts
-4. Each feature can still be built, tested, verified, and marked complete separately
+4. Each feature can still be built, handed to the human, and marked implemented separately
 5. Their combined scope fits within the 250-550k context budget
 
 AI proposes the bundle to the user:
-> "F04 and F05 are small and independent. I can complete both in one ~350k session instead of creating two small prompts. Each will still be tested and verified separately. Want to bundle them?"
+> "F04 and F05 are small and independent. I can complete both in one ~350k session instead of creating two small prompts. Each will still be implemented and handed to you for review separately. Want to bundle them?"
 
 Never bundle a feature merely because it is small when it needs unfinished work from another feature.
 
@@ -275,17 +268,16 @@ Every visual or functional piece of the project has a DOCKS.md. This document de
 - **States**: all visual states the component can be in
 - **Animations**: exact spring parameters
 - **Files**: every file to create/modify
-- **Verification**: checklist of testable items on target device
 
 Code follows the doc. If something isn't in the DOCKS.md, it doesn't get built.
 
-### Build → Test → Connect (Step by Step)
+### Build → Check → Human Review → Connect (Step by Step)
 ```
-DOCKS.md  →  VISUAL PLAN (suggested)  →  AUDIT  →  BUILD  →  DEPLOY  →  TEST  →  VERIFIED
-                                                         │
-                                              ┌──────────┘
-                                              ▼
-                                         CONNECT to next feature
+DOCKS.md  →  VISUAL PLAN (suggested)  →  AUDIT  →  BUILD  →  CHECKS  →  HUMAN REVIEW
+                                                                      │
+                                                           ┌──────────┘
+                                                           ▼
+                                                      CONNECT to next feature
 ```
 
 **Phase 1 — Paper and visual direction.** Write the DOCKS.md draft for the feature. Define exactly what gets built, what files, what it depends on. For visible work, explain the visual-planning option and its value; create a mockup only if the user chooses it. Capture approved visual decisions in DOCKS.md. No production code.
@@ -294,34 +286,34 @@ DOCKS.md  →  VISUAL PLAN (suggested)  →  AUDIT  →  BUILD  →  DEPLOY  →
 
 **Phase 3 — Build in isolation.** Write only the code for this one feature. Don't add things that belong to other features. Keep it self-contained.
 
-**Phase 4 — Deploy and test.** Build, install on device, and check it works. Every documented verification requirement must pass. Nothing ships untested.
+**Phase 4 — Check the implementation.** Run the relevant available build, test, typecheck, or lint checks and resolve failures. These are engineering checks, not completion verification. Do not create screenshots, recordings, device evidence, logs, or any other proof package.
 
-**Phase 5 — Verify, then connect.** Only after the feature passes on device, connect it to the next feature. Connecting two broken pieces doesn't fix either one. Connect two verified pieces and you get a verified system.
+**Phase 5 — Hand off to the human, then connect.** List every implemented feature, sub-feature, and task separately in the final response and state that each is ready for human verification. The human is the final verifier for every feature. Only after human review should dependent work connect. Connecting two unreviewed pieces doesn't fix either one.
 
-### Verification Requires Evidence — NO BLIND CHECKBOXES
-A checkbox is NOT complete until the AI reports:
-- **What was tested** (exact test case)
-- **How it was tested** (device, OS version, steps taken)
-- **What the result was** (screenshots, logs, behavior observed)
+### Human Verification Is Mandatory — CRITICAL SYSTEM RULE
+The human is the real verifier for every feature the AI implements. AI checks can catch obvious failures, but they do not constitute completion or human approval.
 
-Format:
-```
-[x] F01-A — verified on iPhone 14 / iOS 17: built .deb, installed,
-     feature appears on screen, tap triggers animation, no crash,
-     works in airplane mode, works with empty data.
-```
+At the end of every implementation session, the AI must:
+- List every implemented feature, sub-feature, and meaningful task separately
+- State what changed and that each item is ready for human verification
+- State any known limitation or unresolved decision plainly
+- Mark implementation todos only in `CYCLES.md`
 
-**Re-Verify Dependencies:** Before starting any feature or sub-feature, re-read the dependency's verification evidence. If evidence is missing, vague ("seems to work"), or from an outdated build — AI MUST re-verify before continuing. Never build on a broken foundation.
+The AI must not claim that a human verified the work. Screenshots, screen recordings, device or OS evidence, logs, and completion evidence packages are not required. DOCKS.md never receives implementation todos, completion checklists, or verification evidence.
+
+**Review Dependencies:** Before starting any feature or sub-feature, re-read its dependency's DOCKS.md and `CYCLES.md`. A dependency must be implemented and handed to the human for review before dependent work starts. AI checks do not replace human review.
 
 ### Sub-Sub-Features
 If a sub-feature is complex enough to warrant its own breakdown, it gets sub-sub-features:
 - `F01-A-a`: Sub-feature of F01-A
 - `F01-A-a-i`: Sub-feature of F01-A-a
-- Unlimited depth. Every single one gets a DOCKS.md and verification evidence.
+- Unlimited depth. Every single one gets a DOCKS.md; implementation follow-up belongs only in CYCLES.md.
 
 ### CYCLES.md Format
 
 **CYCLES.md is the user's progress dashboard.** Every cycle and todo is planned WITH the user. The user can add, remove, or reorder todos at any time. AI may propose cycles, user approves.
+
+**Human verification rule:** A CYCLES.md `[x]` marks implementation complete only. The human is the final verifier for every implemented feature; AI must list each item in the final handoff and must not mark it human-verified.
 
 Format is a static checkbox tree — no shifting sections, no "In Progress" / "Queued" dynamics:
 
@@ -367,7 +359,6 @@ F06 (AI Coach) ─────────┘
 - [ ] F01 — Core Data Layer
   - [ ] F01-A — Data models + storage
     - [ ] Detail: [specific task]
-    - [ ] Verified: build, deploy, test, evidence
   - [ ] F01-B — Data access layer
 - [ ] F06 — AI Coach
   - [ ] F06-A — Coaching engine
@@ -381,7 +372,6 @@ F06 (AI Coach) ─────────┘
 - [ ] F09 — File-Based Data Architecture
   - [ ] F09-A — TimeMasterCore (FIRST)
     - [ ] Detail: core engine
-    - [ ] Verified: build, deploy, test, evidence
   - [ ] F09-B — Knowledge system
   - [ ] F09-C — CLI Tool
   - [ ] F09-D — AI Tool Calling
@@ -398,22 +388,22 @@ F06 (AI Coach) ─────────┘
 ## Cycle 4 — Small Feature Bundle
 - [ ] Bundle 1 — Prompt: `prompts/F04-ui-polish/bundle-1-small-ui-features.md`
   - [ ] F04 — Settings button
-    - [ ] Build and verify
+    - [ ] Build and hand off to human
   - [ ] F05 — Empty state
-    - [ ] Build and verify
+    - [ ] Build and hand off to human
 ```
 
 **Rules:**
 - Cycles are planned together — user says what goes in each cycle.
 - AI can propose cycles ("These 3 features are independent — cycle 3 could be parallel"). User accepts, rejects, or adjusts.
 - Nest as deep as needed. Every sub-feature, sub-sub-feature, and specific task gets its own line.
-- Only `[ ]` (pending) and `[x]` (done) — no intermediate states. Verification details go in the feature's DOCKS.md or audit, not here.
+- Only `[ ]` (pending) and `[x]` (done) — no intermediate states. Implementation todos and human-review handoffs are tracked here; DOCKS.md contains no todos or completion evidence.
 - Nothing shifts. The tree stays where the user put it.
 - User can add arbitrary todos mid-cycle ("also fix the header alignment"). AI adds them under the right feature.
 - Token limit awareness: a prompt can cover multiple nested todos. Group work into one complete functional slice that fits 250-550k context. If a sub-feature is huge, split it into deeper sub-tasks.
 - **Version markers:** Use `# VX.X — Name` as section titles to group cycles into releases.
 - **Dependency chain:** A top-level ASCII diagram shows how all features connect — placed at the top of CYCLES.md for quick reference.
-- **Bundles:** A single prompt may cover several small independent features. CYCLES.md groups them under a bundle, but every feature remains separately testable and separately checked off.
+- **Bundles:** A single prompt may cover several small independent features. CYCLES.md groups them under a bundle, but every feature remains separately implementable, handed off, and checked off.
 
 ### Cycle 0 — Documentation Reorganization
 A special pre-code cycle. Runs ONCE at project start or after a major re-plan:
@@ -477,13 +467,12 @@ Reusable workflow definitions stored in `protocols/`. Each protocol is a `.md` f
 
 ### Always
 - Read all relevant DOCKS.md before any code
-- Verify on actual device/hardware, not just compile
-- Run the relevant full build/test path and resolve failures found during the work
+- Run the relevant available build/test/typecheck/lint path and resolve failures found during the work
 - Use existing patterns from the codebase
 - Follow STYLES.md conventions
-- Test on target hardware before closing any feature
-- Write verification EVIDENCE, not just checkmarks
-- Update CYCLES.md after completing any todo — mark it `[x]`
+- Treat the human as the final verifier for every implemented feature
+- List every implemented feature, sub-feature, and meaningful task separately in the final response for human review
+- Update CYCLES.md after implementing a todo — mark it `[x]`; this records implementation, not human verification
 - Do not create duplicate IDE-specific todo/task JSON when working in an IDE; CYCLES.md is the project's task system and source of truth
 
 ### Resolve Blockers and Documentation Gaps
@@ -493,7 +482,7 @@ Reusable workflow definitions stored in `protocols/`. Each protocol is a `.md` f
 1. Diagnose the cause: search the codebase, read related docs, inspect git history, check target membership/configuration, and use reference code.
 2. Fix the issue yourself when the fix is clear and safe.
 3. Re-run the full relevant build/test after the fix.
-4. Record the incidental repair in the relevant DOCKS.md and CYCLES.md todo tree.
+4. Record implementation facts or decisions in the relevant DOCKS.md when useful, and put any follow-up todo only in CYCLES.md.
 
 Do not describe a fixable local code error as "unrelated" or a blocker. It is blocked only by a real external requirement: unavailable hardware, login/credentials, an outside service, or a user decision that changes product direction.
 
@@ -512,8 +501,9 @@ Prefer complete, consistent UX: loading, empty, error, offline, accessibility, t
 - Use wrong patterns when a standard exists in the project
 - Add comments unless explicitly asked
 - Commit secrets or keys
-- Mark a feature verified without actual device testing and evidence
-- Build on a dependency that has no verification evidence
+- Claim that the human verified a feature
+- Put todos, completion checklists, screenshots, recordings, logs, or verification evidence in DOCKS.md
+- Start dependent work before its dependency has been handed to the human for review
 
 ### When Stuck
 - Check reference code for patterns
@@ -532,15 +522,15 @@ Prefer complete, consistent UX: loading, empty, error, offline, accessibility, t
 | `pending` | Not started, waiting for dependency completion |
 | `in_progress` | Currently being built |
 | `blocked` | Can't continue — needs user decision or dependency |
-| `ready_for_review` | Code written, needs device verification |
-| `verified` | Tested on target hardware, works correctly (evidence provided) |
-| `done` | Complete, closed, no further work |
+| `ready_for_review` | Code written and listed in the final handoff; human review is pending |
+| `verified` | Human explicitly confirmed the behavior; AI must not assign this state |
+| `done` | Human accepted the implementation and no further work remains |
 
 ---
 
 ## 8. Dynamic Prompt Scope Calculator
 
-**A prompt owns a complete functional work slice:** read, build, connect, test, fix failures, verify, update CYCLES.md, and commit. There is NO fixed "1 prompt per sub-feature" rule.
+**A prompt owns a complete functional work slice:** read, build, connect, run available checks, fix failures, update CYCLES.md, hand off to the human, and commit. There is NO fixed "1 prompt per sub-feature" rule.
 
 AI uses the largest safe slice: normally 250-400k context, up to 550k for complex work. Keep enough context for tests, debugging, documentation, and the commit. Never create a handoff only for testing, obvious bug fixes, documentation, or a commit.
 
@@ -572,7 +562,7 @@ If the AI detects that multiple features or sub-features are independent (no dep
 **AI must check independence before generating parallel prompts:**
 1. Read each feature's `Dependencies` section
 2. Verify no shared files exist between them
-3. Confirm both features' dependencies (if any) are already verified
+3. Confirm both features' dependencies (if any) have been implemented and human-reviewed
 
 **Present parallel prompts to user:**
 > "F04 and F05 are independent — they can be built in parallel. Here's the breakdown:
@@ -628,7 +618,7 @@ F09-A-a-phase-1-tool-parser.md       ← sub-sub-feature F09-A-a, phase 1
 - FXX — [Feature name]
 - FYY — [Feature name] (only for a bundle)
 
-Each included feature must be built, tested, verified, and checked off in CYCLES.md separately.
+Each included feature must be implemented, listed separately for human verification, and checked off in CYCLES.md separately.
 
 ## Context
 What we are building and why. What was done in the PREVIOUS phase.
@@ -641,7 +631,7 @@ What we are building and why. What was done in the PREVIOUS phase.
 - protocols/P0X - Name.md (if a protocol applies)
 
 ## What Happened Last Session
-Brief summary of what the previous agent built, verified, and any decisions made that affect this session.
+Brief summary of what the previous agent built, handed off for human review, and any decisions that affect this session.
 
 ## What to Build
 - Task 1: description
@@ -651,41 +641,41 @@ Brief summary of what the previous agent built, verified, and any decisions made
 - create: path/to/new/file.ext
 - modify: path/to/existing/file.ext
 
-## Verification
-- Compiles without errors
-- Deploys to target
-- Visible behavior matches spec
-- No crash
-- Evidence captured: device, OS, and exact test performed
+## Human Verification Handoff — REQUIRED
+List every implemented feature, sub-feature, and meaningful task separately. State what changed and that each item is ready for human verification.
+- Human is the final verifier for every implemented item
+- Do not claim that the work is human-verified
+- No screenshots, screen recordings, device or OS evidence, logs, or completion evidence package is required
+- Put implementation todos only in `CYCLES.md`; DOCKS.md contains no todos, completion checklists, or verification evidence
 
 ## Agent Rules (Mandatory — DO NOT SKIP)
 1. **NO SUB-AGENTS:** Do NOT spawn sub-agents to review this repository. Do all work yourself in this session.
 2. **COMMIT AFTER DONE:** After completing every task, commit with a clear message describing what was built.
-3. **UPDATE CYCLES.md:** After verifying a task, mark it `[x]` in CYCLES.md. This is the user's progress dashboard — keep it current.
+3. **UPDATE CYCLES.md:** After implementing a task, mark its implementation todo `[x]` in CYCLES.md. This records implementation, not human verification; keep the dashboard current.
 4. **NO IDE TODO SYSTEMS:** Do not create IDE-specific todo/task JSON or duplicate task lists. All project todos live in CYCLES.md.
-5. **COMPLETE THE WHOLE SLICE:** Build, test, fix, verify, update CYCLES.md, and commit within this session. Do not create a handoff only for testing or obvious bug fixes.
+5. **COMPLETE THE WHOLE SLICE:** Build, run available checks, fix failures, update CYCLES.md, list every implemented item for human verification, and commit within this session. Do not create a handoff only for testing or obvious bug fixes.
 6. **GENERATE THE NEXT PROMPT ONLY IF NEEDED:** Before ending, evaluate the remaining work against the 550k context limit. Create the next prompt only if it is a self-contained, substantial 250-550k implementation slice. If remaining work is small, complete it now or merge it into the next meaningful feature slice. The next prompt MUST include:
-   - What was built and verified in THIS session (so the next agent has context)
+   - What was built and handed off for human review in THIS session (so the next agent has context)
    - What the next task is (with direct paths to relevant DOCKS.md files)
    - Any decisions made this session that affect future work
    - Any unresolved issues or notes for the next agent
    - Save to: `prompts/{feature}/phase-{N+1}-{title}.md`
 
 ## When You Finish
-Report what was built, what was verified, what evidence was captured, and whether a next prompt was needed.
+Report every implemented feature, sub-feature, and meaningful task separately, state that each is ready for human verification, and say whether a next prompt was needed. Do not report screenshots or completion evidence.
 
 ## Scope Decision Before Finish
-- Completed: [everything built, tested, fixed]
+- Completed: [everything implemented, checked, fixed]
 - Remaining: [actual remaining work]
 - Next-scope estimate: [Xk context]
-- Decision: no next prompt / next prompt created / blocked by user, hardware, login, or external dependency
+- Decision: no next prompt / next prompt created / blocked by user, login, or external dependency
 ```
 
 ### Rules
 - Each phase completable in one session
-- Sequential — phase 2 only after phase 1 verified with evidence
+- Sequential — dependent phases only after the human reviews the previous implementation
 - No unrelated features combined in one phase
-- Every phase ends with device verification and evidence
+- Every phase ends with a complete human-verification handoff
 - The next prompt is generated only when the remaining work is a substantial 250-550k slice
 - Prompt count is decided per-feature, not by fixed formula
 
@@ -715,9 +705,9 @@ The existing implementation is still the foundation. The agent keeps the existin
 
 - Read the existing feature and every child DOCKS.md
 - Keep existing sub-features unless the approved plan changes their ownership
-- Update existing DOCKS.md files with the new behavior, states, dependencies, and verification
+- Update existing DOCKS.md files with the new behavior, states, dependencies, and decisions
 - Create new child features only where the improvement needs a separate documented area
-- Implement and verify the changes without pretending this is a clean rebuild
+- Implement the changes and hand them to the human without pretending this is a clean rebuild
 
 #### Path B — Full Remake / Rescue
 
@@ -730,9 +720,9 @@ The existing implementation is treated as an old or failed version. This often h
 - Add a revolution/migration child such as `RF01-E-rebuild-migration/`
 - Use that child as the documented bridge between the old feature and the new feature tree
 - Create fresh replacement children such as `F01-F`, `F01-G`, `F01-H`, and `F01-I` when the approved rebuild needs them
-- Build and verify the new children from the approved revolution documentation, not from the old agent's assumptions
+- Build the new children from the approved revolution documentation, not from the old agent's assumptions, then hand them to the human
 
-The rebuild agent is the rescue owner. It must inspect the old implementation, identify what is broken or incomplete, and leave the project in a better verified state. It must not blindly preserve weak code or blindly throw away useful behavior.
+The rebuild agent is the rescue owner. It must inspect the old implementation, identify what is broken or incomplete, and leave the project in a better state ready for human review. It must not blindly preserve weak code or blindly throw away useful behavior.
 
 ### Step 1 — User Writes the Revolution Document
 
@@ -785,7 +775,6 @@ features/F01-name/
 - The final desired behavior
 - The migration order and affected files
 - Dependencies on other features
-- How the old and new implementations will be verified
 
 ### Step 2 — AI Reads and Understands
 Read every affected feature's DOCKS.md, every sub-feature and sub-sub-feature DOCKS.md, the relevant `CYCLES.md` section, references, source code, and git history. Map all files, branches, dependencies, and user-visible behavior that may change.
@@ -803,7 +792,7 @@ For a full remake, AI must inspect the old implementation before designing the r
 | COLOSSAL | Affects 4+ features or fundamental architecture |
 
 #### Impact Report
-Every changed file, archived file, new file, affected feature, affected dependency, branch action, migration step, and verification requirement. Include what remains untouched.
+Every changed file, archived file, new file, affected feature, affected dependency, branch action, migration step, and review handoff. Include what remains untouched.
 
 For a full remake, the report must show:
 
@@ -839,8 +828,8 @@ After approval:
 6. Keep old sub-features in place or archive them only according to the approved plan; never silently delete them.
 7. Update `features/DOCKS.md`, dependencies, `CYCLES.md`, version sections, and prompt folders.
 8. Update other affected features with the smallest correct documentation change. Affected features do not automatically need their own revolution tree.
-9. Build the new feature slices, test them, fix failures, and verify them before marking any todo complete.
-10. Record migration evidence and deviations in the relevant DOCKS.md files.
+9. Build the new feature slices, run available checks, fix failures, list every implemented item for human review, and mark implementation todos complete only in CYCLES.md.
+10. Record migration notes and deviations in the relevant DOCKS.md files; do not add completion evidence or todos there.
 
 ### Revolution Completion
 
@@ -848,10 +837,9 @@ A revolution is complete only when:
 - The old implementation is preserved or intentionally archived with approval
 - The new feature tree has a DOCKS.md at every level
 - `RFXX-Y` explains the transition from old to new
-- New replacement features are implemented and verified
+- New replacement features are implemented and handed to the human for review
 - Cross-feature documentation is updated
 - Dependencies and CYCLES.md reflect the new architecture
-- No `[x]` claims lack verification evidence
 - The project builds and the affected user flows work end to end
 
 ---
@@ -880,10 +868,10 @@ A revolution is complete only when:
 These are normal feature-development updates. Edit them directly in the current project. Do **not** ask for external-folder access, create a management-system backup, or block implementation:
 
 - Marking CYCLES.md todos `[x]`, adding user todos, or updating the approved cycle plan
-- Updating a feature's DOCKS.md with audit findings, implementation facts, decisions, or verification evidence
+- Updating a feature's DOCKS.md with audit findings, implementation facts, or decisions
 - Creating feature prompts in `prompts/{feature}/`
 - Creating raw ideas and raw feature docs in `genesis/`
-- Updating project-specific `STYLES.md`, `features/DOCKS.md`, or verification evidence
+- Updating project-specific `STYLES.md` or `features/DOCKS.md`
 
 These files are supposed to evolve as the project evolves. Git history and the project's normal commits preserve their history.
 

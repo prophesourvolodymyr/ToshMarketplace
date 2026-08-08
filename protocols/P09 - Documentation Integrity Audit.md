@@ -22,7 +22,7 @@ Read all relevant material:
 - `prompts/` grouped by feature
 - Relevant source files, config, and git history when docs make claims about code
 
-Delegate parallel reading of separate feature trees when the project is large. The main agent must synthesize and verify all findings.
+Delegate parallel reading of separate feature trees when the project is large. The main agent must synthesize all findings.
 
 ### 1.2 Validate the Feature Map
 
@@ -33,7 +33,7 @@ Check all of the following:
 | Index | Every feature folder appears in `features/DOCKS.md`; no index entry points to a missing folder |
 | Codes | Feature codes are unique and nesting is logical: `F01` → `F01-A` → `F01-A-a` |
 | Parent/child ownership | Parent docs summarize; child docs own detailed behavior |
-| Dependencies | Every dependency exists, has verification evidence, and contains no circular chain |
+| Dependencies | Every dependency exists, is implemented and human-reviewed before dependent work, and contains no circular chain |
 | Reference material | Relevant feature docs point to `genesis/REFERENCE/` when reference code exists |
 | Files | Documented source files exist, or the doc clearly marks them as planned |
 | Scope | No feature quietly owns unrelated work that should be split into child features |
@@ -45,13 +45,13 @@ For each feature doc, determine whether it is adequate for its type:
 - Architecture/data flow
 - Every relevant state, failure, edge case, and transition
 - Relevant type-specific detail: UI, storage, API, AI, migration, or infrastructure
-- Files, dependencies, references, and verification evidence
+- Files, dependencies, references, decisions, and human-review handoff context
 - Locked decisions and open questions where needed
 
 Flag vague documentation such as:
 > "Build settings UI"
 
-Replace it in the proposal with concrete behavior, states, files, and verification.
+Replace it in the proposal with concrete behavior, states, files, and review context.
 
 ### 1.4 Validate CYCLES.md
 
@@ -60,8 +60,8 @@ Check that CYCLES.md:
 - Groups cycles under `# VX.X — Release Name` titles
 - Contains every planned active feature exactly once
 - Uses deep static checkbox trees for sub-tasks
-- Does not start a feature before unverified dependencies
-- Marks completed work `[x]` only when evidence exists in the related doc
+- Does not start a feature before dependencies are implemented and human-reviewed
+- Marks implementation work `[x]` only in CYCLES.md; this does not claim human verification
 - Uses bundles only for small independent features
 - Uses parallel cycles only when dependencies and files allow it
 - Links prompt bundles or phase prompts to the correct feature folder when applicable
@@ -79,7 +79,7 @@ Present a direct report in chat:
 - Missing from index: F03
 
 ## Problems Found
-1. F02 lists F01 as verified, but F01 has no device evidence.
+1. F02 depends on F01, but F01 is not yet listed as human-reviewed.
 2. F03-A combines search indexing, UI, and migration. Split into F03-A-a, F03-A-b, F03-A-c.
 3. CYCLES.md starts F05 before its F03 dependency is complete.
 
@@ -87,7 +87,7 @@ Present a direct report in chat:
 - Rewrite `features/F02-storage/DOCKS.md` with error, migration, and rollback states.
 - Create `features/F03-search/F03-A-a-indexer/DOCKS.md`.
 - Rebuild the dependency chain and Cycle 2-4 tree.
-- Preserve existing content and mark unresolved claims as `[TODO: verify]`.
+- Preserve existing content and describe unresolved claims as open questions; put follow-up work only in CYCLES.md.
 
 ## Decision Needed
 Approve the repair plan / modify it / keep specific docs unchanged.
@@ -114,8 +114,8 @@ Perform only the approved repairs:
 - Merge duplicate docs only when the user approved it
 - Rebuild `features/DOCKS.md` index
 - Add `REFERENCE/` links to relevant docs
-- Update dependencies, file ownership, states, decisions, and verification checklists
-- Mark unknown behavior honestly as `[TODO: audit]` or `[TODO: verify]`; never invent evidence
+- Update dependencies, file ownership, states, and decisions
+- Mark unknown behavior honestly as an open question; never invent completion claims
 
 ### 2.3 Rebuild CYCLES.md
 
@@ -124,15 +124,15 @@ Create or repair the static project plan:
 - `# VX.X — Name` release sections
 - Deep checkbox trees per cycle
 - Bundles for small independent features
-- Parallel groups only where verified safe
-- No `[x]` without real verification evidence
+- Parallel groups only where dependency and file ownership rules make them safe
+- No implementation checkbox belongs outside CYCLES.md; `[x]` records implementation, not human verification
 
 ### 2.4 Verify the Repair
 
 Read the final docs again and confirm:
 - Every feature is indexed
 - Every cycle todo maps to a real feature/sub-feature doc
-- Every dependency points to a real verified predecessor
+- Every dependency points to a real implemented and human-reviewed predecessor
 - Every prompt path maps to the correct feature prompt folder
 - No old documentation was deleted
 
@@ -144,8 +144,8 @@ Commit the documentation repair with a clear message.
 
 1. **AUDIT FIRST.** Phase 1 is read-only. No silent documentation rewrite.
 2. **USER APPROVES THE MAP.** User controls what gets split, merged, archived, or left alone.
-3. **CODE BEATS STALE DOCS.** If docs conflict with verified code behavior, document the conflict and propose the correction. Do not silently assume either one is right.
-4. **NO FAKE COMPLETION.** Missing verification remains pending.
+3. **CODE BEATS STALE DOCS.** If docs conflict with observed code behavior, document the conflict and propose the correction. Do not silently assume either one is right.
+4. **HUMAN REVIEW IS FINAL.** The AI may run engineering checks, but the human verifies every implemented feature. The AI must list each item for review and must not claim human approval.
 5. **GO DEEP.** A large project may require sub-agents to audit independent feature trees, but the final map must be coherent as one system.
 
 ---
@@ -157,5 +157,5 @@ Commit the documentation repair with a clear message.
 - The feature map, index, dependencies, and nested docs are repaired
 - CYCLES.md is rebuilt or corrected as a static, logical plan
 - Old docs are preserved or archived with approval
-- No feature is marked verified without evidence
+- Every implemented feature is listed separately in the final response as ready for human verification
 - The documentation repair is committed

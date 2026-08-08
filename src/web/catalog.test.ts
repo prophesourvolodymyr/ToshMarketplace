@@ -145,16 +145,18 @@ describe("F04-C public view model and safe rendering boundary", () => {
     expect(productMarkup).toContain("Ratings &amp; Reviews");
     expect(productMarkup).toContain("What&#39;s New");
     expect(productMarkup).toContain("Privacy &amp; Permissions");
-    expect(productMarkup).toContain("widget-showcase");
-    expect(productMarkup.match(/class="widget-preview-card"/g)?.length).toBe(2);
-    expect(productMarkup).toContain("detail-hero");
-    expect(productMarkup).toContain("Server-rendered from the public catalog");
-    expect(productMarkup.match(/class="detail-stats"/g)?.length).toBe(1);
-    expect(productMarkup.match(/class="detail-stat"/g)?.length).toBe(6);
-    expect(productMarkup.match(/class="widget-preview-card__caption"/g)?.length).toBe(2);
-    expect(productMarkup).not.toContain("widget-preview-card__app");
-    expect(productMarkup).toContain('src="/assets/widget-previews/widget.focus.next.svg"');
-    expect(productMarkup).toContain('src="/assets/widget-previews/widget.focus.note.svg"');
+    expect(productMarkup).toContain("bridge-showcase");
+    expect(productMarkup.match(/class="bridge-host-section"/g)?.length).toBe(2);
+    expect(productMarkup.match(/data-bridge-placeholder/g)?.length).toBe(12);
+    expect(productMarkup.match(/data-tilted-card/g)?.length).toBe(12);
+    expect(productMarkup).toContain(">LaunchinTosh</h3>");
+    expect(productMarkup).toContain(">NotchinTosh</h3>");
+    expect(productMarkup).not.toContain("widget-preview-card");
+    expect(productMarkup).not.toContain("Supported hosts");
+    expect(productMarkup).not.toContain("No bridge previews are published");
+    expect(productMarkup).not.toContain("Server-rendered from the public catalog");
+    expect(productMarkup).not.toContain("widget.focus.next.svg");
+    expect(productMarkup).not.toContain("Shows the next calendar event");
     expect(productMarkup).not.toContain("What it brings to the host");
     expect(productMarkup).not.toContain("About this app");
     expect(productMarkup).not.toContain("What it includes");
@@ -195,6 +197,31 @@ describe("F04-C public view model and safe rendering boundary", () => {
     }
     expect(safePreviewURL({ path: "/private/fixture/previews/hero.png" })).toBeUndefined();
     expect(productModel.components[0]?.installable).toBe(false);
+  });
+
+  test("renders six bridge placeholders per supported host", async () => {
+    const { fixture, hosts } = await fixtureData();
+    const expectedHosts: Readonly<Record<string, number>> = {
+      "product.focus-field-guide": 2,
+      "product.weather-window": 1,
+    };
+    for (const productID of Object.keys(expectedHosts)) {
+      const detail = await fixture.catalog.getProduct(productID);
+      if (!detail) throw new Error(`Fixture product ${productID} was not seeded.`);
+      const model = toProductViewModel(detail, hosts);
+      const markup = renderProductState({
+        kind: "ready",
+        route: { kind: "product", productID, returnHostIDs: [], returnText: "", detailTab: "overview" },
+        model,
+      });
+      const hostCount = expectedHosts[productID] ?? 0;
+      expect(model.components.flatMap((component) => component.widgets)).toHaveLength(2);
+      expect(markup.match(/class="bridge-host-section"/g)?.length).toBe(hostCount);
+      expect(markup.match(/data-bridge-placeholder/g)?.length).toBe(hostCount * 6);
+      expect(markup.match(/data-tilted-card/g)?.length).toBe(hostCount * 6);
+      expect(markup).not.toContain("widget-preview-card");
+      expect(markup).not.toContain("supported sizes");
+    }
   });
 
   test("gates the rail library by account state and keeps preview actions non-mutating", async () => {
@@ -337,8 +364,8 @@ describe("F04-C serializable UI states and tabs", () => {
     expect(ready).not.toContain("Unavailable for NotchinTosh");
     expect(ready).not.toContain("LaunchinTosh");
     expect(ready).not.toContain("https://tosh.example/launchintosh");
-    expect(ready).toContain("widget-showcase");
-    expect(ready).toContain("No widget previews are published yet.");
+    expect(ready).toContain("bridge-showcase");
+    expect(ready).toContain("No bridges yet.");
     expect(ready).toContain("Install");
     expect(ready).not.toContain("notchintosh://");
     expect(notFound).toContain("weather&amp;hostID=notchintosh");

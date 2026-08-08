@@ -27,7 +27,7 @@ ToshMarketplace service
   ├── CatalogService — public projection and publication filtering
   ├── PublishingService — private submission/review/quarantine lifecycle
   ├── storage boundary — memory, PostgreSQL, file/S3 implementations
-  └── host-owned installation boundary — pending
+  └── host-owned installation boundary — consumed by host clients
 ```
 
 `ToshMarketplace/` is the long-term owner. `../NotchinTosh/marketplace/` is preserved reference code and is never imported by the target runtime.
@@ -41,19 +41,39 @@ ToshMarketplace service
 - Preview paths are untrusted metadata. Without a public asset endpoint they are rendered as safe fallback text/icon context, never as an image or CSS URL.
 - External `http:` and `https:` links are allowed only for documented source, license, support, privacy, and host download contexts. Other schemes are rejected.
 
+## Visual Style Contract
+
+All F04 web and native Marketplace surfaces follow [`../../STYLES.md`](../../STYLES.md). F04 feature documents own product behavior, data boundaries, trust states, and host ownership; the style extension owns the shared system font, semantic palette, spacing, rail/workspace hierarchy, Apple-like product detail, six-size widget preview interaction, five-panel category accordion, reduced-motion behavior, and accessibility parity. Platform-specific material adaptations belong in the host document and must preserve the same hierarchy and vocabulary.
+
+
 ## Current Feature Scope
 
-### F04-A/F04-B — Verified Service
+### F04-A — Marketplace Core
 
-The independent Bun/TypeScript service owns domain models, public catalog filtering, storage contracts, publishing validation, signing, review, quarantine, rate limiting, HTTP routing, and privacy assertions. Existing service routes and response envelopes remain unchanged.
+The independent Bun/TypeScript service owns versioned marketplace entities, public catalog projections, compatibility rules, storage contracts, immutable artifacts, and privacy-safe API boundaries. See [`F04-A-marketplace-core/DOCKS.md`](./F04-A-marketplace-core/DOCKS.md).
+
+### F04-B — Publishing System
+
+The service owns publisher identity binding, submission validation, signing, reviewer orchestration, release lifecycle, publisher operations, and authorization boundaries. See [`F04-B-publishing-system/DOCKS.md`](./F04-B-publishing-system/DOCKS.md).
 
 ### F04-C — Public Web Catalog
 
-F04-C adds the framework-free browser module, typed route/API/view-model boundary, accessible editorial catalog/detail surface with a visible-name-free logo-only multi-host selector, same-origin shell handler, deterministic fake fixture, and browser/contract evidence described in the child document.
+F04-C adds the framework-free browser module, typed route/API/view-model boundary, accessible editorial catalog/detail surface with a visible-name-free logo-only multi-host selector, same-origin shell handler, and deterministic fake fixture. See [`F04-C-web-marketplace/DOCKS.md`](./F04-C-web-marketplace/DOCKS.md).
 
-## Remaining F04 Areas
+### F04-F — Trust, Review, and Operations
 
-Publisher dashboard, account flows, production PostgreSQL/S3/Tosh-account deployment, signed host installation handoff, package download/verification UX, Swift marketplace clients, host runtime integration, and operational evidence remain pending and must not be marked complete by F04-C. The pending Swift client must reuse the approved marketplace direction: black-and-white surfaces with a warm accent, logo-only selectable host-app tiles with accessible names, and concise product cards with the logo leading the identity.
+The service owns automated trust gates, reviewer policy, human escalation, reports, moderation, quarantine, takedown, appeals, rollback signals, and operational audit boundaries. See [`F04-F-trust-review-and-operations/DOCKS.md`](./F04-F-trust-review-and-operations/DOCKS.md).
+
+### F04-G — Open Source and Community
+
+The service owns source and license metadata, attribution, controlled ratings, limited reviews, community projections, and the separation between ordinary feedback and urgent safety reports. See [`F04-G-open-source-and-community/DOCKS.md`](./F04-G-open-source-and-community/DOCKS.md).
+
+## Cross-Repository F04 Areas
+
+- [`F04-D Swift Marketplace`](../../../NotchinTosh/features/F4-MArketplace/F04-D-swift-marketplace/DOCKS.md) — host-local native Marketplace client, Settings workspace, account/library preview, app settings renderer, and host-owned navigation.
+- [`F04-E Host Runtime and Installation`](../../../NotchinTosh/features/F4-MArketplace/F04-E-host-runtime-and-installation/DOCKS.md) — host package verification, capabilities, permissions, installation, process lifecycle, renderer, updates, rollback, and widget registration.
+
+ToshMarketplace publishes service and public-web contracts. Host projects consume those contracts and retain control of execution, permissions, installation, runtime data, local settings, and removal.
 
 ## States
 
@@ -63,24 +83,13 @@ Publisher dashboard, account flows, production PostgreSQL/S3/Tosh-account deploy
 | Browser catalog | Loading skeleton, ready results, empty/reset, no-hosts context, API error with retry, offline-unavailable |
 | Browser detail | Loading skeleton, ready detail, selected-host compatible context, incompatible/unavailable host context, product not found, API error with retry, offline-unavailable |
 | Publisher service | Private authorization, validation, review, approved/published, quarantined/revoked lifecycle |
-| Host handoff | Not implemented in F04-C; later work owns signed handoff, host download, verification, permissions, installation, update, rollback, and quarantine |
+| Host handoff | Signed handoff, host download, verification, permissions, installation, update, rollback, and quarantine are host-owned contracts. |
 
 ## Dependencies
 
-- `../STYLES.md` — shared web visual language, typography, spacing, motion, accessibility, and trusted-catalog rules.
-- `src/domain.ts`, `src/catalog.ts`, `src/http.ts` — public service contracts.
-- `../../NotchinTosh/features/F4-MArketplace/` — preserved behavioral/reference documentation only.
-- ToshSDK and each host app — future package, compatibility, installation, permission, and runtime contracts.
+- `../../STYLES.md` — shared web visual language, typography, spacing, motion, accessibility, and trusted-catalog rules.
+- `../../src/domain.ts`, `../../src/catalog.ts`, `../../src/http.ts` — public service contracts.
+- `../../../NotchinTosh/features/F4-MArketplace/` — preserved behavioral/reference documentation only.
+- `../../ToshSDK` and each host app — package, compatibility, installation, permission, and runtime contracts.
 
-The F04-C child must be verified against the existing service tests before broader F04 work continues. Live PostgreSQL, S3/object storage, Tosh account credentials, CDN, signed handoff, host installation, and deployment remain external and unverified here.
-
-## Verification
-
-| Scenario | Expected result | Evidence |
-|---|---|---|
-| Existing service contracts | Existing public/private routes and privacy assertions remain unchanged | Passed 2026-08-03: `bun test` 32/32 with 0 failures, including original 22 service tests and additive capabilities assertion |
-| Anonymous web catalog | Browser reaches catalog without login, displays only safe public metadata, and supports logo-only single/multi-host selection | Passed 2026-08-03: Chrome 150.0.0.0 at 1440x1000 and 390x844; fake fixture browse/search/single-host/multi-host/reset/retry flows passed, with no visible host-name copy in the selector |
-| Product detail and compatibility | Detail shows public product data; incompatible selected host has no install/deep-link CTA | Passed 2026-08-03: focus detail refresh and Weather Window + NotchinTosh incompatible state verified; alternative LaunchinTosh context only |
-| Publisher/privacy boundary | Browser contains no private publisher, artifact, signing, review, package-path, or runtime values | Passed 2026-08-03: view-model/render tests and DOM scans found no forbidden values or unsafe preview/image URL |
-| Responsive/reduced motion | Desktop and narrow catalog/detail remain usable; reduced motion preserves content and removes nonessential motion | Passed 2026-08-03: Chrome 390x844 no horizontal overflow with stacked detail; reduced-motion loading-to-ready and route navigation remained usable |
-| External integrations | Live PostgreSQL, S3, Tosh account, CDN, host installation, signed handoff, and deployment | Unverified by design in this phase |
+The service and browser boundaries remain deterministic and portable across local fixtures and external adapters. Host handoff, live PostgreSQL, object storage, Tosh account, CDN, and deployment behavior are separate integration boundaries.

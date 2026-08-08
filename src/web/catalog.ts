@@ -689,8 +689,11 @@ function categoryDescription(category: MarketplaceCategory): string {
 
 function renderCategoryControls(route: CatalogURLState): string {
   const category = parseMarketplaceCategory(route.category);
-  const cards = MARKETPLACE_CATEGORIES.map((value) => `<button class="category-card category-card--showcase category-card--${escapeHTML(value)}${value === category ? " category-card--selected" : ""}" type="button" data-category="${escapeHTML(value)}" aria-pressed="${value === category}"><span class="category-card__art" data-category-image="${escapeHTML(value)}" aria-hidden="true"><span class="category-card__glyph">${categoryGlyph(value)}</span></span><span class="category-card__content"><strong>${escapeHTML(categoryLabel(value))}</strong><span>${escapeHTML(categoryDescription(value))}</span></span><span class="category-card__arrow" aria-hidden="true">↗</span></button>`).join("");
-  return `<section class="category-section category-showcase" aria-labelledby="category-title"><div class="section-heading"><div><h2 id="category-title">Browse by category</h2></div></div><div class="category-grid category-grid--showcase" role="group" aria-labelledby="category-title">${cards}</div></section>`;
+  const cards = MARKETPLACE_CATEGORIES.map((value) => {
+    const selected = value === category;
+    return `<button class="ag-panel category-card category-card--showcase category-card--${escapeHTML(value)}${selected ? " ag-panel--active category-card--selected" : ""}" type="button" data-category="${escapeHTML(value)}" data-accordion-panel aria-pressed="${selected}" aria-current="${selected ? "true" : "false"}" aria-label="${escapeHTML(`${categoryLabel(value)}. ${categoryDescription(value)}`)}"><span class="ag-panel__frame"><span class="ag-panel__media ag-panel__media--${escapeHTML(value)}"><span class="ag-panel__image" aria-hidden="true"><span class="ag-panel__orb"></span><span class="ag-panel__glyph">${categoryGlyph(value)}</span></span></span><span class="ag-panel__overlay" aria-hidden="true"></span></span><span class="ag-panel__label" aria-hidden="true"><span class="ag-panel__bar"></span><span class="ag-panel__text">${escapeHTML(categoryLabel(value))}</span></span><span class="sr-only">${escapeHTML(categoryDescription(value))}</span></button>`;
+  }).join("");
+  return `<section class="category-section category-showcase" aria-labelledby="category-title"><div class="section-heading"><div><span class="eyebrow">Explore by intent</span><h2 id="category-title">Browse by category</h2></div><p>Move across the collection, then choose a category to filter the catalog.</p></div><div class="accordion-gallery${category === "all" ? " accordion-gallery--all" : ""}" data-accordion-gallery data-active-category="${escapeHTML(category)}" role="group" aria-labelledby="category-title">${cards}</div></section>`;
 }
 
 function renderDiscoverSearch(route: CatalogURLState, model: CatalogViewModel): string {
@@ -739,19 +742,27 @@ function collectProductWidgets(model: ProductViewModel): readonly WidgetViewMode
   return widgets;
 }
 
-function renderWidgetPreviewGallery(model: ProductViewModel): string {
-  const widgets = collectProductWidgets(model);
-  if (widgets.length === 0) {
-    return `<section class="widget-showcase" aria-labelledby="widget-previews-title"><div class="widget-showcase__heading"><span class="eyebrow">Public widget gallery</span><h2 id="widget-previews-title">Widget previews</h2><p>No widget previews are published yet.</p></div></section>`;
+const BRIDGE_PLACEHOLDER_SIZES = [
+  { id: "compact", label: "Compact" },
+  { id: "square", label: "Square" },
+  { id: "wide", label: "Wide" },
+  { id: "tall", label: "Tall" },
+  { id: "large", label: "Large" },
+  { id: "banner", label: "Banner" },
+] as const;
+function renderBridgePreviewGallery(model: ProductViewModel): string {
+  const hostIDs = [...new Set(model.components.map((component) => component.hostID.trim()).filter(Boolean))].sort((left, right) => hostLabel(model.hosts, left).localeCompare(hostLabel(model.hosts, right)));
+  const heading = `<div class="bridge-showcase__heading"><h2 id="bridge-showcase-title">Bridges</h2></div>`;
+  if (hostIDs.length === 0) {
+    return `<section class="bridge-showcase" aria-labelledby="bridge-showcase-title">${heading}<p class="bridge-showcase__empty">No bridges yet.</p></section>`;
   }
-  const cards = widgets.map((widget) => {
-    const hasEmptyState = widget.states.some((state) => state.trim().toLowerCase() === "empty");
-    const previewKind = hasEmptyState ? "Empty state" : "Public preview";
-    const sizes = [...new Set(widget.supportedSizes.map((size) => size.trim()).filter(Boolean))];
-    const sizeMarkup = sizes.length > 0 ? `<div class="widget-preview-card__sizes" aria-label="Supported sizes">${sizes.map((size) => `<span class="widget-preview-card__size-chip">${escapeHTML(size)}</span>`).join("")}</div>` : "";
-    return `<article class="widget-preview-card" role="listitem" tabindex="0" aria-label="${escapeHTML(`${widget.name} ${previewKind.toLowerCase()}`)}"><div class="widget-preview-card__caption"><div><span class="widget-preview-card__label">${escapeHTML(previewKind)}</span><h3>${escapeHTML(widget.name)}</h3></div><p>${escapeHTML(widget.description)}</p></div><div class="widget-preview-card__viewport"><img src="${escapeHTML(widget.previewURL)}" loading="lazy" alt="${escapeHTML(`${widget.name} ${previewKind.toLowerCase()}`)}"></div>${sizeMarkup}</article>`;
+  const sections = hostIDs.map((hostID, hostIndex) => {
+    const hostName = hostLabel(model.hosts, hostID);
+    const headingID = `bridge-host-${hostID.replace(/[^a-zA-Z0-9_-]/g, "-")}-${hostIndex}`;
+    const placeholders = BRIDGE_PLACEHOLDER_SIZES.map((size) => `<figure class="bridge-placeholder bridge-placeholder--${size.id}" data-bridge-placeholder data-tilted-card data-bridge-size="${size.id}" role="listitem" tabindex="0" aria-label="${escapeHTML(`${hostName} ${size.label} bridge`)}"><span class="bridge-placeholder__surface" aria-hidden="true"><span class="bridge-placeholder__mark"></span></span></figure>`).join("");
+    return `<section class="bridge-host-section" aria-labelledby="${headingID}"><h3 id="${headingID}">${escapeHTML(hostName)}</h3><div class="bridge-placeholder-gallery" data-bridge-gallery data-host-id="${escapeHTML(hostID)}" role="list" tabindex="0" aria-label="${escapeHTML(`${hostName} bridges`)}">${placeholders}</div></section>`;
   }).join("");
-  return `<section class="widget-showcase" aria-labelledby="widget-previews-title"><div class="widget-showcase__heading"><div><span class="eyebrow">Public widget gallery</span><h2 id="widget-previews-title">Preview every widget</h2></div><p>Server-rendered from the public catalog. No package code runs in the browser.</p></div><div class="widget-preview-gallery" role="list" aria-label="${escapeHTML(model.name)} widget previews">${cards}</div></section>`;
+  return `<section class="bridge-showcase" aria-labelledby="bridge-showcase-title">${heading}<div class="bridge-host-sections">${sections}</div></section>`;
 }
 
 
@@ -947,11 +958,12 @@ function renderDetailStats(model: ProductViewModel): string {
 function renderDetailHeader(model: ProductViewModel, route: Extract<WebRoute, { kind: "product" }>, accountState: MarketplaceAccountState, previewNoticeProductID?: string): string {
   const note = previewNoticeProductID === model.productID ? `<span class="detail-get-note" role="status">Preview only — no installation or download was started.</span>` : "";
   const action = accountState === "signed-in" ? "preview-install" : "toggle-account";
-  return `<section class="detail-hero" aria-labelledby="product-title"><div class="detail-hero__identity">${renderAppLogo(model.icon, "large")}<div class="detail-hero__copy"><span class="detail-hero__eyebrow">Public marketplace app</span><h1 id="product-title">${escapeHTML(model.name)}</h1><p>${escapeHTML(model.shortDescription)}</p><span class="detail-hero__publisher">By ${escapeHTML(model.publisherName)}</span><div class="detail-hero__actions"><span class="detail-hero__availability">Public metadata</span><button class="detail-hero__share" type="button" data-action="share-product" data-product-id="${escapeHTML(model.productID)}" aria-label="Share ${escapeHTML(model.name)}">Share</button><button class="detail-hero__install" type="button" data-action="${action}" data-product-id="${escapeHTML(model.productID)}">Install</button>${note}</div></div></div></section>${renderDetailStats(model)}${renderDetailTabs(route)}`;
+  const category = productCategory(model.productID);
+  return `<section class="detail-hero detail-hero--${escapeHTML(model.icon)}" aria-labelledby="product-title"><div class="detail-hero__identity"><div class="detail-hero__icon detail-hero__icon--${escapeHTML(model.icon)}">${renderAppLogo(model.icon, "large")}</div><div class="detail-hero__copy"><span class="detail-hero__eyebrow">For ${escapeHTML(categoryLabel(category as MarketplaceCategory))}</span><h1 id="product-title">${escapeHTML(model.name)}</h1><p>${escapeHTML(model.shortDescription)}</p><span class="detail-hero__publisher">By ${escapeHTML(model.publisherName)}</span><div class="detail-hero__actions"><span class="detail-hero__availability">Free <span aria-hidden="true">·</span> Public metadata</span><button class="detail-hero__share" type="button" data-action="share-product" data-product-id="${escapeHTML(model.productID)}" aria-label="Share ${escapeHTML(model.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0-4 4m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg><span>Share</span></button><button class="detail-hero__install" type="button" data-action="${action}" data-product-id="${escapeHTML(model.productID)}">Install</button>${note}</div></div></div></section>${renderDetailStats(model)}${renderDetailTabs(route)}`;
 }
 
 function renderOverview(model: ProductViewModel): string {
-  return `<div class="detail-overview">${renderWidgetPreviewGallery(model)}</div>`;
+  return `<div class="detail-overview">${renderBridgePreviewGallery(model)}</div>`;
 }
 
 function renderReviewComposer(options: MarketplaceRenderOptions): string {
@@ -999,16 +1011,16 @@ export function renderProductState(state: ProductViewState, options: Marketplace
   const backURL = catalogURL(defaultCatalogState(route.returnText, route.returnHostIDs));
   const rail = renderRail(route, accountState, options.previewAppNotice);
   if (state.kind === "loading") {
-    return `<div class="marketplace-app">${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="loading"><div class="page-width"><a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a><div class="detail-skeleton" aria-busy="true" aria-label="Loading product"><div class="skeleton-detail-preview"></div><div class="skeleton-detail-copy"></div></div></div></main></div></div>`;
+    return `<div class="marketplace-app marketplace-app--product">${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="loading"><div class="page-width"><a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a><div class="detail-skeleton" aria-busy="true" aria-label="Loading product"><div class="skeleton-detail-preview"></div><div class="skeleton-detail-copy"></div></div></div></main></div></div>`;
   }
   if (state.kind === "not-found") {
-    return `<div class="marketplace-app">${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="not-found"><div class="page-width"><a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a><section class="message-state"><div class="message-state__mark" aria-hidden="true">?</div><span class="eyebrow">Product</span><h1>Product unavailable</h1><p>This product is no longer available in the public catalog.</p><a class="button button--primary" href="${escapeHTML(backURL)}" data-app-route>Return to catalog</a></section></div></main></div></div>`;
+    return `<div class="marketplace-app marketplace-app--product">${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="not-found"><div class="page-width"><a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a><section class="message-state"><div class="message-state__mark" aria-hidden="true">?</div><span class="eyebrow">Product</span><h1>Product unavailable</h1><p>This product is no longer available in the public catalog.</p><a class="button button--primary" href="${escapeHTML(backURL)}" data-app-route>Return to catalog</a></section></div></main></div></div>`;
   }
   if (state.kind === "api-error" || state.kind === "offline") {
-    return `<div class="marketplace-app">${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="${escapeHTML(state.kind)}"><div class="page-width"><a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a>${renderProductError(state)}</div></main></div></div>`;
+    return `<div class="marketplace-app marketplace-app--product">${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="${escapeHTML(state.kind)}"><div class="page-width"><a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a>${renderProductError(state)}</div></main></div></div>`;
   }
   const noHostsNotice = state.kind === "no-hosts" ? `<aside class="notice notice--warning" role="status"><strong>Host compatibility needs attention.</strong><span>Active host metadata is unavailable, so no universal compatibility claim is made.</span></aside>` : "";
-  return `<div class="marketplace-app">${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="${escapeHTML(state.kind)}"><div class="page-width"><a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a>${noHostsNotice}<div class="product-detail"><div class="product-detail__header">${renderDetailHeader(state.model, route, accountState, options.previewNoticeProductID)}</div>${renderProductBody(state.model, route, options)}</div></div></main></div></div>`;
+  return `<div class="marketplace-app marketplace-app--product">${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="${escapeHTML(state.kind)}"><div class="page-width"><a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a>${noHostsNotice}<div class="product-detail"><div class="product-detail__header">${renderDetailHeader(state.model, route, accountState, options.previewNoticeProductID)}</div>${renderProductBody(state.model, route, options)}</div></div></main></div></div>`;
 }
 
 function renderUnknownRoute(accountState: MarketplaceAccountState, notice?: MarketplaceAppActionNotice): string {
@@ -1037,6 +1049,46 @@ export interface MarketplaceAppOptions {
   fetcher?: FetchLike;
   window?: Window;
 }
+
+function activateAccordionPanel(panel: HTMLElement): void {
+  const gallery = panel.closest<HTMLElement>("[data-accordion-gallery]");
+  if (!gallery) return;
+  gallery.dataset.activeCategory = panel.dataset.category ?? "";
+  gallery.querySelectorAll<HTMLElement>("[data-accordion-panel]").forEach((candidate) => {
+    const active = candidate === panel;
+    candidate.classList.toggle("ag-panel--active", active);
+    candidate.classList.toggle("category-card--selected", active);
+    candidate.setAttribute("aria-pressed", String(active));
+    candidate.setAttribute("aria-current", String(active));
+  });
+}
+function resetTiltedCard(card: HTMLElement): void {
+  card.classList.remove("is-tilted");
+  card.style.setProperty("--tilt-x", "0deg");
+  card.style.setProperty("--tilt-y", "0deg");
+  card.style.setProperty("--tilt-scale", "1");
+}
+
+function updateTiltedCard(card: HTMLElement, event: PointerEvent): void {
+  const rect = card.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0 || event.pointerType === "touch") return;
+  const offsetX = event.clientX - rect.left - rect.width / 2;
+  const offsetY = event.clientY - rect.top - rect.height / 2;
+  const rotateX = (offsetY / (rect.height / 2)) * -10;
+  const rotateY = (offsetX / (rect.width / 2)) * 10;
+  card.classList.add("is-tilted");
+  card.style.setProperty("--tilt-x", `${rotateX.toFixed(2)}deg`);
+  card.style.setProperty("--tilt-y", `${rotateY.toFixed(2)}deg`);
+  card.style.setProperty("--tilt-scale", "1.035");
+}
+
+function focusTiltedCard(card: HTMLElement): void {
+  card.classList.add("is-tilted");
+  card.style.setProperty("--tilt-x", "0deg");
+  card.style.setProperty("--tilt-y", "0deg");
+  card.style.setProperty("--tilt-scale", "1.02");
+}
+
 
 export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOptions = {}): MarketplaceApp {
   const browserWindow = options.window ?? globalThis.window;
@@ -1196,6 +1248,48 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
     renderCurrent();
   };
 
+  const onPointerOver = (event: PointerEvent): void => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const card = target.closest<HTMLElement>("[data-tilted-card]");
+    if (card && (!event.relatedTarget || !(event.relatedTarget instanceof Node) || !card.contains(event.relatedTarget))) updateTiltedCard(card, event);
+    const panel = target.closest<HTMLElement>("[data-accordion-panel]");
+    if (panel && (!event.relatedTarget || !(event.relatedTarget instanceof Node) || !panel.contains(event.relatedTarget))) activateAccordionPanel(panel);
+  };
+
+  const onPointerMove = (event: PointerEvent): void => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const card = target.closest<HTMLElement>("[data-tilted-card]");
+    if (card) updateTiltedCard(card, event);
+  };
+
+  const onPointerOut = (event: PointerEvent): void => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const card = target.closest<HTMLElement>("[data-tilted-card]");
+    if (card && (!event.relatedTarget || !(event.relatedTarget instanceof Node) || !card.contains(event.relatedTarget))) resetTiltedCard(card);
+  };
+
+
+
+  const onFocusIn = (event: FocusEvent): void => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const card = target.closest<HTMLElement>("[data-tilted-card]");
+    if (card) focusTiltedCard(card);
+    const panel = target.closest<HTMLElement>("[data-accordion-panel]");
+    if (panel) activateAccordionPanel(panel);
+  };
+
+  const onFocusOut = (event: FocusEvent): void => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const card = target.closest<HTMLElement>("[data-tilted-card]");
+    if (card && (!event.relatedTarget || !(event.relatedTarget instanceof Node) || !card.contains(event.relatedTarget))) resetTiltedCard(card);
+  };
+
+
   const onClick = (event: MouseEvent): void => {
     const target = event.target;
     if (!(target instanceof Element)) return;
@@ -1348,6 +1442,36 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
   };
 
   const onKeyDown = (event: KeyboardEvent): void => {
+    const target = event.target;
+    if (target instanceof Element) {
+      const scrollGallery = target.closest<HTMLElement>("[data-bridge-gallery]");
+      if (scrollGallery && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
+        event.preventDefault();
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const reducedMotion = typeof browserWindow.matchMedia === "function" && browserWindow.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        scrollGallery.scrollTo({
+          left: Math.max(0, scrollGallery.scrollLeft + direction * Math.max(220, scrollGallery.clientWidth * 0.78)),
+          behavior: reducedMotion ? "auto" : "smooth",
+        });
+        return;
+      }
+      const panel = target.closest<HTMLElement>("[data-accordion-panel]");
+      if (panel && (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === "ArrowLeft" || event.key === "ArrowUp")) {
+        const gallery = panel.closest<HTMLElement>("[data-accordion-gallery]");
+        const panels = gallery ? [...gallery.querySelectorAll<HTMLElement>("[data-accordion-panel]")] : [];
+        const currentIndex = panels.indexOf(panel);
+        if (currentIndex >= 0 && panels.length > 0) {
+          event.preventDefault();
+          const direction = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+          const next = panels[(currentIndex + direction + panels.length) % panels.length];
+          if (next) {
+            activateAccordionPanel(next);
+            next.focus();
+          }
+        }
+        return;
+      }
+    }
     if (event.key === "Escape" && mobileMenuOpen) {
       event.preventDefault();
       setMobileMenuOpen(false, true);
@@ -1376,6 +1500,11 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
 
   const onResize = (): void => syncMobileMenu();
 
+  root.addEventListener("pointerover", onPointerOver);
+  root.addEventListener("pointermove", onPointerMove);
+  root.addEventListener("pointerout", onPointerOut);
+  root.addEventListener("focusout", onFocusOut);
+  root.addEventListener("focusin", onFocusIn);
   root.addEventListener("click", onClick);
   root.addEventListener("submit", onSubmit);
   root.addEventListener("input", onInput);
@@ -1394,7 +1523,12 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
       root.removeEventListener("input", onInput);
       root.removeEventListener("keydown", onKeyDown);
       browserWindow.removeEventListener("popstate", onPopState);
+      root.removeEventListener("pointermove", onPointerMove);
+      root.removeEventListener("pointerout", onPointerOut);
+      root.removeEventListener("focusout", onFocusOut);
       browserWindow.removeEventListener("resize", onResize);
+      root.removeEventListener("pointerover", onPointerOver);
+      root.removeEventListener("focusin", onFocusIn);
     },
   };
 }

@@ -379,3 +379,321 @@ export function releaseImmutableFingerprint(release: Release): string {
 export function nowISO(clock: () => Date = () => new Date()): ISODateString {
   return clock().toISOString();
 }
+export type AccountLifecycleState = "signed-out" | "signed-in" | "restricted" | "suspended" | "removed";
+export type DeveloperStatusState = "off" | "enabling" | "enabled" | "restricted" | "suspended" | "disabled-by-owner" | "provider-unavailable";
+export type ProviderAvailabilityState = "available" | "unavailable";
+export type SigningEnrollmentState = "not-started" | "pending" | "enrolled" | "unavailable";
+export type AccountReasonCategory =
+  | "account"
+  | "developer-status"
+  | "namespace"
+  | "terms"
+  | "publisher"
+  | "restriction"
+  | "suspension"
+  | "removal"
+  | "recovery"
+  | "transfer"
+  | "merge";
+
+export interface ToshAccountRecord {
+  id: ID;
+  displayName: string;
+  lifecycle: AccountLifecycleState;
+  developerStatus: DeveloperStatusState;
+  providerKind: "tosh";
+  providerSubjectReference: string;
+  providerAvailability: ProviderAvailabilityState;
+  publisherID?: ID;
+  selfDeclaredCountry?: string;
+  preferredPayoutCurrency?: string;
+  restrictionReason?: string;
+  createdAt: ISODateString;
+  updatedAt: ISODateString;
+}
+
+export interface ToshAccountProjection {
+  id: ID;
+  displayName: string;
+  lifecycle: AccountLifecycleState;
+  developerStatus: DeveloperStatusState;
+  publisherID?: ID;
+  provider: {
+    kind: "tosh";
+    availability: ProviderAvailabilityState;
+    state: "fresh" | "stale";
+  };
+  selfDeclaredCountry?: string;
+  preferredPayoutCurrency?: string;
+  safeRestrictionReason?: string;
+  updatedAt: ISODateString;
+}
+
+export interface PublisherProfile {
+  id: ID;
+  publisherID: ID;
+  accountID: ID;
+  namespace: string;
+  displayName: string;
+  supportContact: string;
+  supportURL: string;
+  sourceRepositoryURL?: string;
+  licenseIdentifier: string;
+  licenseURL?: string;
+  privacyPolicyURL?: string;
+  termsVersion: string;
+  termsAcceptedAt?: ISODateString;
+  signingEnrollmentState: SigningEnrollmentState;
+  signingEnrollmentReference?: string;
+  selfDeclaredCountry?: string;
+  preferredPayoutCurrency?: string;
+  createdAt: ISODateString;
+  updatedAt: ISODateString;
+}
+
+export interface PublisherProjection {
+  publisherID: ID;
+  accountID: ID;
+  namespace: string;
+  displayName: string;
+  supportContact: string;
+  supportURL: string;
+  sourceRepositoryURL?: string;
+  licenseIdentifier: string;
+  licenseURL?: string;
+  privacyPolicyURL?: string;
+  termsVersion: string;
+  termsAcceptedAt?: ISODateString;
+  signingEnrollmentState: SigningEnrollmentState;
+  selfDeclaredCountry?: string;
+  preferredPayoutCurrency?: string;
+  status: PublisherStatus;
+  developerStatus: DeveloperStatusState;
+  updatedAt: ISODateString;
+}
+
+export interface PublisherNamespaceReservation {
+  id: ID;
+  namespace: string;
+  publisherID: ID;
+  accountID: ID;
+  reservedAt: ISODateString;
+}
+
+export interface IdempotencyRecord {
+  id: ID;
+  scope: string;
+  key: string;
+  actorID: ID;
+  requestHash: string;
+  result: unknown;
+  createdAt: ISODateString;
+}
+
+export interface AccountAuditEvent {
+  id: ID;
+  accountID: ID;
+  actorID: ID;
+  publisherID?: ID;
+  action: string;
+  priorState?: string;
+  newState?: string;
+  reasonCategory: AccountReasonCategory;
+  termsVersion?: string;
+  policyVersion?: string;
+  createdAt: ISODateString;
+}
+
+export type EconomyPlan = "tosh+" | "tosh++";
+export type EarningsPeriodStatus = "open" | "calculating" | "closed" | "adjustment-open" | "locked";
+export type EarningsBalanceState = "no-earnings" | "accruing" | "pending-close" | "reserved" | "available" | "frozen" | "paid" | "adjusted" | "negative" | "abandoned";
+
+export interface EarningsAllocationLine {
+  productID: ID;
+  releaseID: ID;
+  productName: string;
+  version: string;
+  qualifiedUnits: number;
+  baseUnits: number;
+  favoriteBoostUnits: number;
+  allocationCents: number;
+  eligibility: "ordinary" | "premium" | "ordinary-and-premium" | "held" | "excluded";
+}
+
+export interface EarningsPeriodProjection {
+  id: ID;
+  plan: EconomyPlan;
+  periodStart: ISODateString;
+  periodEnd: ISODateString;
+  periodStatus: EarningsPeriodStatus;
+  currency: string;
+  netDistributableReceiptsCents: number;
+  poolRate: number;
+  policyVersion: string;
+  qualifiedUnits: number;
+  unitDenominator: number;
+  baseUnits: number;
+  favoriteBoostUnits: number;
+  allocationLines: readonly EarningsAllocationLine[];
+  reserveCents: number;
+  adjustmentCents: number;
+  safeAdjustmentReason?: string;
+}
+
+export interface EarningsBalanceProjection {
+  currency: string;
+  state: EarningsBalanceState;
+  availableCents: number;
+  pendingCents: number;
+  paidCents: number;
+  heldCents: number;
+  negativeCents: number;
+}
+
+export interface EarningsOverviewProjection {
+  providerState: "local-preview" | "unavailable";
+  stale: boolean;
+  currency: string;
+  periods: readonly EarningsPeriodProjection[];
+  balance: EarningsBalanceProjection;
+  lifetimePaidCents: number;
+}
+
+export interface StatementProjection {
+  id: ID;
+  publisherID: ID;
+  plan: EconomyPlan;
+  periodStart: ISODateString;
+  periodEnd: ISODateString;
+  periodStatus: "closed" | "locked" | "adjustment-open";
+  currency: string;
+  policyVersion: string;
+  allocationLines: readonly EarningsAllocationLine[];
+  reserveCents: number;
+  adjustmentCents: number;
+  balance: Pick<EarningsBalanceProjection, "availableCents" | "pendingCents" | "paidCents" | "heldCents" | "negativeCents">;
+  providerReference?: string;
+  immutable: true;
+  createdAt: ISODateString;
+}
+
+export type WithdrawalStatus =
+  | "not-requested"
+  | "country-unavailable"
+  | "currency-unavailable"
+  | "onboarding-required"
+  | "onboarding-pending"
+  | "verification-failed"
+  | "payout-capability-unavailable"
+  | "transfer-pending"
+  | "paid"
+  | "failed-retryable"
+  | "held"
+  | "reversed"
+  | "canceled";
+
+export interface WithdrawalAvailabilityProjection {
+  providerState: "local-preview" | "unavailable";
+  stale: boolean;
+  country: string;
+  currency: string;
+  countryAvailable: boolean;
+  currencyAvailable: boolean;
+  payoutCapability: "available" | "unavailable" | "verification-required" | "pending" | "failed";
+  minimumAmountCents?: number;
+  disclosedFeeCents?: number;
+  safeReason?: string;
+  hostedOnboardingURL?: string;
+}
+
+export interface WithdrawalRequestProjection {
+  id: ID;
+  publisherID: ID;
+  amountCents: number;
+  currency: string;
+  status: WithdrawalStatus;
+  requestedAt: ISODateString;
+  includedPeriodIDs: readonly ID[];
+  adjustmentCents: number;
+  disclosedFeeCents?: number;
+  verificationRequired: boolean;
+  frozen: boolean;
+  providerReference?: string;
+  localPreview: true;
+  safeMessage: string;
+}
+
+export interface WithdrawalProjection {
+  providerState: "local-preview" | "unavailable";
+  stale: boolean;
+  availability: WithdrawalAvailabilityProjection;
+  availableBalanceCents: number;
+  request?: WithdrawalRequestProjection;
+}
+
+export interface DashboardWidgetProjection {
+  id: ID;
+  name: string;
+  icon: string;
+  description: string;
+  supportedSizes: readonly string[];
+  states: readonly string[];
+  capabilityIDs: readonly string[];
+}
+
+export interface DashboardReleaseProjection {
+  id: ID;
+  version: string;
+  releaseNotes: string;
+  status: ReleaseStatus;
+  reviewStatus: ReviewStatus;
+  publishedAt?: ISODateString;
+  quarantinedAt?: ISODateString;
+  revokedAt?: ISODateString;
+}
+
+export interface DashboardComponentProjection {
+  id: ID;
+  hostID: ID;
+  packageFormat: string;
+  releaseChannel: ReleaseChannel;
+  capabilities: readonly CapabilityDeclaration[];
+  widgets: readonly DashboardWidgetProjection[];
+  releases: readonly DashboardReleaseProjection[];
+  currentReleaseID?: ID;
+}
+
+export interface DashboardProductProjection {
+  id: ID;
+  name: string;
+  icon: string;
+  shortDescription: string;
+  tags: readonly string[];
+  publicationStatus: ProductPublicationStatus;
+  sourceRepositoryURL?: string;
+  licenseIdentifier: string;
+  licenseURL?: string;
+  supportURL: string;
+  privacyPolicyURL?: string;
+  components: readonly DashboardComponentProjection[];
+  submissionStatuses: readonly SubmissionStatus[];
+  lifecycle: "draft" | "validating" | "under-review" | "published" | "quarantined" | "revoked" | "archived" | "superseded";
+  updatedAt: ISODateString;
+}
+
+export interface PublisherDashboardProjection {
+  providerState: "local-preview" | "unavailable";
+  stale: boolean;
+  account: ToshAccountProjection;
+  publisher?: PublisherProjection;
+  products: readonly DashboardProductProjection[];
+  earnings: EarningsOverviewProjection;
+  statements: readonly StatementProjection[];
+  withdrawal: WithdrawalProjection;
+  capabilities: {
+    canCreateDraft: boolean;
+    canSubmit: boolean;
+    canEditPublisher: boolean;
+    canRequestWithdrawal: boolean;
+  };
+}

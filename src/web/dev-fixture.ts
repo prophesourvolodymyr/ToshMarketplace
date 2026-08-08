@@ -5,14 +5,22 @@ import type {
   HostComponent,
   Product,
   Publisher,
+  PublisherProfile,
   Release,
   ReviewReport,
+  ToshAccountRecord,
   Widget,
 } from "../domain";
-import type { MarketplaceAuthorizer } from "../http";
+import type { MarketplaceAuthorizer, MarketplaceEconomyServices } from "../http";
 import { PublishingService, type ReviewProvider } from "../publishing";
 import { MemoryArtifactStore, MemoryMarketplaceStore } from "../storage";
+import { ToshAccountDomainService, createFixtureIdentityProvider } from "../account";
+import { PublisherDashboardService } from "../publisher-dashboard";
+import { MemoryEarningsProjectionProvider } from "../earnings-projections";
+import { MemoryWithdrawalBoundary } from "../withdrawal-boundary";
 
+const accountID = "account.field-guide";
+const fixtureTermsVersion = "publisher-terms-2026-01";
 const fixtureNow = "2026-08-03T00:00:00.000Z";
 const publisherID = "publisher.field-guide";
 const focusProductID = "product.focus-field-guide";
@@ -207,6 +215,8 @@ export interface MarketplaceWebFixture {
   catalog: CatalogService;
   publishing: PublishingService;
   authorizer: MarketplaceAuthorizer;
+  economy: MarketplaceEconomyServices;
+  accountToken: string;
 }
 
 export async function createMarketplaceWebFixture(): Promise<MarketplaceWebFixture> {
@@ -219,10 +229,11 @@ export async function createMarketplaceWebFixture(): Promise<MarketplaceWebFixtu
   await store.saveProduct(fixtureProduct(weatherProductID, "Weather Window", "weather", "A quick forecast for the launch bar.", [launchHostID], ["component.weather.launch"], ["weather", "planning"]));
   await store.saveComponent(fixtureComponent("component.focus.notch", focusProductID, notchHostID, "com.tosh.focus.notch", ["widget.focus.next"], [calendarCapability]));
   await store.saveComponent(fixtureComponent("component.focus.launch", focusProductID, launchHostID, "com.tosh.focus.launch", ["widget.focus.next", "widget.focus.note"], [calendarCapability]));
-  await store.saveComponent(fixtureComponent("component.weather.launch", weatherProductID, launchHostID, "com.tosh.weather.launch", ["widget.weather.today"], [networkCapability]));
+  await store.saveComponent(fixtureComponent("component.weather.launch", weatherProductID, launchHostID, "com.tosh.weather.launch", ["widget.weather.today", "widget.weather.week"], [networkCapability]));
   await store.saveWidget(fixtureWidget("widget.focus.next", "component.focus.notch", "Next up", "next", "Shows the next calendar event without opening the host app.", ["compact", "wide"], ["loading", "ready", "empty", "offline"]));
   await store.saveWidget(fixtureWidget("widget.focus.note", "component.focus.launch", "Daily note", "note", "Keeps one short intention visible in the launch bar.", ["compact"], ["ready", "empty", "permissionDenied"]));
   await store.saveWidget(fixtureWidget("widget.weather.today", "component.weather.launch", "Today", "sun", "Shows a public forecast summary and temperature range.", ["compact", "wide"], ["loading", "ready", "error", "offline"]));
+  await store.saveWidget(fixtureWidget("widget.weather.week", "component.weather.launch", "This week", "calendar", "Shows the week ahead so planning stays visible beside the launch bar.", ["compact", "wide"], ["ready", "error", "offline"]));
   await store.saveRelease(fixtureRelease("release.focus.notch.1", "component.focus.notch", notchHostID, "1.2.0", "Clearer empty state."));
   await store.saveRelease(fixtureRelease("release.focus.launch.1", "component.focus.launch", launchHostID, "1.2.0", "Keeps the daily note visible."));
   await store.saveRelease(fixtureRelease("release.weather.launch.1", "component.weather.launch", launchHostID, "2.0.1", "Better offline fallback."));
@@ -233,5 +244,50 @@ export async function createMarketplaceWebFixture(): Promise<MarketplaceWebFixtu
       return { authorized: false, status: 401, message: "Publisher authorization is required." };
     },
   };
-  return { store, artifacts, catalog, publishing, authorizer };
+  const fixtureIdentity = { accountID, publisherID };
+  const fixtureAuth = createFixtureIdentityProvider(fixtureIdentity);
+  const fixtureAccount: ToshAccountRecord = {
+    id: accountID,
+    displayName: "Field Guide Studio",
+    lifecycle: "signed-in",
+    developerStatus: "enabled",
+    providerKind: "tosh",
+    providerSubjectReference: "tosh-subject:fixture",
+    providerAvailability: "available",
+    publisherID,
+    selfDeclaredCountry: "US",
+    preferredPayoutCurrency: "USD",
+    createdAt: fixtureNow,
+    updatedAt: fixtureNow,
+  };
+  const fixtureProfile: PublisherProfile = {
+    id: `publisher-profile:${publisherID}`,
+    publisherID,
+    accountID,
+    namespace: "field-guide",
+    displayName: "Field Guide Studio",
+    supportContact: "support@field-guide.example",
+    supportURL: "https://field-guide.example/support",
+    sourceRepositoryURL: "https://github.com/tosh-company/public-field-guide",
+    licenseIdentifier: "MIT",
+    licenseURL: "https://spdx.org/licenses/MIT.html",
+    privacyPolicyURL: "https://field-guide.example/privacy",
+    termsVersion: fixtureTermsVersion,
+    termsAcceptedAt: fixtureNow,
+    signingEnrollmentState: "enrolled",
+    signingEnrollmentReference: "fixture-signing-enrollment",
+    selfDeclaredCountry: "US",
+    preferredPayoutCurrency: "USD",
+    createdAt: fixtureNow,
+    updatedAt: fixtureNow,
+  };
+  await store.saveAccount(fixtureAccount);
+  await store.savePublisherProfile(fixtureProfile);
+  await store.reservePublisherNamespace("field-guide", { id: "namespace:field-guide", namespace: "field-guide", publisherID, accountID, reservedAt: fixtureNow });
+  const accounts = new ToshAccountDomainService(store, fixtureAuth.identityProvider, () => new Date(fixtureNow));
+  const earnings = new MemoryEarningsProjectionProvider();
+  const withdrawals = new MemoryWithdrawalBoundary(store, () => new Date(fixtureNow));
+  const dashboard = new PublisherDashboardService(store, accounts, earnings, withdrawals);
+  const economy: MarketplaceEconomyServices = { identityProvider: fixtureAuth.identityProvider, accounts, dashboard };
+  return { store, artifacts, catalog, publishing, authorizer, economy, accountToken: fixtureAuth.token };
 }

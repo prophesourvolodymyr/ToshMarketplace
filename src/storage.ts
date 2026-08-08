@@ -1,15 +1,20 @@
 import { mkdir, readdir, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
 import type {
+  AccountAuditEvent,
   ArtifactRecord,
   AuditEvent,
   Host,
   HostComponent,
   ID,
+  IdempotencyRecord,
   Product,
   Publisher,
+  PublisherNamespaceReservation,
+  PublisherProfile,
   Release,
   Submission,
+  ToshAccountRecord,
   Widget,
 } from "./domain";
 import { isInstallableRelease, releaseImmutableFingerprint } from "./domain";
@@ -49,12 +54,22 @@ export interface MarketplaceStore {
   saveSubmission(submission: Submission): Promise<void>;
   appendAuditEvent(event: AuditEvent): Promise<void>;
   listAuditEvents(entityID?: ID): Promise<readonly AuditEvent[]>;
+  getAccount(id: ID): Promise<ToshAccountRecord | undefined>;
+  listAccounts(): Promise<readonly ToshAccountRecord[]>;
+  saveAccount(account: ToshAccountRecord): Promise<void>;
+  getPublisherProfile(publisherID: ID): Promise<PublisherProfile | undefined>;
+  savePublisherProfile(profile: PublisherProfile): Promise<void>;
+  reservePublisherNamespace(namespace: string, reservation: PublisherNamespaceReservation): Promise<void>;
+  getIdempotency(scope: string, key: string, actorID: ID): Promise<IdempotencyRecord | undefined>;
+  saveIdempotency(record: IdempotencyRecord): Promise<void>;
+  appendAccountAuditEvent(event: AccountAuditEvent): Promise<void>;
+  listAccountAuditEvents(accountID?: ID, publisherID?: ID): Promise<readonly AccountAuditEvent[]>;
   transaction<T>(work: (store: MarketplaceStore) => Promise<T>): Promise<T>;
 }
 
-type EntityTable = "publishers" | "products" | "hosts" | "components" | "widgets" | "releases" | "submissions" | "audit_events";
+type EntityTable = "publishers" | "products" | "hosts" | "components" | "widgets" | "releases" | "submissions" | "audit_events" | "accounts" | "publisher_profiles" | "idempotency_keys" | "account_audit_events";
 
-type Entity = Publisher | Product | Host | HostComponent | Widget | Release | Submission | AuditEvent;
+type Entity = Publisher | Product | Host | HostComponent | Widget | Release | Submission | AuditEvent | ToshAccountRecord | PublisherProfile | IdempotencyRecord | AccountAuditEvent;
 
 const tableFor = {
   publisher: "publishers",
@@ -65,6 +80,10 @@ const tableFor = {
   release: "releases",
   submission: "submissions",
   audit: "audit_events",
+  account: "accounts",
+  publisherProfile: "publisher_profiles",
+  idempotency: "idempotency_keys",
+  accountAudit: "account_audit_events",
 } as const satisfies Record<string, EntityTable>;
 
 async function readEntity<T extends Entity>(executor: SqlExecutor, table: EntityTable, id: ID): Promise<T | undefined> {
@@ -77,6 +96,16 @@ async function listEntities<T extends Entity>(executor: SqlExecutor, table: Enti
   return rows.map((row) => row.data);
 }
 
+export class NamespaceReservationConflictError extends Error {
+  public constructor(public readonly namespace: string) {
+    super("Publisher namespace is already in use.");
+    this.name = "NamespaceReservationConflictError";
+  }
+}
+
+export function storageIdempotencyID(scope: string, key: string, actorID: ID): ID {
+  return `${scope}:${actorID}:${key}`;
+}
 async function saveEntity(executor: SqlExecutor, table: EntityTable, entity: Entity): Promise<void> {
   await executor.query(
     `INSERT INTO ${table} (id, data, created_at, updated_at)
@@ -188,6 +217,55 @@ export class SqlMarketplaceStore implements MarketplaceStore {
     const events = await listEntities<AuditEvent>(this.executor, tableFor.audit);
     return entityID ? events.filter((event) => event.entityID === entityID) : events;
   }
+  public getAccount(id: ID): Promise<ToshAccountRecord | undefined> {
+    return readEntity<ToshAccountRecord>(this.executor, tableFor.account, id);
+  }
+
+  public listAccounts(): Promise<readonly ToshAccountRecord[]> {
+    return listEntities<ToshAccountRecord>(this.executor, tableFor.account);
+  }
+
+  public saveAccount(account: ToshAccountRecord): Promise<void> {
+    return saveEntity(this.executor, tableFor.account, account);
+  }
+
+  public async getPublisherProfile(publisherID: ID): Promise<PublisherProfile | undefined> {
+    const profiles = await listEntities<PublisherProfile>(this.executor, tableFor.publisherProfile);
+    return profiles.find((profile) => profile.publisherID === publisherID);
+  }
+
+  public savePublisherProfile(profile: PublisherProfile): Promise<void> {
+    return saveEntity(this.executor, tableFor.publisherProfile, profile);
+  }
+
+  public async reservePublisherNamespace(namespace: string, reservation: PublisherNamespaceReservation): Promise<void> {
+    const existing = await this.executor.query<{ publisherID: ID }>(`SELECT publisher_id AS "publisherID" FROM publisher_namespaces WHERE namespace = $1 FOR UPDATE`, [namespace]);
+    if (existing[0] && existing[0].publisherID !== reservation.publisherID) throw new NamespaceReservationConflictError(namespace);
+    await this.executor.query(
+      `INSERT INTO publisher_namespaces (namespace, publisher_id, account_id, reserved_at)
+       VALUES ($1, $2, $3, $4)
+       ON CONFLICT (namespace) DO UPDATE SET publisher_id = EXCLUDED.publisher_id, account_id = EXCLUDED.account_id`,
+      [namespace, reservation.publisherID, reservation.accountID, reservation.reservedAt],
+    );
+  }
+
+  public async getIdempotency(scope: string, key: string, actorID: ID): Promise<IdempotencyRecord | undefined> {
+    const records = await listEntities<IdempotencyRecord>(this.executor, tableFor.idempotency);
+    return records.find((record) => record.scope === scope && record.key === key && record.actorID === actorID);
+  }
+
+  public saveIdempotency(record: IdempotencyRecord): Promise<void> {
+    return saveEntity(this.executor, tableFor.idempotency, record);
+  }
+
+  public appendAccountAuditEvent(event: AccountAuditEvent): Promise<void> {
+    return saveEntity(this.executor, tableFor.accountAudit, event);
+  }
+
+  public async listAccountAuditEvents(accountID?: ID, publisherID?: ID): Promise<readonly AccountAuditEvent[]> {
+    const events = await listEntities<AccountAuditEvent>(this.executor, tableFor.accountAudit);
+    return events.filter((event) => (accountID === undefined || event.accountID === accountID) && (publisherID === undefined || event.publisherID === publisherID));
+  }
 
   public async transaction<T>(work: (store: MarketplaceStore) => Promise<T>): Promise<T> {
     return this.executor.transaction(async (transaction) => work(new SqlMarketplaceStore(transaction)));
@@ -204,6 +282,11 @@ function createMaps() {
     releases: new Map<ID, Release>(),
     submissions: new Map<ID, Submission>(),
     auditEvents: new Map<ID, AuditEvent>(),
+    accounts: new Map<ID, ToshAccountRecord>(),
+    publisherProfiles: new Map<ID, PublisherProfile>(),
+    namespaces: new Map<string, PublisherNamespaceReservation>(),
+    idempotency: new Map<ID, IdempotencyRecord>(),
+    accountAuditEvents: new Map<ID, AccountAuditEvent>(),
   };
 }
 
@@ -311,6 +394,51 @@ export class MemoryMarketplaceStore implements MarketplaceStore {
     this.maps.auditEvents.set(event.id, structuredClone(event));
   }
 
+  public getAccount(id: ID): Promise<ToshAccountRecord | undefined> {
+    return Promise.resolve(structuredClone(this.maps.accounts.get(id)));
+  }
+
+  public listAccounts(): Promise<readonly ToshAccountRecord[]> {
+    return Promise.resolve(structuredClone([...this.maps.accounts.values()]));
+  }
+
+  public async saveAccount(account: ToshAccountRecord): Promise<void> {
+    this.maps.accounts.set(account.id, structuredClone(account));
+  }
+
+  public getPublisherProfile(publisherID: ID): Promise<PublisherProfile | undefined> {
+    const profile = [...this.maps.publisherProfiles.values()].find((candidate) => candidate.publisherID === publisherID);
+    return Promise.resolve(structuredClone(profile));
+  }
+
+  public async savePublisherProfile(profile: PublisherProfile): Promise<void> {
+    this.maps.publisherProfiles.set(profile.id, structuredClone(profile));
+  }
+
+  public async reservePublisherNamespace(namespace: string, reservation: PublisherNamespaceReservation): Promise<void> {
+    const existing = this.maps.namespaces.get(namespace);
+    if (existing && existing.publisherID !== reservation.publisherID) throw new NamespaceReservationConflictError(namespace);
+    this.maps.namespaces.set(namespace, structuredClone(reservation));
+  }
+
+  public getIdempotency(scope: string, key: string, actorID: ID): Promise<IdempotencyRecord | undefined> {
+    const record = [...this.maps.idempotency.values()].find((candidate) => candidate.scope === scope && candidate.key === key && candidate.actorID === actorID);
+    return Promise.resolve(structuredClone(record));
+  }
+
+  public async saveIdempotency(record: IdempotencyRecord): Promise<void> {
+    this.maps.idempotency.set(record.id, structuredClone(record));
+  }
+
+  public async appendAccountAuditEvent(event: AccountAuditEvent): Promise<void> {
+    this.maps.accountAuditEvents.set(event.id, structuredClone(event));
+  }
+
+  public listAccountAuditEvents(accountID?: ID, publisherID?: ID): Promise<readonly AccountAuditEvent[]> {
+    const events = [...this.maps.accountAuditEvents.values()];
+    const filtered = events.filter((event) => (accountID === undefined || event.accountID === accountID) && (publisherID === undefined || event.publisherID === publisherID));
+    return Promise.resolve(structuredClone(filtered));
+  }
   public listAuditEvents(entityID?: ID): Promise<readonly AuditEvent[]> {
     const events = [...this.maps.auditEvents.values()];
     const filtered = entityID ? events.filter((event) => event.entityID === entityID) : events;

@@ -3,10 +3,12 @@ import type { CatalogService } from "../catalog";
 import { renderWidgetPreviewSVG } from "./widget-preview";
 import { createMarketplaceHandler, type MarketplaceAuthorizer } from "../http";
 import type { PublishingService } from "../publishing";
+import type { MarketplaceEconomyServices } from "../http";
 
 export interface MarketplaceWebAssets {
   html: string;
   script: string;
+  accountScript?: string;
   styles: string;
 }
 export interface MarketplaceWebServer {
@@ -38,8 +40,14 @@ export async function loadMarketplaceWebAssets(): Promise<MarketplaceWebAssets> 
     assetsPromise = Promise.all([
       readFile(new URL("./index.html", import.meta.url), "utf8"),
       buildBrowserScript(),
+      Bun.build({ entrypoints: [new URL("./account.ts", import.meta.url).pathname], target: "browser", format: "esm", minify: false }).then(async (result) => {
+        if (!result.success) throw new Error(`Unable to bundle marketplace account code${result.logs.map((log) => log.message).join(" ")}`);
+        const output = result.outputs[0];
+        if (!output) throw new Error("Marketplace account bundle produced no output.");
+        return output.text();
+      }),
       readFile(new URL("./catalog.css", import.meta.url), "utf8"),
-    ]).then(([html, script, styles]) => ({ html, script, styles }));
+    ]).then(([html, script, accountScript, styles]) => ({ html, script, accountScript, styles }));
   }
   return assetsPromise;
 }
@@ -57,6 +65,10 @@ function textResponse(body: string, contentType: string, status = 200): Response
 function isProductShellPath(pathname: string): boolean {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   return /^\/products\/[^/]+$/.test(normalized);
+}
+function isAccountShellPath(pathname: string): boolean {
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return normalized === "/account" || /^\/publishers\/[^/]+\/dashboard$/.test(normalized);
 }
 
 function isShellPath(pathname: string): boolean {
@@ -107,8 +119,14 @@ export function createMarketplaceWebHandler(
     if (url.pathname === "/assets/catalog.js" && (request.method === "GET" || request.method === "HEAD")) {
       return request.method === "HEAD" ? textResponse("", "text/javascript; charset=utf-8") : textResponse(assets.script, "text/javascript; charset=utf-8");
     }
+    if (url.pathname === "/assets/account.js" && (request.method === "GET" || request.method === "HEAD")) {
+      return request.method === "HEAD" ? textResponse("", "text/javascript; charset=utf-8") : textResponse(assets.accountScript ?? "", "text/javascript; charset=utf-8");
+    }
     if (url.pathname === "/v1" || url.pathname.startsWith("/v1/")) return apiHandler(request);
-    if (request.method === "GET" && isShellPath(url.pathname)) return textResponse(assets.html, "text/html; charset=utf-8");
+    if (request.method === "GET" && (isShellPath(url.pathname) || isAccountShellPath(url.pathname))) {
+      const html = isAccountShellPath(url.pathname) ? assets.html.replace("/assets/catalog.js", "/assets/account.js") : assets.html;
+      return textResponse(html, "text/html; charset=utf-8");
+    }
     return textResponse("Not found.", "text/plain; charset=utf-8", 404);
   };
 }
@@ -118,9 +136,10 @@ export async function createMarketplaceWebServer(
   publishing: PublishingService,
   authorizer: MarketplaceAuthorizer,
   port: number,
+  economy?: MarketplaceEconomyServices,
 ): Promise<MarketplaceWebServer> {
   const assets = await loadMarketplaceWebAssets();
-  const apiHandler = createMarketplaceHandler(catalog, publishing, authorizer);
+  const apiHandler = createMarketplaceHandler(catalog, publishing, authorizer, economy);
   return Bun.serve({ port, fetch: createMarketplaceWebHandler(apiHandler, assets, createMarketplaceWidgetPreviewHandler(catalog)) });
 }
 
