@@ -241,7 +241,7 @@ describe("F04-C public view model and safe rendering boundary", () => {
     expect(signedOutCatalog).not.toContain('class="rail-library__row"');
     expect(signedOutProduct).not.toContain('class="rail-library__row"');
     expect(signedOutCatalog).toContain("Sign in to see your app library and updates.");
-    expect(signedOutCatalog.match(/class="access-chip /g)?.length).toBe(4);
+    expect(signedOutCatalog.match(/class="access-chip /g)?.length).toBe(catalogModel.items.length);
     expect(signedOutCatalog).toContain(">Tosh+</span>");
     expect(signedOutCatalog).toContain(">Tosh++</span>");
     const expected: Readonly<Record<string, { rows: number; updates: number; plan: string }>> = {
@@ -497,12 +497,13 @@ describe("F04-C web handler and unchanged service boundary", () => {
     const { fixture } = await fixtureData();
     const handler = createMarketplaceHandler(fixture.catalog, fixture.publishing, fixture.authorizer);
     const catalogResponse = await handler(new Request("https://marketplace.test/v1/catalog/products?q=calendar"));
-    const catalogJSON = await catalogResponse.json() as { apiVersion: string; items: unknown[]; page: number; pageSize: number; total: number };
+    const catalogJSON = await catalogResponse.json() as { apiVersion: string; items: { productID?: string }[]; page: number; pageSize: number; total: number };
     expect(catalogJSON.apiVersion).toBe("v1");
     expect(Array.isArray(catalogJSON.items)).toBe(true);
     expect(catalogJSON.page).toBe(1);
     expect(catalogJSON.pageSize).toBe(24);
-    expect(catalogJSON.total).toBe(1);
+    expect(catalogJSON.total).toBeGreaterThanOrEqual(1);
+    expect(catalogJSON.items.map((item) => item.productID)).toContain("product.focus-field-guide");
     const productResponse = await handler(new Request("https://marketplace.test/v1/products/product.focus-field-guide"));
     const productJSON = await productResponse.json() as { components: { capabilities?: unknown[] }[] };
     expect(productJSON.components[0]?.capabilities).toEqual([{ id: "calendar.read", title: "Calendar events", explanation: "Reads the next event title and time so the widget can show what is coming up.", risk: "medium", dataClasses: ["calendar metadata"] }]);

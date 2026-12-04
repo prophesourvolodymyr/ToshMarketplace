@@ -18,6 +18,7 @@ import { ToshAccountDomainService, createFixtureIdentityProvider } from "../acco
 import { PublisherDashboardService } from "../publisher-dashboard";
 import { MemoryEarningsProjectionProvider } from "../earnings-projections";
 import { MemoryWithdrawalBoundary } from "../withdrawal-boundary";
+import { seedToshCompanyFixture } from "./tosh-company-fixture";
 
 const accountID = "account.field-guide";
 const fixtureTermsVersion = "publisher-terms-2026-01";
@@ -275,6 +276,7 @@ export async function createMarketplaceWebFixture(): Promise<MarketplaceWebFixtu
   await store.saveRelease(fixtureRelease("release.timer.clippy.1", "component.timer.clippy", clippyHostID, "1.0.3", "Softer end-of-block cue."));
   await store.saveRelease(fixtureRelease("release.notes.notch.1", "component.notes.notch", notchHostID, "0.9.2", "Keeps the last note in view."));
   await store.saveRelease(fixtureRelease("release.notes.clippy.1", "component.notes.clippy", clippyHostID, "0.9.2", "Keeps the last note in view."));
+  await seedToshCompanyFixture(store);
   const publishing = new PublishingService(store, artifacts, [fixtureReviewer("fixture-reviewer-a"), fixtureReviewer("fixture-reviewer-b")]);
   const catalog = new CatalogService(store);
   const authorizer: MarketplaceAuthorizer = {

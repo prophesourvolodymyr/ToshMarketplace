@@ -1,4 +1,6 @@
 import { readFile } from "node:fs/promises";
+import { extname, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { CatalogService } from "../catalog";
 import { renderWidgetPreviewSVG } from "./widget-preview";
 import { createMarketplaceHandler, type MarketplaceAuthorizer } from "../http";
@@ -68,6 +70,39 @@ function textResponse(body: string, contentType: string, status = 200): Response
   });
 }
 
+export function createMarketplaceProductAssetHandler(directory = fileURLToPath(new URL("./assets/tosh/", import.meta.url))): (request: Request) => Promise<Response> {
+  const root = resolve(directory);
+  return async (request) => {
+    if (request.method !== "GET" && request.method !== "HEAD") return textResponse("Not found.", "text/plain; charset=utf-8", 404);
+    const pathname = new URL(request.url).pathname;
+    const prefix = "/assets/tosh/";
+    if (!pathname.startsWith(prefix)) return textResponse("Not found.", "text/plain; charset=utf-8", 404);
+    let relativePath: string;
+    try {
+      relativePath = decodeURIComponent(pathname.slice(prefix.length));
+    } catch {
+      return textResponse("Not found.", "text/plain; charset=utf-8", 404);
+    }
+    if (!relativePath || relativePath.includes("\0")) return textResponse("Not found.", "text/plain; charset=utf-8", 404);
+    const target = resolve(root, relativePath);
+    if (target === root || !target.startsWith(`${root}${sep}`) || extname(target).toLowerCase() !== ".png") {
+      return textResponse("Not found.", "text/plain; charset=utf-8", 404);
+    }
+    try {
+      const image = await readFile(target);
+      return new Response(request.method === "HEAD" ? null : image, {
+        status: 200,
+        headers: {
+          "content-type": "image/png",
+          "cache-control": "public, max-age=3600",
+        },
+      });
+    } catch {
+      return textResponse("Not found.", "text/plain; charset=utf-8", 404);
+    }
+  };
+}
+
 function isProductShellPath(pathname: string): boolean {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   return /^\/products\/[^/]+$/.test(normalized);
@@ -113,6 +148,7 @@ export function createMarketplaceWebHandler(
   assets: MarketplaceWebAssets,
   widgetPreviewHandler?: (request: Request) => Promise<Response>,
   siteHandler?: MarketplaceSiteHandler,
+  productAssetHandler?: (request: Request) => Promise<Response>,
 ): (request: Request) => Promise<Response> {
   const shell = composeMarketplaceShell(assets.html, siteHandler !== undefined);
   const accountShell = shell.replace("/assets/catalog.js", "/assets/account.js");
@@ -123,6 +159,10 @@ export function createMarketplaceWebHandler(
     if (url.pathname.startsWith("/assets/widget-previews/")) {
       if (!widgetPreviewHandler) return textResponse("Not found.", "text/plain; charset=utf-8", 404);
       return widgetPreviewHandler(request);
+    }
+    if (url.pathname.startsWith("/assets/tosh/")) {
+      if (!productAssetHandler) return textResponse("Not found.", "text/plain; charset=utf-8", 404);
+      return productAssetHandler(request);
     }
     if (url.pathname === "/assets/catalog.css" && (request.method === "GET" || request.method === "HEAD")) {
       return request.method === "HEAD" ? textResponse("", "text/css; charset=utf-8") : textResponse(assets.styles, "text/css; charset=utf-8");
@@ -157,6 +197,6 @@ export async function createMarketplaceWebServer(
   const apiHandler = createMarketplaceHandler(catalog, publishing, authorizer, economy);
   const siteDirectory = options.siteDirectory === false ? undefined : (options.siteDirectory ?? process.env.TOSH_SITE_DIR);
   const siteHandler = siteDirectory ? await createMarketplaceSiteHandler(siteDirectory) : undefined;
-  return Bun.serve({ port, fetch: createMarketplaceWebHandler(apiHandler, assets, createMarketplaceWidgetPreviewHandler(catalog), siteHandler) });
+  return Bun.serve({ port, fetch: createMarketplaceWebHandler(apiHandler, assets, createMarketplaceWidgetPreviewHandler(catalog), siteHandler, createMarketplaceProductAssetHandler()) });
 }
 

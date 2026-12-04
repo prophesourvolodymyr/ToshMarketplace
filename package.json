@@ -6,7 +6,8 @@
   "scripts": {
     "test": "bun test",
     "typecheck": "bunx tsc --noEmit",
-    "web": "bun run src/web/dev-server.ts"
+    "web": "bun run src/web/dev-server.ts",
+    "sync:tosh": "bun run scripts/sync-tosh-company.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",

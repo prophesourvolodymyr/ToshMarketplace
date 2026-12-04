@@ -1,0 +1,4224 @@
+{
+  "publisher": {
+    "id": "publisher.tosh-company",
+    "username": "tosh-company",
+    "displayName": "Tosh Company"
+  },
+  "products": [
+    {
+      "productID": "tosh.calculator",
+      "bridgeDirectory": "CalculatorBridge",
+      "title": "Calculator",
+      "tagline": "A calculator for the notch and your desktop, with history and a scientific keypad",
+      "description": "Six calculator widgets: a four-function keypad, a compact one-row calculator for quick sums, a display that shows the latest result or the pinned value, a history list, a wide keypad with recent calculations, and a full scientific keypad with trigonometry, logarithms, roots, powers, factorial, constants and memory. Calculations run on this Mac, so they work offline. Type on the keyboard, tap a result to copy it, and tap a history entry to copy or reuse it.",
+      "icon": "calculator",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.calculator.1",
+          "title": "Calculates with operator precedence, percent, sign change and…",
+          "explanation": "Calculates with operator precedence, percent, sign change and a memory register on this Mac, with no network needed",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.calculator.2",
+          "title": "Offers scientific functions: sine, cosine and tangent with…",
+          "explanation": "Offers scientific functions: sine, cosine and tangent with their inverses and hyperbolic forms, in degrees or radians, plus logarithms, roots, powers, factorial, pi and e",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.calculator.3",
+          "title": "Keeps a history of recent calculations, newest first, and…",
+          "explanation": "Keeps a history of recent calculations, newest first, and reuses any entry with a tap",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.calculator.4",
+          "title": "Copies the current result or a history entry to the clipboard",
+          "explanation": "Copies the current result or a history entry to the clipboard",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.calculator.5",
+          "title": "Takes keyboard input in the keypad widgets: digits, operators,…",
+          "explanation": "Takes keyboard input in the keypad widgets: digits, operators, Return for equals, Delete for backspace and Escape to clear",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.calculator.6",
+          "title": "Opens a recent calculations popover from the scientific widget…",
+          "explanation": "Opens a recent calculations popover from the scientific widget and pins a result to the Display widget",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.calculator.7",
+          "title": "Switches between the basic and scientific keypads and lets you…",
+          "explanation": "Switches between the basic and scientific keypads and lets you pick the accent color",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "calculator",
+        "math",
+        "scientific",
+        "history",
+        "trigonometry",
+        "notch",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.calculator.basic",
+          "title": "Calculator",
+          "sizes": [
+            "grand"
+          ],
+          "style": "four-function keypad with the display above it, one accent on the operators"
+        },
+        {
+          "id": "com.toshcompany.calculator.compact",
+          "title": "Compact",
+          "sizes": [
+            "compact"
+          ],
+          "style": "one row of keys under the display for quick sums"
+        },
+        {
+          "id": "com.toshcompany.calculator.display",
+          "title": "Display",
+          "sizes": [
+            "half"
+          ],
+          "style": "latest result or the pinned value, tap to copy the result"
+        },
+        {
+          "id": "com.toshcompany.calculator.history",
+          "title": "History",
+          "sizes": [
+            "tall"
+          ],
+          "style": "recent calculations newest first, tap one to copy its result"
+        },
+        {
+          "id": "com.toshcompany.calculator.wide",
+          "title": "Calculator Wide",
+          "sizes": [
+            "full"
+          ],
+          "style": "keypad beside the recent calculations, tap one to reuse it"
+        },
+        {
+          "id": "com.toshcompany.calculator.scientific",
+          "title": "Scientific",
+          "sizes": [
+            "grand"
+          ],
+          "style": "scientific keypad with a basic and scientific switch, DEG or RAD badge, a history popover and pin in the header, trig, logs, roots, memory and constants"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.calculator/shot-1.png",
+          "source": "com.toshcompany.calculator.basic-sheet.png",
+          "width": 912,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.calculator/shot-2.png",
+          "source": "com.toshcompany.calculator.compact-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.calculator/shot-3.png",
+          "source": "com.toshcompany.calculator.display-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.calculator/shot-4.png",
+          "source": "com.toshcompany.calculator.history-sheet.png",
+          "width": 752,
+          "height": 504,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.calculator",
+        "bridgeID": "tosh.calculator"
+      },
+      "release": {
+        "id": "release.tosh-company.calculator.1",
+        "version": "1.0.0",
+        "releaseNotes": "A calculator for the notch and your desktop, with history and a scientific keypad",
+        "artifact": {
+          "digest": "afdd47024a588739c9fb7234145447907834079f88445938af5667813e581adc",
+          "objectKey": "widgets/CalculatorBridge/dist/CalculatorBridge.notchbridge",
+          "sizeBytes": 2230437,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "CalculatorBridge",
+          "binaryDigest": "52719441a24cbac07ac23be4ebceb8b36d1a887605350b0b0aaa2d320c11e213",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.calendar",
+      "bridgeDirectory": "CalendarBridge",
+      "title": "Calendar",
+      "tagline": "Your next event, your day and your month, in the notch",
+      "description": "Calendar widgets for NotchinTosh: a big date, a date counter, the next event with a countdown, a day agenda and timeline, week and month grids, and a day popover with an Add Event form. Events come from the calendars already on your Mac through EventKit. The next event can take over the notch with a live countdown shortly before it starts.",
+      "icon": "calendar",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.calendar.1",
+          "title": "Reads events from the calendars on your Mac through EventKit",
+          "explanation": "Reads events from the calendars on your Mac through EventKit",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.calendar.2",
+          "title": "Opens a day popover with the agenda and an Add Event form",
+          "explanation": "Opens a day popover with the agenda and an Add Event form",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.calendar.3",
+          "title": "Adds events only to calendars that accept changes",
+          "explanation": "Adds events only to calendars that accept changes",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.calendar.4",
+          "title": "Shows the next event with a live countdown in the notch before…",
+          "explanation": "Shows the next event with a live countdown in the notch before it starts",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.calendar.5",
+          "title": "Lays out agendas, an hour timeline, week ribbons, two-week and…",
+          "explanation": "Lays out agendas, an hour timeline, week ribbons, two-week and month grids with week numbers",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.calendar.6",
+          "title": "Filters calendars, picks the first weekday, 12 or 24 hour time…",
+          "explanation": "Filters calendars, picks the first weekday, 12 or 24 hour time and shows declined events",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.calendar.7",
+          "title": "Needs no account, API key or network access",
+          "explanation": "Needs no account, API key or network access",
+          "risk": "medium",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "calendar",
+        "events",
+        "agenda",
+        "month",
+        "week",
+        "countdown",
+        "eventkit",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.calendar.big-date",
+          "title": "Big Date",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "red accent, oversized day number over weekday and month"
+        },
+        {
+          "id": "com.toshcompany.calendar.month-year",
+          "title": "Month Name",
+          "sizes": [
+            "half",
+            "compact"
+          ],
+          "style": "red accent, month and year with the week number"
+        },
+        {
+          "id": "com.toshcompany.calendar.event-countdown",
+          "title": "Countdown",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "large countdown digits to the next event"
+        },
+        {
+          "id": "com.toshcompany.calendar.up-next-pill",
+          "title": "Up Next",
+          "sizes": [
+            "half",
+            "compact"
+          ],
+          "style": "compact pill with the next event and its start time"
+        },
+        {
+          "id": "com.toshcompany.calendar.next-event",
+          "title": "Next Event",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "next event card, live countdown in the notch before it starts"
+        },
+        {
+          "id": "com.toshcompany.calendar.agenda",
+          "title": "Agenda",
+          "sizes": [
+            "large",
+            "grand"
+          ],
+          "style": "day agenda rows with calendar color bars and the month beside"
+        },
+        {
+          "id": "com.toshcompany.calendar.day-timeline",
+          "title": "Day Timeline",
+          "sizes": [
+            "full",
+            "grand"
+          ],
+          "style": "hour timeline of the selected day with event blocks"
+        },
+        {
+          "id": "com.toshcompany.calendar.week-ribbon",
+          "title": "Week",
+          "sizes": [
+            "wide",
+            "full"
+          ],
+          "style": "seven day cells with event dots and today's agenda"
+        },
+        {
+          "id": "com.toshcompany.calendar.two-week",
+          "title": "Two Weeks",
+          "sizes": [
+            "full"
+          ],
+          "style": "two weeks of day cells with event previews"
+        },
+        {
+          "id": "com.toshcompany.calendar.month-grid",
+          "title": "Month",
+          "sizes": [
+            "large",
+            "grand"
+          ],
+          "style": "month grid with week numbers, today ring and selected day"
+        },
+        {
+          "id": "com.toshcompany.calendar.date-counter",
+          "title": "Date Counter",
+          "sizes": [
+            "half",
+            "compact"
+          ],
+          "style": "today's day number as a small tappable counter"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.calendar/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 648,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.calendar/shot-2.png",
+          "source": "com.toshcompany.calendar.big-date-sheet.png",
+          "width": 752,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.calendar/shot-3.png",
+          "source": "com.toshcompany.calendar.month-year-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.calendar/shot-4.png",
+          "source": "com.toshcompany.calendar.event-countdown-sheet.png",
+          "width": 752,
+          "height": 504,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.calendar",
+        "bridgeID": "tosh.calendar"
+      },
+      "release": {
+        "id": "release.tosh-company.calendar.1",
+        "version": "1.0.0",
+        "releaseNotes": "Your next event, your day and your month, in the notch",
+        "artifact": {
+          "digest": "0648a60479dce69899ffffef16927bca95e10d78eb3252db0509a3dbcd356539",
+          "objectKey": "widgets/CalendarBridge/dist/CalendarBridge.notchbridge",
+          "sizeBytes": 2392892,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "CalendarBridge",
+          "binaryDigest": "80941646319448313223743d7fdf12d8520972fa876e42c44c18dc07d3c77299",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.claude-code",
+      "bridgeDirectory": "ClaudeCodeBridge",
+      "title": "Claude Code",
+      "tagline": "Claude Code usage, cost and live sessions in the notch",
+      "description": "Claude Code widgets for NotchinTosh: the 5-hour usage window, token totals for the day and the week, estimated API-equivalent cost, a context gauge and the sessions that are working right now. Everything is read locally from the Claude Code logs on your Mac. Live activities show a session while it works, when it needs attention and when a turn finishes.",
+      "icon": "claude",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work",
+        "develop"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.claude-code.1",
+          "title": "Reads Claude Code session logs from ~/.claude on your Mac,…",
+          "explanation": "Reads Claude Code session logs from ~/.claude on your Mac, read-only",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.claude-code.2",
+          "title": "Tails the newest part of large transcripts so big logs never…",
+          "explanation": "Tails the newest part of large transcripts so big logs never load in full",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.claude-code.3",
+          "title": "Shows the 5-hour usage window with its reset time, plus tokens…",
+          "explanation": "Shows the 5-hour usage window with its reset time, plus tokens per hour and per day",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.claude-code.4",
+          "title": "Estimates API-equivalent cost from built-in model prices",
+          "explanation": "Estimates API-equivalent cost from built-in model prices",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.claude-code.5",
+          "title": "Lists working, waiting and just-finished sessions with their…",
+          "explanation": "Lists working, waiting and just-finished sessions with their project and model",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.claude-code.6",
+          "title": "Posts live activities when a session starts working, needs…",
+          "explanation": "Posts live activities when a session starts working, needs attention or finishes a turn",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.claude-code.7",
+          "title": "Sets the 5-hour budget from your highest recent block or a…",
+          "explanation": "Sets the 5-hour budget from your highest recent block or a custom token number, with a pace estimate; Ultra shows spend without a gauge",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.claude-code.8",
+          "title": "Can hide project names for screen sharing",
+          "explanation": "Can hide project names for screen sharing",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.claude-code.9",
+          "title": "Needs no account, API key or network access",
+          "explanation": "Needs no account, API key or network access",
+          "risk": "medium",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "claude",
+        "claude-code",
+        "ai",
+        "tokens",
+        "usage",
+        "cost",
+        "sessions",
+        "developer",
+        "work",
+        "develop"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.claude-code.indicator",
+          "title": "Claude",
+          "sizes": [
+            "half"
+          ],
+          "style": "pulsing accent dot while Claude Code works"
+        },
+        {
+          "id": "com.toshcompany.claude-code.usage-ring",
+          "title": "5-Hour Usage",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "accent progress ring with the budget percentage and reset time"
+        },
+        {
+          "id": "com.toshcompany.claude-code.status-strip",
+          "title": "Usage Strip",
+          "sizes": [
+            "wide"
+          ],
+          "style": "accent budget bar with the percentage and reset time"
+        },
+        {
+          "id": "com.toshcompany.claude-code.token-sparkline",
+          "title": "Tokens 24h",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "accent sparkline of tokens per hour over the last day"
+        },
+        {
+          "id": "com.toshcompany.claude-code.cost-today",
+          "title": "Cost Today",
+          "sizes": [
+            "half",
+            "compact"
+          ],
+          "style": "large estimated dollar cost with today's token count"
+        },
+        {
+          "id": "com.toshcompany.claude-code.weekly-usage",
+          "title": "This Week",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "seven daily token bars with the weekly total"
+        },
+        {
+          "id": "com.toshcompany.claude-code.session-card",
+          "title": "Session",
+          "sizes": [
+            "large",
+            "extended",
+            "full"
+          ],
+          "style": "most active session with live phase, turn timing and context"
+        },
+        {
+          "id": "com.toshcompany.claude-code.active-sessions",
+          "title": "Active Sessions",
+          "sizes": [
+            "large",
+            "full",
+            "grand"
+          ],
+          "style": "rows of working and just-finished sessions with a refresh button"
+        },
+        {
+          "id": "com.toshcompany.claude-code.context-gauge",
+          "title": "Context",
+          "sizes": [
+            "half"
+          ],
+          "style": "gauge of the latest session's context window fill"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.claude-code/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 1834,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.claude-code/shot-2.png",
+          "source": "com.toshcompany.claude-code.indicator-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.claude-code/shot-3.png",
+          "source": "com.toshcompany.claude-code.usage-ring-sheet.png",
+          "width": 752,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.claude-code/shot-4.png",
+          "source": "com.toshcompany.claude-code.status-strip-sheet.png",
+          "width": 912,
+          "height": 356,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.claude-code",
+        "bridgeID": "tosh.claude-code"
+      },
+      "release": {
+        "id": "release.tosh-company.claude-code.1",
+        "version": "1.0.0",
+        "releaseNotes": "Claude Code usage, cost and live sessions in the notch",
+        "artifact": {
+          "digest": "ed5262e3e801b29f5bed7cb7507e04fefaaca7067b3ac73b2034519fac0caead",
+          "objectKey": "widgets/ClaudeCodeBridge/dist/ClaudeCodeBridge.notchbridge",
+          "sizeBytes": 2473774,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "ClaudeCodeBridge",
+          "binaryDigest": "e96a0aafb9b2cfc058365ed8c40493bfc5a21f7c51c50b73472fbb21aa36f188",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.command-center",
+      "bridgeDirectory": "CommandCenterBridge",
+      "title": "Command Center",
+      "tagline": "Control Center tiles for everyday Mac switches",
+      "description": "Quick tiles for Dark Mode, Caffeinate, Mute, Hidden Files, Show Desktop, volume, screenshots and more, a configurable one-tap action, a Favorites strip of four tiles, and a keyboard clean timer that locks the keyboard and blacks out the display with a live countdown in the notch.",
+      "icon": "command",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.command-center.1",
+          "title": "Runs Mac actions with system tools, no shell",
+          "explanation": "Runs Mac actions with system tools, no shell",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.command-center.2",
+          "title": "Keeps the Mac awake with Caffeinate while its tile is on",
+          "explanation": "Keeps the Mac awake with Caffeinate while its tile is on",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.command-center.3",
+          "title": "Shows Focus state on its tile and keeps it in sync",
+          "explanation": "Shows Focus state on its tile and keeps it in sync",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.command-center.4",
+          "title": "Locks the keyboard and blacks out the display for 5 to 25…",
+          "explanation": "Locks the keyboard and blacks out the display for 5 to 25 minutes",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.command-center.5",
+          "title": "Shows a live Keyboard Clean activity in the notch",
+          "explanation": "Shows a live Keyboard Clean activity in the notch",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.command-center.6",
+          "title": "Opens apps and runs Shortcuts you name",
+          "explanation": "Opens apps and runs Shortcuts you name",
+          "risk": "medium",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "command center",
+        "quick actions",
+        "shortcuts",
+        "keyboard",
+        "focus",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.command-center.dark-mode",
+          "title": "Dark Mode",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile, orange accent when on"
+        },
+        {
+          "id": "com.toshcompany.command-center.caffeinate",
+          "title": "Caffeinate",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile, orange accent when on"
+        },
+        {
+          "id": "com.toshcompany.command-center.mute",
+          "title": "Mute",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile, orange accent when on"
+        },
+        {
+          "id": "com.toshcompany.command-center.hidden-files",
+          "title": "Hidden Files",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile, orange accent when on"
+        },
+        {
+          "id": "com.toshcompany.command-center.empty-trash",
+          "title": "Empty Trash",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile, tap twice to confirm"
+        },
+        {
+          "id": "com.toshcompany.command-center.restart",
+          "title": "Restart",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile, tap twice to confirm"
+        },
+        {
+          "id": "com.toshcompany.command-center.clear-clipboard",
+          "title": "Clear Clipboard",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.launch-app",
+          "title": "Open App",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.lock",
+          "title": "Lock Screen",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.sleep-display",
+          "title": "Sleep Display",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.screenshot",
+          "title": "Screenshot",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.screen-recording",
+          "title": "Record Screen",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.activity-monitor",
+          "title": "Activity",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.show-desktop",
+          "title": "Show Desktop",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.volume-up",
+          "title": "Volume Up",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.volume-down",
+          "title": "Volume Down",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.do-not-disturb",
+          "title": "Focus",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile, orange accent when Focus is on"
+        },
+        {
+          "id": "com.toshcompany.command-center.run-shortcut",
+          "title": "Run Shortcut",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.quick-action",
+          "title": "Quick Action",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "configurable glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.clean-keyboard",
+          "title": "Clean Keyboard",
+          "sizes": [
+            "half"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.clean-keyboard-timer",
+          "title": "Keyboard Timer",
+          "sizes": [
+            "large"
+          ],
+          "style": "glass timer with 5 to 25 minute ruler"
+        },
+        {
+          "id": "com.toshcompany.command-center.favorites",
+          "title": "Favorites",
+          "sizes": [
+            "wide"
+          ],
+          "style": "four glass tiles, each one tap, chosen in settings"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.command-center/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 716,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.command-center/shot-2.png",
+          "source": "com.toshcompany.command-center.dark-mode-sheet.png",
+          "width": 752,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.command-center/shot-3.png",
+          "source": "com.toshcompany.command-center.caffeinate-sheet.png",
+          "width": 752,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.command-center/shot-4.png",
+          "source": "com.toshcompany.command-center.mute-sheet.png",
+          "width": 752,
+          "height": 504,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.command-center",
+        "bridgeID": "tosh.command-center"
+      },
+      "release": {
+        "id": "release.tosh-company.command-center.1",
+        "version": "1.0.0",
+        "releaseNotes": "Control Center tiles for everyday Mac switches",
+        "artifact": {
+          "digest": "15b25530d1c5d1737960963146fed064ce1183938025cd07a46c7321040d0386",
+          "objectKey": "widgets/CommandCenterBridge/dist/CommandCenterBridge.notchbridge",
+          "sizeBytes": 2243013,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "CommandCenterBridge",
+          "binaryDigest": "2f5be4839305c16f8a3487b18e4626e8047fb9e0bd418f03dec1e45626124794",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.fitness",
+      "bridgeDirectory": "FitnessBridge",
+      "title": "Fitness",
+      "tagline": "Activity rings, steps, heart rate and workouts at a glance.",
+      "description": "Apple Fitness style widgets: bold rings, big rounded numbers and dark glass with one accent per metric. Reads a free, keyless inbox file of your day's activity, celebrates each ring as it closes, and shows a live workout activity while a workout is in progress. Demo data appears only in previews.",
+      "icon": "fitness",
+      "category": "health & fitness",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.fitness.1",
+          "title": "Activity rings with ring-closed celebrations",
+          "explanation": "Activity rings with ring-closed celebrations",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.fitness.2",
+          "title": "Steps, heart rate, calories, distance and sleep",
+          "explanation": "Steps, heart rate, calories, distance and sleep",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.fitness.3",
+          "title": "Weekly, monthly, trend, streak and full-day views",
+          "explanation": "Weekly, monthly, trend, streak and full-day views",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.fitness.4",
+          "title": "Live workout activity while a workout runs",
+          "explanation": "Live workout activity while a workout runs",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.fitness.5",
+          "title": "Free and keyless: reads a local inbox file",
+          "explanation": "Free and keyless: reads a local inbox file",
+          "risk": "medium",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "fitness",
+        "activity",
+        "rings",
+        "steps",
+        "heart rate",
+        "workout",
+        "sleep",
+        "health",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.fitness.rings",
+          "title": "Activity Rings",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "Bold activity rings on dark glass"
+        },
+        {
+          "id": "com.toshcompany.fitness.steps",
+          "title": "Steps",
+          "sizes": [
+            "large",
+            "extended"
+          ],
+          "style": "Big rounded numeral on a mint accent"
+        },
+        {
+          "id": "com.toshcompany.fitness.heart",
+          "title": "Heart Rate",
+          "sizes": [
+            "compact",
+            "extended"
+          ],
+          "style": "Big bpm numeral in red"
+        },
+        {
+          "id": "com.toshcompany.fitness.week",
+          "title": "Weekly Activity",
+          "sizes": [
+            "extended",
+            "full"
+          ],
+          "style": "Seven-day bars on dark glass"
+        },
+        {
+          "id": "com.toshcompany.fitness.month",
+          "title": "Month",
+          "sizes": [
+            "grand"
+          ],
+          "style": "Closed-day calendar grid"
+        },
+        {
+          "id": "com.toshcompany.fitness.distance",
+          "title": "Distance & Pace",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "Blue distance numeral with pace"
+        },
+        {
+          "id": "com.toshcompany.fitness.workout",
+          "title": "Last Workout",
+          "sizes": [
+            "large",
+            "extended"
+          ],
+          "style": "Workout card with live elapsed timer"
+        },
+        {
+          "id": "com.toshcompany.fitness.streak",
+          "title": "Streak",
+          "sizes": [
+            "tall",
+            "large"
+          ],
+          "style": "Big day count on dark glass"
+        },
+        {
+          "id": "com.toshcompany.fitness.sleep",
+          "title": "Sleep",
+          "sizes": [
+            "compact",
+            "extended"
+          ],
+          "style": "Indigo sleep duration"
+        },
+        {
+          "id": "com.toshcompany.fitness.goals",
+          "title": "Goal Strip",
+          "sizes": [
+            "wide"
+          ],
+          "style": "Goal progress strip on dark glass"
+        },
+        {
+          "id": "com.toshcompany.fitness.trend",
+          "title": "Trend",
+          "sizes": [
+            "compact",
+            "full"
+          ],
+          "style": "Selectable metric sparkline"
+        },
+        {
+          "id": "com.toshcompany.fitness.today",
+          "title": "Today",
+          "sizes": [
+            "full",
+            "grand"
+          ],
+          "style": "Full-day rings and stats"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.fitness/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 648,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.fitness/shot-2.png",
+          "source": "com.toshcompany.fitness.rings-sheet.png",
+          "width": 752,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.fitness/shot-3.png",
+          "source": "com.toshcompany.fitness.steps-sheet.png",
+          "width": 1144,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.fitness/shot-4.png",
+          "source": "com.toshcompany.fitness.heart-sheet.png",
+          "width": 1144,
+          "height": 504,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.fitness",
+        "bridgeID": "tosh.fitness"
+      },
+      "release": {
+        "id": "release.tosh-company.fitness.1",
+        "version": "1.0.0",
+        "releaseNotes": "Activity rings, steps, heart rate and workouts at a glance.",
+        "artifact": {
+          "digest": "a1b19c97f02b6b3aa8d688e6b2db9a8e87afd8fae32d734cf2e3e63fe740a31c",
+          "objectKey": "widgets/FitnessBridge/dist/FitnessBridge.notchbridge",
+          "sizeBytes": 2503548,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "FitnessBridge",
+          "binaryDigest": "268e6f477c714a01fca31ca9b5c3c30361694ad3b10d0dfbadc614b6a7918bc2",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.messages",
+      "bridgeDirectory": "MessagesBridge",
+      "title": "Messages",
+      "tagline": "Recent chats, replies, photos and voice notes from Messages, right on the notch and desktop",
+      "description": "Nine Messages widgets: a list of recent conversations, an unread count, pinned contacts, a strip with the latest incoming message, a single-contact card with a reply field, a thread with the latest bubbles, a photo viewer, a quick reply field and a voice note recorder. Tapping a chat opens a popover with its latest messages, quick reply chips and a reply field. A live activity announces new incoming messages with inline reply, voice, photo, open and discard actions. The bridge reads conversations from the Messages database on this Mac and sends through the Messages app, so it runs no network service of its own. Turn on Hide Previews to keep message text out of every widget.",
+      "icon": "messages",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work",
+        "create"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.messages.1",
+          "title": "Reads recent conversations and messages from the Messages…",
+          "explanation": "Reads recent conversations and messages from the Messages database on this Mac",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.messages.2",
+          "title": "Sends replies, photos and voice notes through the Messages app…",
+          "explanation": "Sends replies, photos and voice notes through the Messages app with the Automation permission",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.messages.3",
+          "title": "Opens a chat popover from chat widgets with the latest…",
+          "explanation": "Opens a chat popover from chat widgets with the latest bubbles, a reply field and an Open in Messages button",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.messages.4",
+          "title": "Chooses chats from a searchable picker, and pins up to four…",
+          "explanation": "Chooses chats from a searchable picker, and pins up to four contacts to the Pinned Contacts widget",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.messages.5",
+          "title": "Shows quick reply chips from each widget's Quick Replies field…",
+          "explanation": "Shows quick reply chips from each widget's Quick Replies field in the popover, Single Contact and the live activity",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.messages.6",
+          "title": "Shows a live activity for new incoming messages with inline…",
+          "explanation": "Shows a live activity for new incoming messages with inline reply, voice, photo and open actions",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.messages.7",
+          "title": "Expands a photo thumbnail to a larger view from the Photo…",
+          "explanation": "Expands a photo thumbnail to a larger view from the Photo Message widget and the live activity",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.messages.8",
+          "title": "Leaves muted chats out of alerts and the unread count, and…",
+          "explanation": "Leaves muted chats out of alerts and the unread count, and alerts at most once every 30 seconds per chat",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.messages.9",
+          "title": "Hides message text in every widget and in the live activity…",
+          "explanation": "Hides message text in every widget and in the live activity when Hide Previews is on",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.messages.10",
+          "title": "Uses Contacts to show names for one-to-one chats and senders…",
+          "explanation": "Uses Contacts to show names for one-to-one chats and senders when access is granted",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.messages.11",
+          "title": "Shows a calm placeholder with an Open Settings button until…",
+          "explanation": "Shows a calm placeholder with an Open Settings button until Full Disk Access is granted, which asks the host to request it",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.messages.12",
+          "title": "Records short voice notes with the microphone and sends them…",
+          "explanation": "Records short voice notes with the microphone and sends them as audio files",
+          "risk": "medium",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "messages",
+        "imessage",
+        "sms",
+        "chat",
+        "reply",
+        "voice",
+        "photos",
+        "notch",
+        "work",
+        "create"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.messages.conversations",
+          "title": "Conversations",
+          "sizes": [
+            "full",
+            "grand"
+          ],
+          "style": "list of up to eight recent chats with avatars, previews and unread badges, tap a row to open its chat popover"
+        },
+        {
+          "id": "com.toshcompany.messages.unread",
+          "title": "Unread Badge",
+          "sizes": [
+            "half"
+          ],
+          "style": "count of unread messages, leaving out muted chats"
+        },
+        {
+          "id": "com.toshcompany.messages.pinned",
+          "title": "Pinned Contacts",
+          "sizes": [
+            "wide"
+          ],
+          "style": "four pinned contacts as avatars with first name and unread badge, tap one to open its chat popover"
+        },
+        {
+          "id": "com.toshcompany.messages.strip",
+          "title": "Message Strip",
+          "sizes": [
+            "wide"
+          ],
+          "style": "the latest incoming message in one line, tap to open its chat popover"
+        },
+        {
+          "id": "com.toshcompany.messages.contact",
+          "title": "Single Contact",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "one contact's last message, with quick reply chips and a reply field at large size"
+        },
+        {
+          "id": "com.toshcompany.messages.thread",
+          "title": "Thread",
+          "sizes": [
+            "large",
+            "grand"
+          ],
+          "style": "chat bubbles with mine in the accent color, up to three or eight bubbles, tap to open its chat popover"
+        },
+        {
+          "id": "com.toshcompany.messages.photo",
+          "title": "Photo Message",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "latest photo from a chat as a thumbnail, tap to expand it"
+        },
+        {
+          "id": "com.toshcompany.messages.quickreply",
+          "title": "Quick Reply",
+          "sizes": [
+            "compact",
+            "wide"
+          ],
+          "style": "reply field and send button for a chosen chat, with quick reply chips at wide size"
+        },
+        {
+          "id": "com.toshcompany.messages.voice",
+          "title": "Voice Message",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "record a voice note, watch its length, then send or discard it"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.messages/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 776,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.messages/shot-2.png",
+          "source": "com.toshcompany.messages.conversations-sheet.png",
+          "width": 1756,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.messages/shot-3.png",
+          "source": "com.toshcompany.messages.unread-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.messages/shot-4.png",
+          "source": "com.toshcompany.messages.pinned-sheet.png",
+          "width": 912,
+          "height": 356,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.messages",
+        "bridgeID": "tosh.messages"
+      },
+      "release": {
+        "id": "release.tosh-company.messages.1",
+        "version": "1.0.0",
+        "releaseNotes": "Recent chats, replies, photos and voice notes from Messages, right on the notch and desktop",
+        "artifact": {
+          "digest": "d9ab08d78c3c5dc83f0a5c377f090556181cb75569b989f8e215030fc717d0a4",
+          "objectKey": "widgets/MessagesBridge/dist/MessagesBridge.notchbridge",
+          "sizeBytes": 2527889,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "MessagesBridge",
+          "binaryDigest": "ec54f946cb1865b9289d1ab898e70918505150ba98507f91d8ad78be93c843e3",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.moon",
+      "bridgeDirectory": "MoonBridge",
+      "title": "Moon",
+      "tagline": "The moon's phase, rise and set, in the notch and on your desktop",
+      "description": "Eight moon widgets: a photographic moon with its phase and the next full and new moon, a lit-fraction dial, a month calendar with a moon on every day, moonrise and moonset with an altitude arc, a week of moons, a small moon, an age ring and the next four phases. Full moons get a Supermoon, Micro moon or Blue Moon label when they qualify. Phases are calculated on this Mac, so they work offline. Moonrise uses a latitude and longitude you set or your location. Phase alerts and an optional moonrise alert appear as live activities in the notch.",
+      "icon": "moon",
+      "category": "science",
+      "marketplaceCategories": [
+        "work",
+        "play"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.moon.1",
+          "title": "Calculates moon phase, illumination, age and the next full and…",
+          "explanation": "Calculates moon phase, illumination, age and the next full and new moon on this Mac, with no network needed",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.moon.2",
+          "title": "Shows moonrise and moonset for a set latitude and longitude,…",
+          "explanation": "Shows moonrise and moonset for a set latitude and longitude, or for your location when you allow Location",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.moon.3",
+          "title": "Sends live activities in the notch on full, new and quarter…",
+          "explanation": "Sends live activities in the notch on full, new and quarter moon days, and an optional moonrise alert before the moon rises",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.moon.4",
+          "title": "Lets you pick the accent color, the hemisphere so the lit side…",
+          "explanation": "Lets you pick the accent color, the hemisphere so the lit side matches your sky, the time zone and the first day of the week",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.moon.5",
+          "title": "Opens a details popover from the phase widget",
+          "explanation": "Opens a details popover from the phase widget",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.moon.6",
+          "title": "Labels full moons as Supermoon, Micro moon or Blue Moon,…",
+          "explanation": "Labels full moons as Supermoon, Micro moon or Blue Moon, worked out on this Mac",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "moon",
+        "lunar",
+        "phases",
+        "astronomy",
+        "moonrise",
+        "calendar",
+        "notch",
+        "work",
+        "play"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.moon.phase",
+          "title": "Moon Phase",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "photographic moon at full size, illumination, phase name or full-moon label, next full and new moon, details popover"
+        },
+        {
+          "id": "com.toshcompany.moon.dial",
+          "title": "Moon Dial",
+          "sizes": [
+            "large",
+            "grand"
+          ],
+          "style": "dotted dial with a moon marker for the lit fraction, the percentage in the center and a full-moon label when one applies, one accent"
+        },
+        {
+          "id": "com.toshcompany.moon.calendar",
+          "title": "Moon Calendar",
+          "sizes": [
+            "grand"
+          ],
+          "style": "month grid with the phase moon on every day, today highlighted in the accent"
+        },
+        {
+          "id": "com.toshcompany.moon.rise",
+          "title": "Moonrise & Set",
+          "sizes": [
+            "compact",
+            "extended"
+          ],
+          "style": "moonrise and moonset times, with the moon on its altitude arc and current altitude"
+        },
+        {
+          "id": "com.toshcompany.moon.week",
+          "title": "Week of Moons",
+          "sizes": [
+            "wide",
+            "full"
+          ],
+          "style": "seven moons for the next seven days with their illumination"
+        },
+        {
+          "id": "com.toshcompany.moon.compact",
+          "title": "Moon",
+          "sizes": [
+            "half"
+          ],
+          "style": "small moon with its illumination percentage and phase name"
+        },
+        {
+          "id": "com.toshcompany.moon.age",
+          "title": "Age Ring",
+          "sizes": [
+            "large",
+            "tall"
+          ],
+          "style": "ring of the 29.5-day lunar cycle with the moon marking today"
+        },
+        {
+          "id": "com.toshcompany.moon.next",
+          "title": "Next Phases",
+          "sizes": [
+            "large",
+            "extended"
+          ],
+          "style": "next four phases in order with their dates and times"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.moon/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 1240,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.moon/shot-2.png",
+          "source": "com.toshcompany.moon.phase-sheet.png",
+          "width": 1348,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.moon/shot-3.png",
+          "source": "com.toshcompany.moon.dial-sheet.png",
+          "width": 1348,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.moon/shot-4.png",
+          "source": "com.toshcompany.moon.calendar-sheet.png",
+          "width": 912,
+          "height": 800,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.moon",
+        "bridgeID": "tosh.moon"
+      },
+      "release": {
+        "id": "release.tosh-company.moon.1",
+        "version": "1.0.0",
+        "releaseNotes": "The moon's phase, rise and set, in the notch and on your desktop",
+        "artifact": {
+          "digest": "c157027448e1dd94986f55e6962933dc8bccd4607dde8676fa51d6fb863ca43c",
+          "objectKey": "widgets/MoonBridge/dist/MoonBridge.notchbridge",
+          "sizeBytes": 2683459,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 6,
+          "binaryName": "MoonBridge",
+          "binaryDigest": "e7fad68937a3a0413890e8b0c73f2fec49cdddf226c632274fef94ece5c8d628",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.obsidian",
+      "bridgeDirectory": "ObsidianBridge",
+      "title": "Obsidian",
+      "tagline": "Your Obsidian vault in the notch: notes, tasks and quick capture",
+      "description": "Recent, pinned, random and searched notes from your Obsidian vault, one tap away in the notch. Today's daily note has its own tile with its open tasks, and a live activity shows the next one. Quick Capture appends a timed bullet to today's daily note or to an inbox note. Tasks and the daily note tick checkboxes in the note they came from, and Vault Stats shows note, open task and link counts. Everything is read from the vault folder on your Mac with no network access.",
+      "icon": "obsidian",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work",
+        "create"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.obsidian.1",
+          "title": "Reads the Markdown notes in your vault folder on this Mac,…",
+          "explanation": "Reads the Markdown notes in your vault folder on this Mac, with no network access",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.obsidian.2",
+          "title": "Opens notes in Obsidian, and creates today's daily note when…",
+          "explanation": "Opens notes in Obsidian, and creates today's daily note when it is missing",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.obsidian.3",
+          "title": "Appends timed bullets from Quick Capture to today's daily note…",
+          "explanation": "Appends timed bullets from Quick Capture to today's daily note or an inbox note",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.obsidian.4",
+          "title": "Ticks task checkboxes in place, and refuses to write over a…",
+          "explanation": "Ticks task checkboxes in place, and refuses to write over a note that changed in Obsidian",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.obsidian.5",
+          "title": "Pins notes into a strip, and searches note titles and phrases…",
+          "explanation": "Pins notes into a strip, and searches note titles and phrases in the vault",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.obsidian.6",
+          "title": "Shows the next open task of the day as a live activity in the…",
+          "explanation": "Shows the next open task of the day as a live activity in the notch",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.obsidian.7",
+          "title": "Reads the Markdown notes in your chosen vault folder on this Mac",
+          "explanation": "Reads the Markdown notes in your chosen vault folder on this Mac",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "obsidian",
+        "notes",
+        "markdown",
+        "tasks",
+        "journal",
+        "productivity",
+        "notch",
+        "work",
+        "create"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.obsidian.recent-notes",
+          "title": "Recent Notes",
+          "sizes": [
+            "compact",
+            "large",
+            "grand"
+          ],
+          "style": "bold note title with its folder below and age on the right, ellipsis menu per row, one accent"
+        },
+        {
+          "id": "com.toshcompany.obsidian.daily-note",
+          "title": "Daily Note",
+          "sizes": [
+            "compact",
+            "large",
+            "full"
+          ],
+          "style": "date header with an edit button, round checkmark rows for today's open tasks, compact shows the first task"
+        },
+        {
+          "id": "com.toshcompany.obsidian.open-today",
+          "title": "Open Today",
+          "sizes": [
+            "half"
+          ],
+          "style": "calendar icon with the Today label and date in one tile, tap to open the daily note"
+        },
+        {
+          "id": "com.toshcompany.obsidian.quick-capture",
+          "title": "Quick Capture",
+          "sizes": [
+            "compact",
+            "wide",
+            "large"
+          ],
+          "style": "field with an up-arrow send button in the compact tile, one-line editor in the strip, multi-line editor in the square"
+        },
+        {
+          "id": "com.toshcompany.obsidian.note-card",
+          "title": "Note Card",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "note title with an excerpt, wiki-links shown as plain text, open and change buttons along the bottom"
+        },
+        {
+          "id": "com.toshcompany.obsidian.tasks",
+          "title": "Tasks",
+          "sizes": [
+            "compact",
+            "large",
+            "grand"
+          ],
+          "style": "open count header and round checkmark rows with the note name under each task, ellipsis menu per row"
+        },
+        {
+          "id": "com.toshcompany.obsidian.search",
+          "title": "Search",
+          "sizes": [
+            "full",
+            "grand"
+          ],
+          "style": "search field at the top with ranked matches below, a prompt until the first query"
+        },
+        {
+          "id": "com.toshcompany.obsidian.random-note",
+          "title": "Random Note",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "random note title with a shuffle button in the compact tile, excerpt with open and shuffle buttons in the square"
+        },
+        {
+          "id": "com.toshcompany.obsidian.vault-stats",
+          "title": "Vault Stats",
+          "sizes": [
+            "half",
+            "wide",
+            "large"
+          ],
+          "style": "large counts with small labels, one accent header in the square"
+        },
+        {
+          "id": "com.toshcompany.obsidian.pinned-strip",
+          "title": "Pinned Notes",
+          "sizes": [
+            "wide"
+          ],
+          "style": "pinned note chips with a pin icon in one row, pin button at the right"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.obsidian/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 648,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.obsidian/shot-2.png",
+          "source": "com.toshcompany.obsidian.recent-notes-sheet.png",
+          "width": 1784,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.obsidian/shot-3.png",
+          "source": "com.toshcompany.obsidian.daily-note-sheet.png",
+          "width": 1784,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.obsidian/shot-4.png",
+          "source": "com.toshcompany.obsidian.open-today-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.obsidian",
+        "bridgeID": "tosh.obsidian"
+      },
+      "release": {
+        "id": "release.tosh-company.obsidian.1",
+        "version": "1.0.0",
+        "releaseNotes": "Your Obsidian vault in the notch: notes, tasks and quick capture",
+        "artifact": {
+          "digest": "dd2f7a66a06353b75feff6bd27fb7b5ea61a68954903aa6cccd6ea2a438b3a99",
+          "objectKey": "widgets/ObsidianBridge/dist/ObsidianBridge.notchbridge",
+          "sizeBytes": 2451896,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "ObsidianBridge",
+          "binaryDigest": "a3e739e62b22bafded84984fb7a9ba29acb1ddf99438c5ff1f4e96257f656d2a",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.photos",
+      "bridgeDirectory": "PhotosBridge",
+      "title": "Photos",
+      "tagline": "Your best photos in the notch: frames, rotations, collages and memories",
+      "description": "Glass photo widgets for your own pictures: a framed photo you can pick from a grid of recent photos, a shuffle that rotates on a timer or on tap, a photo of the day, an album cover, a collage grid, a polaroid stack, a photo strip, On This Day memories and an Upload Drop that copies images into a folder NotchinTosh keeps. Pick the Photos library or folders on this Mac. Everything stays on your Mac: no API keys, no logins and no network requests.",
+      "icon": "photos",
+      "category": "media",
+      "marketplaceCategories": [
+        "create"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.photos.1",
+          "title": "Photos from your Photos library, one album or all photos, with…",
+          "explanation": "Photos from your Photos library, one album or all photos, with permission",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.photos.2",
+          "title": "Photos from folders you choose on this Mac",
+          "explanation": "Photos from folders you choose on this Mac",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.photos.3",
+          "title": "Shuffle and polaroid rotations that advance on a timer or on tap",
+          "explanation": "Shuffle and polaroid rotations that advance on a timer or on tap",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.photos.4",
+          "title": "Photo of the day that stays the same all day",
+          "explanation": "Photo of the day that stays the same all day",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.photos.5",
+          "title": "On This Day memories: photos taken on this date in earlier years",
+          "explanation": "On This Day memories: photos taken on this date in earlier years",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.photos.6",
+          "title": "Drop images onto Upload Drop to copy them into a folder…",
+          "explanation": "Drop images onto Upload Drop to copy them into a folder NotchinTosh keeps",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.photos.7",
+          "title": "Choose the Photo Frame photo from a grid of recent photos…",
+          "explanation": "Choose the Photo Frame photo from a grid of recent photos (right-click the widget)",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "photos",
+        "pictures",
+        "gallery",
+        "slideshow",
+        "memories",
+        "collage",
+        "photo of the day",
+        "create"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.photos.photoframe",
+          "title": "Photo Frame",
+          "sizes": [
+            "half",
+            "compact",
+            "large",
+            "grand"
+          ],
+          "style": "dark glass frame, edge-to-edge rounded photo, soft date caption on larger sizes"
+        },
+        {
+          "id": "com.toshcompany.photos.shuffleframe",
+          "title": "Shuffle Frame",
+          "sizes": [
+            "half",
+            "large",
+            "full"
+          ],
+          "style": "dark glass frame, edge-to-edge rounded photo with a date caption; tap for the next photo"
+        },
+        {
+          "id": "com.toshcompany.photos.dailyphoto",
+          "title": "Daily Photo",
+          "sizes": [
+            "large",
+            "extended",
+            "grand"
+          ],
+          "style": "dark glass card with one photo for the whole day; the extended size adds a thumbnail and a Photo of the day label"
+        },
+        {
+          "id": "com.toshcompany.photos.albumcover",
+          "title": "Album Cover",
+          "sizes": [
+            "half",
+            "large",
+            "extended"
+          ],
+          "style": "photo cover with a bottom scrim, album title and photo count; the extended size adds a thumbnail and a date"
+        },
+        {
+          "id": "com.toshcompany.photos.collage",
+          "title": "Collage",
+          "sizes": [
+            "large",
+            "full",
+            "grand"
+          ],
+          "style": "dark glass card with a grid of rounded photo tiles and small gaps"
+        },
+        {
+          "id": "com.toshcompany.photos.polaroidstack",
+          "title": "Polaroid Stack",
+          "sizes": [
+            "large",
+            "extended"
+          ],
+          "style": "three fanned white-bordered prints with a date on the front print, on dark glass"
+        },
+        {
+          "id": "com.toshcompany.photos.photostrip",
+          "title": "Photo Strip",
+          "sizes": [
+            "wide",
+            "full"
+          ],
+          "style": "horizontal strip of whole rounded photo tiles that fills the width, on dark glass; the full size adds date captions"
+        },
+        {
+          "id": "com.toshcompany.photos.onthisday",
+          "title": "On This Day",
+          "sizes": [
+            "compact",
+            "large",
+            "full"
+          ],
+          "style": "dark glass card with a rounded thumbnail and a years-ago line; the full size adds a row of photos from past years that fills the width"
+        },
+        {
+          "id": "com.toshcompany.photos.uploaddrop",
+          "title": "Upload Drop",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "dark glass drop target with a photo, a count and a drop hint, highlighted while a drag hovers; the full size adds a Show Folder pill"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.photos/shot-1.png",
+          "source": "com.toshcompany.photos.photoframe-sheet.png",
+          "width": 750,
+          "height": 748,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.photos/shot-2.png",
+          "source": "com.toshcompany.photos.shuffleframe-sheet.png",
+          "width": 1580,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.photos/shot-3.png",
+          "source": "com.toshcompany.photos.dailyphoto-sheet.png",
+          "width": 732,
+          "height": 749,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.photos/shot-4.png",
+          "source": "com.toshcompany.photos.albumcover-sheet.png",
+          "width": 1376,
+          "height": 504,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.photos",
+        "bridgeID": "tosh.photos"
+      },
+      "release": {
+        "id": "release.tosh-company.photos.1",
+        "version": "1.0.0",
+        "releaseNotes": "Your best photos in the notch: frames, rotations, collages and memories",
+        "artifact": {
+          "digest": "ac6436218b37c5d94e97ae6cd8d9f31ac1d7afe6beb32b6aa2df192f09bcb165",
+          "objectKey": "widgets/PhotosBridge/dist/PhotosBridge.notchbridge",
+          "sizeBytes": 2373541,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "PhotosBridge",
+          "binaryDigest": "10daea8d669de563088d92c69cce1712c166d287c2eaa2eb22b5319ef03c9c5d",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.reminders",
+      "bridgeDirectory": "RemindersBridge",
+      "title": "Reminders",
+      "tagline": "Today's reminders, the next due item and a live due alert on the notch.",
+      "description": "Apple Reminders on the notch: a Today list, the next due reminder with Done and Snooze, overdue and completion counts, lists, priorities, quick add, a checklist grouped by day, a compact reminder strip and a seven-day week view. Reads and writes your reminders through EventKit on this Mac. Nothing is sent anywhere.",
+      "icon": "reminders",
+      "category": "work",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.reminders.1",
+          "title": "reminders",
+          "explanation": "reminders",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.reminders.2",
+          "title": "live-activities",
+          "explanation": "live-activities",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.reminders.3",
+          "title": "system-actions",
+          "explanation": "system-actions",
+          "risk": "medium",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "reminders",
+        "tasks",
+        "due dates",
+        "checklist",
+        "eventkit",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.reminders.today",
+          "title": "Today",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.reminders.next",
+          "title": "Next",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.reminders.overdue",
+          "title": "Overdue",
+          "sizes": [
+            "half"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.reminders.completion",
+          "title": "Done",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.reminders.lists",
+          "title": "Lists",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.reminders.priority",
+          "title": "Priority",
+          "sizes": [
+            "large",
+            "extended"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.reminders.quickadd",
+          "title": "Quick Add",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.reminders.checklist",
+          "title": "Checklist",
+          "sizes": [
+            "grand"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.reminders.strip",
+          "title": "Reminder Strip",
+          "sizes": [
+            "compact",
+            "wide"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.reminders.week",
+          "title": "This Week",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "dark glass"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.reminders/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 685,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.reminders/shot-2.png",
+          "source": "com.toshcompany.reminders.today-sheet.png",
+          "width": 1348,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.reminders/shot-3.png",
+          "source": "com.toshcompany.reminders.next-sheet.png",
+          "width": 940,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.reminders/shot-4.png",
+          "source": "com.toshcompany.reminders.overdue-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.reminders",
+        "bridgeID": "tosh.reminders"
+      },
+      "release": {
+        "id": "release.tosh-company.reminders.1",
+        "version": "1.0.0",
+        "releaseNotes": "Today's reminders, the next due item and a live due alert on the notch.",
+        "artifact": {
+          "digest": "d6c4cfa76e6894f8c9b9c7c30f55671cc70baf98c48848e6dbb01145b254fa30",
+          "objectKey": "widgets/RemindersBridge/dist/RemindersBridge.notchbridge",
+          "sizeBytes": 2399073,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "RemindersBridge",
+          "binaryDigest": "7d4108cff9afba7ac4c645dccdbfdb5d79bb3ab390a070369787b0bd8577d334",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.stocks",
+      "bridgeDirectory": "StocksBridge",
+      "title": "Stocks",
+      "tagline": "Live prices, market status, sparklines and sudden-move alerts in the notch",
+      "description": "Glass widgets for live stock, ETF, index, futures and crypto prices: price graphs over several ranges, a ticker strip, a watchlist with sparklines, top movers, day range, weekly bars and compact tiles. Gains show in green and losses in red. Stock, index and futures quotes come from Yahoo Finance's public chart endpoint: unofficial, delayed and informational only, with no availability guarantee. Crypto quotes come from Coinbase public market data, with CoinGecko as a fallback for coins Coinbase does not list (Powered by CoinGecko). No API keys and no logins. No trading and no wallets.",
+      "icon": "stocks",
+      "category": "finance",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.stocks.1",
+          "title": "Live quotes for stocks, ETFs, indexes, futures and crypto from…",
+          "explanation": "Live quotes for stocks, ETFs, indexes, futures and crypto from free public endpoints",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.stocks.2",
+          "title": "Symbol search in the picker: type a name or ticker and choose it",
+          "explanation": "Symbol search in the picker: type a name or ticker and choose it",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.stocks.3",
+          "title": "Price graphs over several ranges with a dashed reference line",
+          "explanation": "Price graphs over several ranges with a dashed reference line",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.stocks.4",
+          "title": "Morning sweep live activity in the notch with the day's top…",
+          "explanation": "Morning sweep live activity in the notch with the day's top gainer and loser",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.stocks.5",
+          "title": "Sudden-move live activity when a symbol moves past its…",
+          "explanation": "Sudden-move live activity when a symbol moves past its threshold within an hour",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.stocks.6",
+          "title": "Market status chip in the Price Graph and Ticker Strip: Open,…",
+          "explanation": "Market status chip in the Price Graph and Ticker Strip: Open, Pre-market or Closed with a live countdown, and 24h for crypto",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "stocks",
+        "crypto",
+        "prices",
+        "watchlist",
+        "market",
+        "finance",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.stocks.price-graph",
+          "title": "Price Graph",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "glass card, glowing green or red price line, market status chip"
+        },
+        {
+          "id": "com.toshcompany.stocks.ticker-strip",
+          "title": "Ticker Strip",
+          "sizes": [
+            "wide"
+          ],
+          "style": "glass strip, green or red move with sparkline, market status chip"
+        },
+        {
+          "id": "com.toshcompany.stocks.mini-pill",
+          "title": "Mini Pill",
+          "sizes": [
+            "half",
+            "compact"
+          ],
+          "style": "glass capsule, green or red tint"
+        },
+        {
+          "id": "com.toshcompany.stocks.change-ring",
+          "title": "Change Ring",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "glass ring, green or red fill toward the alert threshold"
+        },
+        {
+          "id": "com.toshcompany.stocks.weekly-bars",
+          "title": "Weekly Bars",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "glass card, seven green or red pill bars"
+        },
+        {
+          "id": "com.toshcompany.stocks.day-range",
+          "title": "Day Range",
+          "sizes": [
+            "compact",
+            "wide"
+          ],
+          "style": "glass track with a marker between the day low and high"
+        },
+        {
+          "id": "com.toshcompany.stocks.watchlist",
+          "title": "Watchlist",
+          "sizes": [
+            "extended",
+            "grand"
+          ],
+          "style": "glass list, green or red sparklines and moves"
+        },
+        {
+          "id": "com.toshcompany.stocks.movers",
+          "title": "Movers",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "glass card, gainers in green and losers in red"
+        },
+        {
+          "id": "com.toshcompany.stocks.compact-stat",
+          "title": "Compact Stat",
+          "sizes": [
+            "half"
+          ],
+          "style": "glass tile, green or red direction arrow"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.stocks/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 1196,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.stocks/shot-2.png",
+          "source": "com.toshcompany.stocks.price-graph-sheet.png",
+          "width": 1348,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.stocks/shot-3.png",
+          "source": "com.toshcompany.stocks.ticker-strip-sheet.png",
+          "width": 912,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.stocks/shot-4.png",
+          "source": "com.toshcompany.stocks.mini-pill-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.stocks",
+        "bridgeID": "tosh.stocks"
+      },
+      "release": {
+        "id": "release.tosh-company.stocks.1",
+        "version": "1.0.0",
+        "releaseNotes": "Live prices, market status, sparklines and sudden-move alerts in the notch",
+        "artifact": {
+          "digest": "ba741f7b26ce2d81c1c4947a19e30c39c7540e511a74e10b385d2b7898038571",
+          "objectKey": "widgets/StocksBridge/dist/StocksBridge.notchbridge",
+          "sizeBytes": 2852643,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "StocksBridge",
+          "binaryDigest": "8c29ec1a72f7a464443ff97c990d76e20b73213da94ebf1d3e3a630fa293e7e0",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.studio",
+      "bridgeDirectory": "StudioBridge",
+      "title": "Studio",
+      "tagline": "Mirror your camera and work on images from the notch",
+      "description": "Studio puts a camera mirror and file tools in the notch. Mirror your camera in a live preview, drop an image to remove its background with Vision or rembg, or drop files to convert, compress or resize them with the setting you pick. A transform tray converts images, audio, video and documents, rotates, strips metadata, renames, zips or combines images into a PDF, and an image info widget reads pixel size, file size, type, camera and capture details. Everything runs on your Mac with Apple frameworks and the sips and zip tools that ship with macOS, and optional tools such as ffmpeg, cwebp, pdftoppm, textutil and rembg are used only when they are already installed. No file leaves the machine. Jobs show progress in the notch, and finished files open in their app or reveal in Finder.",
+      "icon": "studio",
+      "category": "media",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.studio.1",
+          "title": "Mirrors the Mac camera in a live preview that starts and stops…",
+          "explanation": "Mirrors the Mac camera in a live preview that starts and stops from the widget",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.studio.2",
+          "title": "Removes the background from one photo at a time with Vision…",
+          "explanation": "Removes the background from one photo at a time with Vision subject lifting, or with rembg when it is already installed, and downloads no models",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.studio.3",
+          "title": "Converts, compresses and resizes images in batches of up to…",
+          "explanation": "Converts, compresses and resizes images in batches of up to twelve",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.studio.4",
+          "title": "Rotates, strips metadata, renames, zips and combines images…",
+          "explanation": "Rotates, strips metadata, renames, zips and combines images into a PDF",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.studio.5",
+          "title": "Converts audio, video, PDF and document files with ffmpeg,…",
+          "explanation": "Converts audio, video, PDF and document files with ffmpeg, cwebp, pdftoppm or textutil when they are installed",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.studio.6",
+          "title": "Reads pixel size, file size, type, camera and capture details…",
+          "explanation": "Reads pixel size, file size, type, camera and capture details from image files",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.studio.7",
+          "title": "Keeps images local, with no accounts and no network requests",
+          "explanation": "Keeps images local, with no accounts and no network requests",
+          "risk": "medium",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "camera",
+        "mirror",
+        "image",
+        "convert",
+        "compress",
+        "resize",
+        "background",
+        "pdf",
+        "metadata",
+        "notch",
+        "audio",
+        "video",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.studio.camera-mirror",
+          "title": "Camera Mirror",
+          "sizes": [
+            "half",
+            "compact",
+            "large"
+          ],
+          "style": "host-drawn mirrored live preview with a red Live chip, tap to start or stop, asks for camera access on first start"
+        },
+        {
+          "id": "com.toshcompany.studio.remove-background",
+          "title": "Remove Background",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "drop zone with an engine picker (auto, Vision or rembg) that cuts out the subject, saves a PNG next to the original, then copies it or reveals it in Finder"
+        },
+        {
+          "id": "com.toshcompany.studio.transform",
+          "title": "Transform",
+          "sizes": [
+            "extended",
+            "grand"
+          ],
+          "style": "tray of dropped or picked files with operation chips, a target and destination picker, one run button, and open or reveal for the result"
+        },
+        {
+          "id": "com.toshcompany.studio.quick-convert",
+          "title": "Quick Convert",
+          "sizes": [
+            "half"
+          ],
+          "style": "drop zone that converts images to the chosen format"
+        },
+        {
+          "id": "com.toshcompany.studio.quick-compress",
+          "title": "Quick Compress",
+          "sizes": [
+            "half"
+          ],
+          "style": "drop zone that compresses images at the chosen quality"
+        },
+        {
+          "id": "com.toshcompany.studio.quick-resize",
+          "title": "Quick Resize",
+          "sizes": [
+            "half"
+          ],
+          "style": "drop zone that resizes images to the chosen width"
+        },
+        {
+          "id": "com.toshcompany.studio.image-info",
+          "title": "Image Info",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "drop zone with pixel size, file size, type and capture details"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.studio/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 2840,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.studio/shot-2.png",
+          "source": "com.toshcompany.studio.camera-mirror-sheet.png",
+          "width": 1172,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.studio/shot-3.png",
+          "source": "com.toshcompany.studio.remove-background-sheet.png",
+          "width": 1348,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.studio/shot-4.png",
+          "source": "com.toshcompany.studio.transform-sheet.png",
+          "width": 1552,
+          "height": 800,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.studio",
+        "bridgeID": "tosh.studio"
+      },
+      "release": {
+        "id": "release.tosh-company.studio.1",
+        "version": "1.0.0",
+        "releaseNotes": "Mirror your camera and work on images from the notch",
+        "artifact": {
+          "digest": "905014700eb8ff1d6b3dad2bc7451d747c0d0197b316f183fb3a95bc202e8dcc",
+          "objectKey": "widgets/StudioBridge/dist/StudioBridge.notchbridge",
+          "sizeBytes": 2522476,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "StudioBridge",
+          "binaryDigest": "1f1e675e45fbd0a2fe759be67828d91db6033792beeaeb9f8ab5bcd0f14b4a51",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.system",
+      "bridgeDirectory": "SystemBridge",
+      "title": "System",
+      "tagline": "Battery, CPU, memory, thermal and top-app widgets for your Mac",
+      "description": "Battery rings, strips and details with a live battery activity in the notch, this Mac and Bluetooth device batteries with a live AirPods activity, CPU and memory gauges with recent history, top apps ranked by CPU or memory with sustained-use alerts, memory pressure and thermal state. Each live activity is enabled by adding its owner widget: Battery Ring, Device Batteries, CPU or Memory. Everything is read from local macOS counters; nothing leaves the Mac.",
+      "icon": "system",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work",
+        "develop"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.system.1",
+          "title": "Reads battery, CPU, memory and thermal state from local macOS…",
+          "explanation": "Reads battery, CPU, memory and thermal state from local macOS counters",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.system.2",
+          "title": "Lists Bluetooth device batteries from the system Bluetooth…",
+          "explanation": "Lists Bluetooth device batteries from the system Bluetooth report",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.system.3",
+          "title": "Ranks apps by CPU and memory with icons and configurable counts",
+          "explanation": "Ranks apps by CPU and memory with icons and configurable counts",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.system.4",
+          "title": "Adding Battery Ring enables a live battery activity in the…",
+          "explanation": "Adding Battery Ring enables a live battery activity in the notch on low, critical and charging changes",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.system.5",
+          "title": "Adding Device Batteries enables a live AirPods activity in the…",
+          "explanation": "Adding Device Batteries enables a live AirPods activity in the notch when AirPods connect or run low",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.system.6",
+          "title": "Adding CPU enables a live activity in the notch when one app…",
+          "explanation": "Adding CPU enables a live activity in the notch when one app stays above your CPU limit",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.system.7",
+          "title": "Adding Memory enables a live activity in the notch when one…",
+          "explanation": "Adding Memory enables a live activity in the notch when one app stays above your memory limit",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.system.8",
+          "title": "No accounts, no network access, no API keys",
+          "explanation": "No accounts, no network access, no API keys",
+          "risk": "medium",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "system",
+        "battery",
+        "cpu",
+        "memory",
+        "bluetooth",
+        "thermal",
+        "activity monitor",
+        "work",
+        "develop"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.system.battery-ring",
+          "title": "Battery Ring",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "smoked glass ring, green accent, red when low. Adding this widget enables the battery live activity in the notch."
+        },
+        {
+          "id": "com.toshcompany.system.battery-strip",
+          "title": "Battery Strip",
+          "sizes": [
+            "compact",
+            "wide"
+          ],
+          "style": "smoked glass segmented strip, green accent, red when low"
+        },
+        {
+          "id": "com.toshcompany.system.battery-detail",
+          "title": "Battery Details",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "smoked glass readout with time left, health and cycles, green accent"
+        },
+        {
+          "id": "com.toshcompany.system.devices-batteries",
+          "title": "Device Batteries",
+          "sizes": [
+            "wide",
+            "full"
+          ],
+          "style": "smoked glass ring row for this Mac and Bluetooth devices, green accent, red when low. Adding this widget enables the AirPods live activity in the notch."
+        },
+        {
+          "id": "com.toshcompany.system.cpu",
+          "title": "CPU",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "smoked glass ring with recent history, indigo accent. Adding this widget enables the CPU live activity in the notch."
+        },
+        {
+          "id": "com.toshcompany.system.ram",
+          "title": "Memory",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "smoked glass ring with memory history, mint accent. Adding this widget enables the memory live activity in the notch."
+        },
+        {
+          "id": "com.toshcompany.system.cpu-ram",
+          "title": "CPU and Memory",
+          "sizes": [
+            "extended",
+            "full"
+          ],
+          "style": "smoked glass dual gauges with recent history, indigo and mint accents"
+        },
+        {
+          "id": "com.toshcompany.system.top-apps-cpu",
+          "title": "Top Apps by CPU",
+          "sizes": [
+            "large",
+            "grand"
+          ],
+          "style": "smoked glass ranked list with app icons, orange accent"
+        },
+        {
+          "id": "com.toshcompany.system.top-apps-memory",
+          "title": "Top Apps by Memory",
+          "sizes": [
+            "large",
+            "grand"
+          ],
+          "style": "smoked glass ranked list with app icons, blue accent"
+        },
+        {
+          "id": "com.toshcompany.system.memory-pressure",
+          "title": "Memory Pressure",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "smoked glass pressure segments with swap and compressed memory, teal accent"
+        },
+        {
+          "id": "com.toshcompany.system.thermal",
+          "title": "Thermal",
+          "sizes": [
+            "half",
+            "compact"
+          ],
+          "style": "smoked glass thermal segments with battery temperature, orange accent"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.system/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 2322,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.system/shot-2.png",
+          "source": "com.toshcompany.system.battery-ring-sheet.png",
+          "width": 752,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.system/shot-3.png",
+          "source": "com.toshcompany.system.battery-strip-sheet.png",
+          "width": 1348,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.system/shot-4.png",
+          "source": "com.toshcompany.system.battery-detail-sheet.png",
+          "width": 1348,
+          "height": 504,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.system",
+        "bridgeID": "tosh.system"
+      },
+      "release": {
+        "id": "release.tosh-company.system.1",
+        "version": "1.0.0",
+        "releaseNotes": "Battery, CPU, memory, thermal and top-app widgets for your Mac",
+        "artifact": {
+          "digest": "da07c7cce68efcbdaff9c0162449cab020906d070e37bdfddfd60031d4895912",
+          "objectKey": "widgets/SystemBridge/dist/SystemBridge.notchbridge",
+          "sizeBytes": 2497085,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "SystemBridge",
+          "binaryDigest": "fca4ac34bffdfa87e5f7f7995c07fe8f29b9c42473625af70a8b689fb639661b",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.terminal",
+      "bridgeDirectory": "TerminalBridge",
+      "title": "Terminal",
+      "tagline": "A real shell, one glance away.",
+      "description": "Run commands in a live shell right from the notch. Type into a compact prompt or open the full terminal, send arrows, Tab and Ctrl keys straight into the shell, keep several sessions, fire saved quick commands with one tap, read the last output at a glance, and get a notification when a long command finishes. Uses your own shell on macOS; zsh gets command-boundary markers for exit status and output capture. Nothing leaves your Mac.",
+      "icon": "terminal",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work",
+        "develop"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.terminal.1",
+          "title": "Local shell sessions (PTY)",
+          "explanation": "Local shell sessions (PTY)",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.terminal.2",
+          "title": "Quick commands",
+          "explanation": "Quick commands",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.terminal.3",
+          "title": "Keyboard input for arrows, Tab and Ctrl keys",
+          "explanation": "Keyboard input for arrows, Tab and Ctrl keys",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.terminal.4",
+          "title": "Last command output",
+          "explanation": "Last command output",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.terminal.5",
+          "title": "Command status and completion alerts",
+          "explanation": "Command status and completion alerts",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.terminal.6",
+          "title": "Multiple sessions",
+          "explanation": "Multiple sessions",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "terminal",
+        "shell",
+        "zsh",
+        "commands",
+        "developer",
+        "work",
+        "develop"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.terminal.terminal",
+          "title": "Terminal",
+          "sizes": [
+            "full",
+            "grand"
+          ],
+          "style": "Glass terminal screen with input line and key row"
+        },
+        {
+          "id": "com.toshcompany.terminal.compact",
+          "title": "Terminal Compact",
+          "sizes": [
+            "wide"
+          ],
+          "style": "Latest shell line above a prompt input"
+        },
+        {
+          "id": "com.toshcompany.terminal.commands",
+          "title": "Quick Commands",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "Pill buttons for saved commands, one label=command per line in settings"
+        },
+        {
+          "id": "com.toshcompany.terminal.last-output",
+          "title": "Last Output",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "Tail of the last command output"
+        },
+        {
+          "id": "com.toshcompany.terminal.status",
+          "title": "Command Status",
+          "sizes": [
+            "half"
+          ],
+          "style": "Running or last command with exit status and duration"
+        },
+        {
+          "id": "com.toshcompany.terminal.sessions",
+          "title": "Session Switcher",
+          "sizes": [
+            "wide",
+            "full"
+          ],
+          "style": "Session picker with new and close actions"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.terminal/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 648,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.terminal/shot-2.png",
+          "source": "com.toshcompany.terminal.terminal-sheet.png",
+          "width": 1756,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.terminal/shot-3.png",
+          "source": "com.toshcompany.terminal.compact-sheet.png",
+          "width": 912,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.terminal/shot-4.png",
+          "source": "com.toshcompany.terminal.commands-sheet.png",
+          "width": 1348,
+          "height": 504,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.terminal",
+        "bridgeID": "tosh.terminal"
+      },
+      "release": {
+        "id": "release.tosh-company.terminal.1",
+        "version": "1.0.0",
+        "releaseNotes": "A real shell, one glance away.",
+        "artifact": {
+          "digest": "f7762c809f31cb15c5cedf9c371e9dd40d075913a447fc998bb71e4a7ea96d8f",
+          "objectKey": "widgets/TerminalBridge/dist/TerminalBridge.notchbridge",
+          "sizeBytes": 8055852,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "TerminalBridge",
+          "binaryDigest": "9ad3ebe8cc494fa125a07e5032462a089ef9f54524ab867c266d24ee6308227d",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.time-clocks",
+      "bridgeDirectory": "TimeClocksBridge",
+      "title": "Time Clocks",
+      "tagline": "Analog, digital, word, date and world clocks for the notch",
+      "description": "Thirteen clock widgets: classic and minimal analog dials, a glass dial, big and tick digits, flip tiles, words, a date tile, dual and multi-zone clocks, a day, week, month or year progress ring, a sunrise clock and a countdown to a date or date and time. Each clock shows your Mac's time or one of up to four named time zones. Time comes from the system clock and time-zone data, with no accounts, keys or network calls.",
+      "icon": "time",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.time-clocks.1",
+          "title": "Shows the local time or up to four named time zones",
+          "explanation": "Shows the local time or up to four named time zones",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.time-clocks.2",
+          "title": "Uses system time-zone data, with no network calls or accounts",
+          "explanation": "Uses system time-zone data, with no network calls or accounts",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.time-clocks.3",
+          "title": "Calculates sunrise and sunset for a place you enter, or for…",
+          "explanation": "Calculates sunrise and sunset for a place you enter, or for your current location when you choose it",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.time-clocks.4",
+          "title": "Progress rings for the day, week, month and year, with…",
+          "explanation": "Progress rings for the day, week, month and year, with DST-aware day length",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.time-clocks.5",
+          "title": "Counts the days to a date you choose",
+          "explanation": "Counts the days to a date you choose",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "clock",
+        "time",
+        "world clock",
+        "time zones",
+        "analog clock",
+        "sunrise",
+        "countdown",
+        "date",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.time-clocks.analog-classic",
+          "title": "Classic Clock",
+          "sizes": [
+            "tall",
+            "large",
+            "grand"
+          ],
+          "style": "dark glass dial with numerals, a seconds hand and an optional date, or a chunky face"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.analog-minimal",
+          "title": "Minimal Clock",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "plain ring dial with hands and no numerals"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.liquid-glass-clock",
+          "title": "Glass Clock",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "translucent glass dial with a large time"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.digital-big",
+          "title": "Big Digital",
+          "sizes": [
+            "wide",
+            "full",
+            "grand"
+          ],
+          "style": "oversized digits with a zone code and an optional date"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.digital-ticks",
+          "title": "Tick Digital",
+          "sizes": [
+            "large",
+            "extended"
+          ],
+          "style": "digits inside a tick-marked ring with an optional date"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.flip-clock",
+          "title": "Flip Clock",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "split-flap tiles for hours and minutes"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.words-clock",
+          "title": "Words Clock",
+          "sizes": [
+            "wide",
+            "full"
+          ],
+          "style": "the time spelled out in words, with zone code and date"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.date-tile",
+          "title": "Date Tile",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "calendar tile with a day-name band and a large day number"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.dual-time",
+          "title": "Dual Time",
+          "sizes": [
+            "large",
+            "full",
+            "grand"
+          ],
+          "style": "two to four zone faces with codes and times"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.time-strip",
+          "title": "Time Strip",
+          "sizes": [
+            "wide",
+            "large"
+          ],
+          "style": "a row or column of zones, each with code and time"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.period-progress",
+          "title": "Period Progress",
+          "sizes": [
+            "half",
+            "compact",
+            "large"
+          ],
+          "style": "progress ring for the day, week, month or year"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.sunrise-clock",
+          "title": "Sunrise",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "local time with sunrise and sunset for a place you set or your current location"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.countdown",
+          "title": "Countdown",
+          "sizes": [
+            "half",
+            "compact",
+            "large"
+          ],
+          "style": "days left until a date or date and time you choose, with a title"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.time-clocks/shot-1.png",
+          "source": "com.toshcompany.time-clocks.analog-classic-sheet.png",
+          "width": 1580,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.time-clocks/shot-2.png",
+          "source": "com.toshcompany.time-clocks.analog-minimal-sheet.png",
+          "width": 752,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.time-clocks/shot-3.png",
+          "source": "com.toshcompany.time-clocks.liquid-glass-clock-sheet.png",
+          "width": 1348,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.time-clocks/shot-4.png",
+          "source": "com.toshcompany.time-clocks.digital-big-sheet.png",
+          "width": 1756,
+          "height": 1170,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.time-clocks",
+        "bridgeID": "tosh.time-clocks"
+      },
+      "release": {
+        "id": "release.tosh-company.time-clocks.1",
+        "version": "1.0.0",
+        "releaseNotes": "Analog, digital, word, date and world clocks for the notch",
+        "artifact": {
+          "digest": "b07d1f0d485ee5a590dc5bba4389b6ded48ffce2e4a7707a4d7de6fa35138760",
+          "objectKey": "widgets/TimeClocksBridge/dist/TimeClocksBridge.notchbridge",
+          "sizeBytes": 2251918,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "TimeClocksBridge",
+          "binaryDigest": "e59c501e57827dcfde4be041b472be91d7001b031671bc63bb0334204b54e75a",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.time-world",
+      "bridgeDirectory": "TimeWorldBridge",
+      "title": "Time World",
+      "tagline": "World clocks, sun position and the day and night line for your notch and desktop",
+      "description": "Nine Time World widgets for the places that matter to you: a dotted world map with the sun and the day and night line, a Liquid Glass version with city time chips, your local time with the next sunrise or sunset and an optional sunset Live Activity, a world clock with hour differences from home, daylight bars for your place and two cities, today's sun arc, daylight length against yesterday, the hour difference between two cities, and the working hours that three cities share. Sun and time math run on this Mac from coordinates. Location is read only when you turn on current location. Every widget also works with cities you choose; tap a city for its details and to set it as home.",
+      "icon": "time",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.time-world.1",
+          "title": "Calculates sunrise, sunset, solar noon, daylight length and…",
+          "explanation": "Calculates sunrise, sunset, solar noon, daylight length and the sun's altitude on this Mac from coordinates, with no network needed",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.time-world.2",
+          "title": "Converts time zones with the system time zone database and a…",
+          "explanation": "Converts time zones with the system time zone database and a built-in table of major cities, so no account or key is needed",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.time-world.3",
+          "title": "Reads your current location with CoreLocation only when you…",
+          "explanation": "Reads your current location with CoreLocation only when you turn it on, and names it with CoreLocation's geocoder",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.time-world.4",
+          "title": "Shows an optional sunset countdown as a Live Activity on the…",
+          "explanation": "Shows an optional sunset countdown as a Live Activity on the notch",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.time-world.5",
+          "title": "Finds the working-hour overlap of up to three cities over the…",
+          "explanation": "Finds the working-hour overlap of up to three cities over the next 48 hours and marks the next shared slot",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "time",
+        "world clock",
+        "time zones",
+        "sun",
+        "sunrise",
+        "sunset",
+        "daylight",
+        "meetings",
+        "notch",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.time-world.world-sun-map",
+          "title": "Sun Map",
+          "sizes": [
+            "full",
+            "grand"
+          ],
+          "style": "dotted world map with a glowing sun, the day and night line, your place and your city times; dots, glass, solid and outline map styles; tap a city for its details"
+        },
+        {
+          "id": "com.toshcompany.time-world.liquid-glass-world",
+          "title": "Liquid Glass World",
+          "sizes": [
+            "full"
+          ],
+          "style": "full-bleed dotted world map with a big local time and glass chips for your cities; tap a chip for its details"
+        },
+        {
+          "id": "com.toshcompany.time-world.my-location-time",
+          "title": "My Location Time",
+          "sizes": [
+            "compact",
+            "large",
+            "wide"
+          ],
+          "style": "your local time with the next sunrise or sunset; optional sunset Live Activity"
+        },
+        {
+          "id": "com.toshcompany.time-world.world-clock",
+          "title": "World Clock",
+          "sizes": [
+            "tall",
+            "large",
+            "full"
+          ],
+          "style": "home time plus a list of city times with hour differences from home"
+        },
+        {
+          "id": "com.toshcompany.time-world.day-night-bar",
+          "title": "Day and Night",
+          "sizes": [
+            "wide",
+            "full"
+          ],
+          "style": "hourly daylight bars for your place and two cities on one clock"
+        },
+        {
+          "id": "com.toshcompany.time-world.sun-arc",
+          "title": "Sun Arc",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "today's sun path from sunrise to sunset with the sun's position now"
+        },
+        {
+          "id": "com.toshcompany.time-world.daylight-length",
+          "title": "Daylight",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "hours of daylight today and the change from yesterday"
+        },
+        {
+          "id": "com.toshcompany.time-world.time-difference",
+          "title": "Time Difference",
+          "sizes": [
+            "compact",
+            "wide"
+          ],
+          "style": "the hour difference between two cities"
+        },
+        {
+          "id": "com.toshcompany.time-world.meeting-overlap",
+          "title": "Meeting Overlap",
+          "sizes": [
+            "wide",
+            "full"
+          ],
+          "style": "working-hour windows that three cities share, with the next shared slot"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.time-world/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 648,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.time-world/shot-2.png",
+          "source": "com.toshcompany.time-world.world-sun-map-sheet.png",
+          "width": 1756,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.time-world/shot-3.png",
+          "source": "com.toshcompany.time-world.liquid-glass-world-sheet.png",
+          "width": 912,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.time-world/shot-4.png",
+          "source": "com.toshcompany.time-world.my-location-time-sheet.png",
+          "width": 1784,
+          "height": 504,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.time-world",
+        "bridgeID": "tosh.time-world"
+      },
+      "release": {
+        "id": "release.tosh-company.time-world.1",
+        "version": "1.0.0",
+        "releaseNotes": "World clocks, sun position and the day and night line for your notch and desktop",
+        "artifact": {
+          "digest": "a04e4db137575274379831ee01b8422131a83fc4bb7074b52b2fb5731b231382",
+          "objectKey": "widgets/TimeWorldBridge/dist/TimeWorldBridge.notchbridge",
+          "sizeBytes": 2353789,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "TimeWorldBridge",
+          "binaryDigest": "dedc460c9b1611616b45e874efc74fa43ef5ba0f03197559b5765a51c628a0ba",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.todo",
+      "bridgeDirectory": "TodoBridge",
+      "title": "Todo",
+      "tagline": "Your tasks on the desktop, one tap away in the notch",
+      "description": "A todo list for your Mac with Inbox, Work and Personal lists, tasks with due dates and priorities, and round checkmarks you tap to complete. Due reminders and an optional daily summary follow the settings you choose. Tasks stay in a local JSON file on your Mac. Eight widget layouts cover a task list, a compact count, a progress ring, the next task, a single-line strip, a filtered full-size list, a focus task and a weekly progress chart. Live activities show a reminder with Done and Snooze in the notch, and an all-done activity when a list is cleared for the day. Undo a delete within five seconds.",
+      "icon": "todo",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.todo.1",
+          "title": "Keeps lists and tasks in a local JSON file on your Mac, with…",
+          "explanation": "Keeps lists and tasks in a local JSON file on your Mac, with no network access",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.todo.2",
+          "title": "Completes tasks with round checkmarks, with a five second undo…",
+          "explanation": "Completes tasks with round checkmarks, with a five second undo for deletes",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.todo.3",
+          "title": "Sorts tasks into overdue, today, tomorrow, later and someday…",
+          "explanation": "Sorts tasks into overdue, today, tomorrow, later and someday buckets",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.todo.4",
+          "title": "Posts due reminders, and an optional daily summary at a time…",
+          "explanation": "Posts due reminders, and an optional daily summary at a time you choose",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.todo.5",
+          "title": "Shows a live reminder with Done and Snooze in the notch, and…",
+          "explanation": "Shows a live reminder with Done and Snooze in the notch, and an all-done activity",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "todo",
+        "tasks",
+        "checklist",
+        "reminders",
+        "productivity",
+        "notch",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.todo.list",
+          "title": "Todo List",
+          "sizes": [
+            "large",
+            "extended"
+          ],
+          "style": "round checkmarks, one accent, default 2x2, plus button to add a task"
+        },
+        {
+          "id": "com.toshcompany.todo.compact",
+          "title": "Todo Compact",
+          "sizes": [
+            "compact"
+          ],
+          "style": "open count with the next task, round checkmark accent"
+        },
+        {
+          "id": "com.toshcompany.todo.ring",
+          "title": "Count Ring",
+          "sizes": [
+            "half"
+          ],
+          "style": "progress ring of tasks done today"
+        },
+        {
+          "id": "com.toshcompany.todo.nextup",
+          "title": "Next Up",
+          "sizes": [
+            "tall"
+          ],
+          "style": "next task with due time, tap to complete"
+        },
+        {
+          "id": "com.toshcompany.todo.wide",
+          "title": "Todo Strip",
+          "sizes": [
+            "wide"
+          ],
+          "style": "single line of the next open tasks with round checkmarks"
+        },
+        {
+          "id": "com.toshcompany.todo.full",
+          "title": "Todo Full",
+          "sizes": [
+            "full"
+          ],
+          "style": "all, today and done filters in the header, round checkmarks, plus button to add a task"
+        },
+        {
+          "id": "com.toshcompany.todo.focus",
+          "title": "Focus Task",
+          "sizes": [
+            "large"
+          ],
+          "style": "one chosen task with its due time and a round checkmark"
+        },
+        {
+          "id": "com.toshcompany.todo.weekly",
+          "title": "Weekly Progress",
+          "sizes": [
+            "extended",
+            "wide"
+          ],
+          "style": "seven day bar chart of tasks completed, one accent"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.todo/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 1196,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.todo/shot-2.png",
+          "source": "com.toshcompany.todo.list-sheet.png",
+          "width": 1144,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.todo/shot-3.png",
+          "source": "com.toshcompany.todo.compact-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.todo/shot-4.png",
+          "source": "com.toshcompany.todo.ring-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.todo",
+        "bridgeID": "tosh.todo"
+      },
+      "release": {
+        "id": "release.tosh-company.todo.1",
+        "version": "1.0.0",
+        "releaseNotes": "Your tasks on the desktop, one tap away in the notch",
+        "artifact": {
+          "digest": "8e4326a95769fb6052d8d772d30fe9b901b46418fbcfbbb17efecd3e21d45e65",
+          "objectKey": "widgets/TodoBridge/dist/TodoBridge.notchbridge",
+          "sizeBytes": 2298210,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "TodoBridge",
+          "binaryDigest": "3d777227543ba7ed033889e9942fefeb4f8ac60128a8e56a872e8d8dc96795ed",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.transfers",
+      "bridgeDirectory": "TransfersBridge",
+      "title": "Transfers",
+      "tagline": "Downloads, transfer speed, folder storage and AirDrop in the notch",
+      "description": "Glass widgets for what is arriving on this Mac: a Downloads Now card that follows the download in progress, a Latest Download card, recent downloads, download speed, Downloads folder storage by file type, a one-line summary and AirDrop receive status. Partial files from Chrome, Opera, Firefox and Safari are recognised by their names and sizes. Picture files get a small thumbnail cached on this Mac, and no other file contents are read. AirDrop state comes from the macOS sharingd unified log through the read-only /usr/bin/log stream; send and receive state machines are told apart, so outgoing sends are ignored and only incoming transfers are visible. Icons are SF Symbols. No API keys and no logins.",
+      "icon": "transfers",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.transfers.1",
+          "title": "Downloads Now live activity with a picture thumbnail or file…",
+          "explanation": "Downloads Now live activity with a picture thumbnail or file glyph, the file name, browser source and speed while a download runs",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.transfers.2",
+          "title": "Latest Download card that shows the newest file and reveals it…",
+          "explanation": "Latest Download card that shows the newest file and reveals it in Finder on tap",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.transfers.3",
+          "title": "Recent Downloads list that reveals a file in Finder on tap",
+          "explanation": "Recent Downloads list that reveals a file in Finder on tap",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.transfers.4",
+          "title": "Download Speed with peak throughput and a history area chart",
+          "explanation": "Download Speed with peak throughput and a history area chart",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.transfers.5",
+          "title": "Folder Storage bar that splits the Downloads folder by file type",
+          "explanation": "Folder Storage bar that splits the Downloads folder by file type",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.transfers.6",
+          "title": "Summary strip with active downloads, files and bytes added…",
+          "explanation": "Summary strip with active downloads, files and bytes added today, and current speed",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.transfers.7",
+          "title": "AirDrop Status live activity for incoming requests, transfers…",
+          "explanation": "AirDrop Status live activity for incoming requests, transfers and outcomes",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.transfers.8",
+          "title": "AirDrop Recent list of the latest receive outcomes with times",
+          "explanation": "AirDrop Recent list of the latest receive outcomes with times",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.transfers.9",
+          "title": "Access card that opens Privacy & Security settings when…",
+          "explanation": "Access card that opens Privacy & Security settings when Downloads access is denied",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.transfers.10",
+          "title": "Optional completion sound (Glass) when a download finishes",
+          "explanation": "Optional completion sound (Glass) when a download finishes",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "downloads",
+        "transfers",
+        "airdrop",
+        "files",
+        "speed",
+        "storage",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.transfers.downloads-now",
+          "title": "Downloads Now",
+          "sizes": [
+            "compact",
+            "large",
+            "full"
+          ],
+          "style": "glass card, picture thumbnail or file glyph, live speed and a short history chart"
+        },
+        {
+          "id": "com.toshcompany.transfers.recent-downloads",
+          "title": "Recent Downloads",
+          "sizes": [
+            "tall",
+            "full"
+          ],
+          "style": "glass card, picture thumbnails or file glyphs with names, sizes and ages"
+        },
+        {
+          "id": "com.toshcompany.transfers.latest-download",
+          "title": "Latest Download",
+          "sizes": [
+            "half"
+          ],
+          "style": "glass card, newest file with a picture thumbnail or file glyph, tap reveals it in Finder"
+        },
+        {
+          "id": "com.toshcompany.transfers.download-speed",
+          "title": "Download Speed",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "glass card, blue speed value and a history area chart"
+        },
+        {
+          "id": "com.toshcompany.transfers.folder-storage",
+          "title": "Folder Storage",
+          "sizes": [
+            "compact",
+            "wide"
+          ],
+          "style": "glass card, segmented bar by file type"
+        },
+        {
+          "id": "com.toshcompany.transfers.summary",
+          "title": "Summary",
+          "sizes": [
+            "wide"
+          ],
+          "style": "glass strip, four figures in a row"
+        },
+        {
+          "id": "com.toshcompany.transfers.airdrop-status",
+          "title": "AirDrop Status",
+          "sizes": [
+            "half",
+            "compact"
+          ],
+          "style": "glass capsule, blue AirDrop glyph and receive state"
+        },
+        {
+          "id": "com.toshcompany.transfers.airdrop-recent",
+          "title": "AirDrop Recent",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "glass card, receive outcomes with times"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.transfers/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 1632,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.transfers/shot-2.png",
+          "source": "com.toshcompany.transfers.downloads-now-sheet.png",
+          "width": 1784,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.transfers/shot-3.png",
+          "source": "com.toshcompany.transfers.recent-downloads-sheet.png",
+          "width": 1144,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.transfers/shot-4.png",
+          "source": "com.toshcompany.transfers.latest-download-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.transfers",
+        "bridgeID": "tosh.transfers"
+      },
+      "release": {
+        "id": "release.tosh-company.transfers.1",
+        "version": "1.0.0",
+        "releaseNotes": "Downloads, transfer speed, folder storage and AirDrop in the notch",
+        "artifact": {
+          "digest": "30d927c5007a37dad63e692b05139e989830cd9565940bfeb919e1e3528e4026",
+          "objectKey": "widgets/TransfersBridge/dist/TransfersBridge.notchbridge",
+          "sizeBytes": 2554195,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "TransfersBridge",
+          "binaryDigest": "7f4b274fe4ff39a39048ca2ca1936f20b21feb8c1809e09319349d8380983c2c",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.weather",
+      "bridgeDirectory": "WeatherBridge",
+      "title": "Weather",
+      "tagline": "Live weather for the notch and your desktop: conditions, forecasts, air quality, sun path and rain alerts",
+      "description": "Weather widgets for the notch and your desktop. Fourteen widgets cover current conditions with a six hour strip, a one-line summary, hourly and seven-day forecasts, minutely rain, wind, pressure, visibility, UV, air quality, a sun path and a list of cities. Pick any place from a worldwide search or use your current location. A morning live activity appears on the first wake or unlock of each day, and weather-change live activities warn about rain, temperature swings, storms and snow, with quiet hours and at most one alert per hour. Weather data by Open-Meteo.com (CC BY 4.0). An optional Open-Meteo API key for commercial use, entered in any widget's settings, switches requests to Open-Meteo's customer endpoints.",
+      "icon": "weather",
+      "category": "weather",
+      "marketplaceCategories": [
+        "play"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.weather.1",
+          "title": "Shows the current temperature, conditions, high and low on a…",
+          "explanation": "Shows the current temperature, conditions, high and low on a scene that follows day and night",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather.2",
+          "title": "Forecasts the next hours, seven days ahead, and two hours of…",
+          "explanation": "Forecasts the next hours, seven days ahead, and two hours of minutely rain with a 24 hour probability chart",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather.3",
+          "title": "Reads wind with direction and gusts, pressure with its trend,…",
+          "explanation": "Reads wind with direction and gusts, pressure with its trend, visibility, UV index and air quality with its pollutants",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather.4",
+          "title": "Draws the sun's path from sunrise to sunset with the current…",
+          "explanation": "Draws the sun's path from sunrise to sunset with the current position and a daylight bar",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather.5",
+          "title": "Searches any city worldwide, or uses the current location, and…",
+          "explanation": "Searches any city worldwide, or uses the current location, and keeps up to three cities in a Cities widget",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather.6",
+          "title": "Posts a morning live activity on the first wake or unlock of…",
+          "explanation": "Posts a morning live activity on the first wake or unlock of each day on macOS",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather.7",
+          "title": "Posts weather-change live activities for rain within 30…",
+          "explanation": "Posts weather-change live activities for rain within 30 minutes, temperature swings, storms and snow",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather.8",
+          "title": "Respects quiet hours, sends at most one weather alert per hour…",
+          "explanation": "Respects quiet hours, sends at most one weather alert per hour and keeps a cooldown per alert kind",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather.9",
+          "title": "Uses Open-Meteo forecast, air quality and geocoding data, free…",
+          "explanation": "Uses Open-Meteo forecast, air quality and geocoding data, free without an account, password or key",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "weather",
+        "forecast",
+        "rain",
+        "temperature",
+        "wind",
+        "uv",
+        "air quality",
+        "sun",
+        "notch",
+        "alerts",
+        "play"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.weather.current",
+          "title": "Weather",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "dark glass scene with a large temperature and condition; full adds a header row, a divider and six hourly cells"
+        },
+        {
+          "id": "com.toshcompany.weather.minimal",
+          "title": "Temperature",
+          "sizes": [
+            "half"
+          ],
+          "style": "glass tile with the condition icon and the temperature"
+        },
+        {
+          "id": "com.toshcompany.weather.hourly",
+          "title": "Hourly Forecast",
+          "sizes": [
+            "compact",
+            "wide"
+          ],
+          "style": "glass tile with the next hours in a row; wide shows six"
+        },
+        {
+          "id": "com.toshcompany.weather.daily",
+          "title": "7-Day Forecast",
+          "sizes": [
+            "tall",
+            "full"
+          ],
+          "style": "glass tile with five day rows; full shows seven day tiles with today accented"
+        },
+        {
+          "id": "com.toshcompany.weather.precipitation",
+          "title": "Precipitation",
+          "sizes": [
+            "large",
+            "extended"
+          ],
+          "style": "glass tile with two hours of rain bars; extended adds a 24 hour probability area"
+        },
+        {
+          "id": "com.toshcompany.weather.wind",
+          "title": "Wind",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "glass dial with a direction arrow; large adds a compass ring and the 16 point name"
+        },
+        {
+          "id": "com.toshcompany.weather.details",
+          "title": "Conditions",
+          "sizes": [
+            "large"
+          ],
+          "style": "glass grid of six readings: feels like, humidity, dew point, cloud cover, pressure and visibility"
+        },
+        {
+          "id": "com.toshcompany.weather.uv",
+          "title": "UV Index",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "glass ring for the UV index in its category color with today's peak"
+        },
+        {
+          "id": "com.toshcompany.weather.airquality",
+          "title": "Air Quality",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "glass ring for the air quality index with four pollutant readings"
+        },
+        {
+          "id": "com.toshcompany.weather.pressure",
+          "title": "Pressure",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "glass tile with a 24 hour pressure sparkline and trend; large draws a line with the last point highlighted"
+        },
+        {
+          "id": "com.toshcompany.weather.visibility",
+          "title": "Visibility",
+          "sizes": [
+            "half"
+          ],
+          "style": "glass tile with the visibility distance"
+        },
+        {
+          "id": "com.toshcompany.weather.sun",
+          "title": "Sun",
+          "sizes": [
+            "large"
+          ],
+          "style": "dark glass day arc from sunrise to sunset with the sun's position now and a daylight bar"
+        },
+        {
+          "id": "com.toshcompany.weather.cities",
+          "title": "Cities",
+          "sizes": [
+            "extended",
+            "full"
+          ],
+          "style": "glass list of up to three saved places with their temperatures; full lays them out in columns"
+        },
+        {
+          "id": "com.toshcompany.weather.summary",
+          "title": "Summary",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "glass strip with a big condition icon, a one-line headline and advice; large adds a scene with the temperature"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.weather/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 1250,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.weather/shot-2.png",
+          "source": "com.toshcompany.weather.current-sheet.png",
+          "width": 1348,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.weather/shot-3.png",
+          "source": "com.toshcompany.weather.minimal-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.weather/shot-4.png",
+          "source": "com.toshcompany.weather.hourly-sheet.png",
+          "width": 1348,
+          "height": 356,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.weather",
+        "bridgeID": "tosh.weather"
+      },
+      "release": {
+        "id": "release.tosh-company.weather.1",
+        "version": "1.0.0",
+        "releaseNotes": "Live weather for the notch and your desktop: conditions, forecasts, air quality, sun path and rain alerts",
+        "artifact": {
+          "digest": "bb575f3dc01f6faef1cc307c9143a70a59e14ebd3d295ff99809e70c97519d1b",
+          "objectKey": "widgets/WeatherBridge/dist/WeatherBridge.notchbridge",
+          "sizeBytes": 2908132,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "WeatherBridge",
+          "binaryDigest": "07e0907acde9a1e7f1caabcb52f12f276650a1d3fcd5208b3ed86faf781da66f",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.weather-glass",
+      "bridgeDirectory": "WeatherGlassBridge",
+      "title": "Weather Glass",
+      "tagline": "Glass weather cards for the notch, from current conditions to a week ahead",
+      "description": "Nine glass-style weather widgets: current conditions with an hourly strip, an hourly outlook with precipitation chance, a five-day daily outlook with sunrise and sunset, a compact temperature card, a frosted details card, a seven-day week, a sun card, multi-city temperatures, and a rain card for the next two hours. Forecasts come from Open-Meteo, a free service that needs no API key. Set a place by search, enter coordinates, or allow the device location. Weather data by Open-Meteo.com.",
+      "icon": "weather",
+      "category": "weather",
+      "marketplaceCategories": [
+        "play"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.weather-glass.1",
+          "title": "network",
+          "explanation": "network",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather-glass.2",
+          "title": "location",
+          "explanation": "location",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "weather",
+        "forecast",
+        "glass",
+        "rain",
+        "sun",
+        "cities",
+        "open-meteo",
+        "play"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.weather-glass.current",
+          "title": "Glass Current",
+          "sizes": [
+            "large",
+            "full",
+            "grand"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.weather-glass.hourly",
+          "title": "Glass Hourly",
+          "sizes": [
+            "wide"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.weather-glass.daily",
+          "title": "Glass Daily",
+          "sizes": [
+            "tall"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.weather-glass.compact",
+          "title": "Glass Compact",
+          "sizes": [
+            "half",
+            "compact"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.weather-glass.details",
+          "title": "Glass Details",
+          "sizes": [
+            "large"
+          ],
+          "style": "frosted light glass"
+        },
+        {
+          "id": "com.toshcompany.weather-glass.week",
+          "title": "Glass Week",
+          "sizes": [
+            "full"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.weather-glass.sun",
+          "title": "Glass Sun",
+          "sizes": [
+            "large"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.weather-glass.multi-city",
+          "title": "Glass Multi-city",
+          "sizes": [
+            "full"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.weather-glass.rain",
+          "title": "Glass Rain",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "dark glass"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.weather-glass/shot-1.png",
+          "source": "com.toshcompany.weather-glass.current-sheet.png",
+          "width": 862,
+          "height": 748,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.weather-glass/shot-2.png",
+          "source": "com.toshcompany.weather-glass.hourly-sheet.png",
+          "width": 912,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.weather-glass/shot-3.png",
+          "source": "com.toshcompany.weather-glass.daily-sheet.png",
+          "width": 752,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.weather-glass/shot-4.png",
+          "source": "com.toshcompany.weather-glass.compact-sheet.png",
+          "width": 752,
+          "height": 356,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.weather-glass",
+        "bridgeID": "tosh.weather-glass"
+      },
+      "release": {
+        "id": "release.tosh-company.weather-glass.1",
+        "version": "1.0.0",
+        "releaseNotes": "Glass weather cards for the notch, from current conditions to a week ahead",
+        "artifact": {
+          "digest": "24489908f2cf87e374aee1f033a4b0ac10497572a641e8e409521b44212ba7a4",
+          "objectKey": "widgets/WeatherGlassBridge/dist/WeatherGlassBridge.notchbridge",
+          "sizeBytes": 2676910,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "WeatherGlassBridge",
+          "binaryDigest": "69376642b9fe4c303defabf1708fbd306d159efa928323de76f9717456bfbd10",
+          "immutable": true
+        }
+      }
+    }
+  ],
+  "warnings": []
+}

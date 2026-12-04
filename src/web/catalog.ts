@@ -16,7 +16,6 @@ import {
   categoryLabel,
   parseMarketplaceCategory,
   parseMarketplaceTab,
-  productCategory,
   productLabel,
   productPresentation,
   tabLabel,
@@ -804,9 +803,16 @@ function renderProductCard(item: CatalogCardViewModel, route: CatalogURLState, o
   return `<article class="product-card" data-product-id="${escapeHTML(item.productID)}"><div class="product-card__header"><div class="product-card__identity-row">${renderAppLogo(item.icon)}<div class="product-card__identity"><h3>${escapeHTML(item.name)}</h3>${renderAccessChip(productPresentation(item.productID).access)}</div></div></div><div class="product-card__description-row"><p>${escapeHTML(item.shortDescription)}</p>${renderRating(item)}</div><div class="product-card__actions"><a class="btn btn--small" href="${escapeHTML(productURL(item.productID, detailHostID, route.text, route.hostIDs))}" data-app-route data-liquid="button">View</a>${renderProductInstallAction(item, options)}</div>${renderCardScreenshotGallery(item)}</article>`;
 }
 
+const MARKETPLACE_CATEGORY_TAGS = new Set<string>(MARKETPLACE_CATEGORIES.filter((category) => category !== "all"));
+
+function declaredCategories(item: Pick<CatalogCardViewModel, "productID" | "tags">): readonly string[] {
+  const fromTags = item.tags.filter((tag) => MARKETPLACE_CATEGORY_TAGS.has(tag));
+  return fromTags.length > 0 ? fromTags : productPresentation(item.productID).categories;
+}
+
 function filterItems(items: readonly CatalogCardViewModel[], category: MarketplaceCategory): readonly CatalogCardViewModel[] {
   if (category === "all") return items;
-  return items.filter((item) => productPresentation(item.productID).categories.includes(category));
+  return items.filter((item) => declaredCategories(item).includes(category));
 }
 
 function filterItemsForTab(items: readonly CatalogCardViewModel[], tab: MarketplaceTab): readonly CatalogCardViewModel[] {
@@ -973,7 +979,7 @@ function renderDetailStats(model: ProductViewModel): string {
   const rating = presentation.rating;
   const latestRelease = model.components.map((component) => component.release).sort((left, right) => right.version.localeCompare(left.version, undefined, { numeric: true }))[0];
   const widgets = collectProductWidgets(model);
-  const category = productCategory(model.productID);
+  const category = declaredCategories(model)[0] ?? "work";
   const stats = [
     { label: "RATINGS", value: rating.score.toFixed(1), detail: `${rating.reviewCount} public ratings` },
     { label: "CATEGORY", value: categoryLabel(category as MarketplaceCategory), detail: model.tags.slice(0, 2).join(" · ") || "Public catalog" },
@@ -990,7 +996,7 @@ function renderDetailHeader(model: ProductViewModel, route: Extract<WebRoute, { 
   const installed = libraryItem(options.account, model.productID);
   const notice = options.previewNotice?.productID === model.productID ? options.previewNotice : undefined;
   const note = notice ? `<span class="detail-get-note" role="status">${escapeHTML(notice.message)}</span>` : "";
-  const category = productCategory(model.productID);
+  const category = declaredCategories(model)[0] ?? "work";
   const get = installed
     ? `<span class="detail-hero__installed"><span aria-hidden="true">✓</span>Installed · v${escapeHTML(installed.installedVersion)}</span>${installed.updateAvailable ? `<span class="detail-hero__update">Update available · v${escapeHTML(installed.latestVersion)}</span>` : ""}`
     : `<button class="btn" type="button" data-action="preview-install" data-product-id="${escapeHTML(model.productID)}" data-liquid="button">Install</button>${note}`;
