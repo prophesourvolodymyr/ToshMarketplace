@@ -19,7 +19,8 @@ import {
   toProductViewModel,
   type CatalogURLState,
 } from "./catalog";
-import { INSTALLED_APPS } from "./marketplace-presentation";
+import { COMPATIBILITY_LINE } from "./marketplace-presentation";
+import { findTestAccount, installPreviewOutcome, type TestAccount } from "./test-accounts";
 import { createMarketplaceWebHandler, createMarketplaceWidgetPreviewHandler, type MarketplaceWebAssets } from "./server";
 
 const catalogState: CatalogURLState = { text: "focus mode", hostIDs: ["notchintosh"], page: 2, pageSize: 48, tab: "discover", category: "all" };
@@ -119,7 +120,8 @@ describe("F04-C public view model and safe rendering boundary", () => {
     const catalogModel = toCatalogViewModel({ ...page, items: page.items.filter((item) => item.productID === "product.focus-field-guide"), total: 1 }, hosts);
     const productModel = toProductViewModel(detail, hosts);
     const catalogMarkup = renderCatalogState({ kind: "ready", route: { text: "focus", hostIDs: [], page: 1, pageSize: 24, tab: "discover", category: "all" }, model: catalogModel });
-    const signedInMarkup = renderCatalogState({ kind: "ready", route: { text: "", hostIDs: [], page: 1, pageSize: 24, tab: "updates", category: "all" }, model: toCatalogViewModel(page, hosts) }, { accountState: "signed-in" });
+    const nova = findTestAccount("test.nova") as TestAccount;
+    const signedInMarkup = renderCatalogState({ kind: "ready", route: { text: "", hostIDs: [], page: 1, pageSize: 24, tab: "updates", category: "all" }, model: toCatalogViewModel(page, hosts) }, { account: nova });
     const productMarkup = renderProductState({ kind: "ready", route: { kind: "product", productID: detail.productID, returnHostIDs: [], returnText: "", detailTab: "overview" }, model: productModel });
     const serialized = JSON.stringify({ catalogModel, productModel, catalogMarkup, productMarkup });
     const viewModelSerialized = JSON.stringify({ catalogModel, productModel });
@@ -136,11 +138,15 @@ describe("F04-C public view model and safe rendering boundary", () => {
     expect(catalogMarkup.match(/class=\"product-card\"/g)?.length).toBe(1);
     expect(catalogMarkup).toContain("data-marketplace-tab=\"discover\"");
     expect(catalogMarkup).toContain("Updates");
-    expect(catalogMarkup).toContain("aria-label=\"8 updates\"");
+    expect(catalogMarkup).not.toContain("rail-badge");
+    expect(signedInMarkup).toContain('aria-label="3 updates"');
     expect(catalogMarkup).toContain("Sign in to see your app library and updates.");
-    expect(signedInMarkup).toContain("Volodymur Vasualkiw");
-    expect(signedInMarkup).toContain("Installed apps");
-    expect(signedInMarkup).toContain("Installed");
+    expect(catalogMarkup).toContain("Public browsing");
+    expect(catalogMarkup).toContain('class="rail-logo"');
+    expect(catalogMarkup).toContain("/site/shared/brand/tosh-logo-96.png");
+    expect(signedInMarkup).toContain("Nova Test");
+    expect(signedInMarkup).toContain("Tosh++");
+    expect(signedInMarkup).toContain("Developer");
     expect(productMarkup).toContain("Overview");
     expect(productMarkup).toContain("Ratings &amp; Reviews");
     expect(productMarkup).toContain("What&#39;s New");
@@ -149,8 +155,9 @@ describe("F04-C public view model and safe rendering boundary", () => {
     expect(productMarkup.match(/class="bridge-host-section"/g)?.length).toBe(2);
     expect(productMarkup.match(/data-bridge-placeholder/g)?.length).toBe(12);
     expect(productMarkup.match(/data-tilted-card/g)?.length).toBe(12);
-    expect(productMarkup).toContain(">LaunchinTosh</h3>");
+    expect(productMarkup).toContain(">Clippytosh</h3>");
     expect(productMarkup).toContain(">NotchinTosh</h3>");
+    expect(productMarkup).toContain(COMPATIBILITY_LINE);
     expect(productMarkup).not.toContain("widget-preview-card");
     expect(productMarkup).not.toContain("Supported hosts");
     expect(productMarkup).not.toContain("No bridge previews are published");
@@ -171,7 +178,7 @@ describe("F04-C public view model and safe rendering boundary", () => {
     expect(widgetPreviewURL("widget.focus/next")).toBe("/assets/widget-previews/widget.focus%2Fnext.svg");
     expect(catalogMarkup).not.toContain("host-picker__copy");
     expect(catalogMarkup).toContain('aria-label="Select NotchinTosh"');
-    expect(catalogMarkup).toContain('aria-label="Select LaunchinTosh"');
+    expect(catalogMarkup).toContain('aria-label="Select Clippytosh"');
     expect(serialized).toContain("1.2.0");
     expect(catalogMarkup).toContain("host-picker");
     expect(catalogMarkup).toContain('data-host-filter="notchintosh"');
@@ -181,7 +188,7 @@ describe("F04-C public view model and safe rendering boundary", () => {
     expect(catalogMarkup).toContain("card-preview-grid");
     expect(catalogMarkup.match(/data-screenshot-slot=/g)?.length).toBe(4);
     expect(catalogMarkup).not.toContain("component.focus.notch");
-    expect(catalogMarkup).not.toContain("component.focus.launch");
+    expect(catalogMarkup).not.toContain("component.focus.clippy");
     expect(catalogMarkup).not.toContain("Current versions");
     expect(serialized).toContain("Clearer empty state");
     expect(serialized).toContain("Calendar events");
@@ -199,13 +206,10 @@ describe("F04-C public view model and safe rendering boundary", () => {
     expect(productModel.components[0]?.installable).toBe(false);
   });
 
-  test("renders six bridge placeholders per supported host", async () => {
+  test("renders six bridge placeholders per supported host for every catalog product", async () => {
     const { fixture, hosts } = await fixtureData();
-    const expectedHosts: Readonly<Record<string, number>> = {
-      "product.focus-field-guide": 2,
-      "product.weather-window": 1,
-    };
-    for (const productID of Object.keys(expectedHosts)) {
+    const productIDs = ["product.focus-field-guide", "product.weather-window", "product.quiet-timer", "product.glance-notes"];
+    for (const productID of productIDs) {
       const detail = await fixture.catalog.getProduct(productID);
       if (!detail) throw new Error(`Fixture product ${productID} was not seeded.`);
       const model = toProductViewModel(detail, hosts);
@@ -214,17 +218,16 @@ describe("F04-C public view model and safe rendering boundary", () => {
         route: { kind: "product", productID, returnHostIDs: [], returnText: "", detailTab: "overview" },
         model,
       });
-      const hostCount = expectedHosts[productID] ?? 0;
       expect(model.components.flatMap((component) => component.widgets)).toHaveLength(2);
-      expect(markup.match(/class="bridge-host-section"/g)?.length).toBe(hostCount);
-      expect(markup.match(/data-bridge-placeholder/g)?.length).toBe(hostCount * 6);
-      expect(markup.match(/data-tilted-card/g)?.length).toBe(hostCount * 6);
+      expect(markup.match(/class="bridge-host-section"/g)?.length).toBe(2);
+      expect(markup.match(/data-bridge-placeholder/g)?.length).toBe(12);
+      expect(markup.match(/data-tilted-card/g)?.length).toBe(12);
       expect(markup).not.toContain("widget-preview-card");
       expect(markup).not.toContain("supported sizes");
     }
   });
 
-  test("gates the rail library by account state and keeps preview actions non-mutating", async () => {
+  test("shows each test account's library, installed state, access chips, and keeps preview actions non-mutating", async () => {
     const { hosts, page, detail } = await fixtureData();
     const route = { text: "focus mode", hostIDs: ["notchintosh"], page: 1, pageSize: 24, tab: "discover" as const, category: "all" as const };
     const catalogModel = toCatalogViewModel(page, hosts);
@@ -235,32 +238,77 @@ describe("F04-C public view model and safe rendering boundary", () => {
       route: { kind: "product", productID: detail.productID, hostID: "notchintosh", returnHostIDs: ["notchintosh"], returnText: "focus mode", detailTab: "overview" },
       model: productModel,
     });
-    const signedIn = renderCatalogState({ kind: "ready", route, model: catalogModel }, { accountState: "signed-in" });
+    expect(signedOutCatalog).not.toContain('class="rail-library__row"');
+    expect(signedOutProduct).not.toContain('class="rail-library__row"');
+    expect(signedOutCatalog).toContain("Sign in to see your app library and updates.");
+    expect(signedOutCatalog.match(/class="access-chip /g)?.length).toBe(4);
+    expect(signedOutCatalog).toContain(">Tosh+</span>");
+    expect(signedOutCatalog).toContain(">Tosh++</span>");
+    const expected: Readonly<Record<string, { rows: number; updates: number; plan: string }>> = {
+      "test.ava": { rows: 2, updates: 2, plan: "Tosh Free" },
+      "test.max": { rows: 3, updates: 1, plan: "Tosh+" },
+      "test.nova": { rows: 4, updates: 3, plan: "Tosh++" },
+    };
+    for (const [accountID, shape] of Object.entries(expected)) {
+      const account = findTestAccount(accountID) as TestAccount;
+      const signedIn = renderCatalogState({ kind: "ready", route, model: catalogModel }, { account });
+      expect(signedIn.match(/class="rail-library__row"/g)?.length).toBe(shape.rows);
+      expect(signedIn.match(/data-action="preview-app-manage"/g)?.length).toBe(shape.rows);
+      expect(signedIn.match(/data-action="preview-app-remove"/g)?.length).toBe(shape.rows);
+      expect(signedIn).toContain(`aria-label="${shape.updates} update${shape.updates === 1 ? "" : "s"}"`);
+      expect(signedIn).toContain(account.displayName);
+      expect(signedIn).toContain(`>${shape.plan}</span>`);
+      expect(signedIn).toContain("Manage Focus Field Guide (preview)");
+      expect(signedIn).toContain("Uninstall Weather Window (preview)");
+      expect(signedIn).toContain(productURL(detail.productID, "notchintosh", route.text, route.hostIDs).replaceAll("&", "&amp;"));
+    }
+    const nova = findTestAccount("test.nova") as TestAccount;
     const actionNotice = renderCatalogState({ kind: "ready", route, model: catalogModel }, {
-      accountState: "signed-in",
+      account: nova,
       previewAppNotice: {
-        productID: INSTALLED_APPS[0]!.productID,
+        productID: "product.focus-field-guide",
         action: "uninstall",
         message: "Uninstall preview only — no app was removed; the host app owns removal.",
       },
     });
-    expect(signedOutCatalog).not.toContain('class="rail-library__row"');
-    expect(signedOutProduct).not.toContain('class="rail-library__row"');
-    expect(signedOutCatalog).toContain("Sign in to see your app library and updates.");
-    expect(signedIn.match(/class="rail-library__row"/g)?.length).toBe(INSTALLED_APPS.length);
-    expect(signedIn.match(/data-action="preview-app-manage"/g)?.length).toBe(INSTALLED_APPS.length);
-    expect(signedIn.match(/data-action="preview-app-remove"/g)?.length).toBe(INSTALLED_APPS.length);
-    expect(signedIn).toContain("Manage Focus Field Guide (preview)");
-    expect(signedIn).toContain("Uninstall Weather Window (preview)");
-    expect(signedIn).toContain("Volodymur Vasualkiw");
     expect(actionNotice).toContain('role="status"');
     expect(actionNotice).toContain("Uninstall preview only");
-    expect(actionNotice.match(/class="rail-library__row"/g)?.length).toBe(INSTALLED_APPS.length);
-    expect(signedIn).toContain(productURL(detail.productID, "notchintosh", route.text, route.hostIDs).replaceAll("&", "&amp;"));
+    expect(actionNotice.match(/class="rail-library__row"/g)?.length).toBe(4);
+    const timerPage = toCatalogViewModel({ ...page, items: page.items.filter((item) => item.productID === "product.quiet-timer"), total: 1 }, hosts);
+    const ava = findTestAccount("test.ava") as TestAccount;
+    const max = findTestAccount("test.max") as TestAccount;
+    const timerRoute = { ...route, hostIDs: [] as string[] };
+    expect(renderCatalogState({ kind: "ready", route: timerRoute, model: timerPage }, { account: ava })).toContain(">Install</button>");
+    expect(renderCatalogState({ kind: "ready", route: timerRoute, model: timerPage }, { account: max })).toContain("Installed · v1.0.3");
+    expect(renderCatalogState({ kind: "ready", route: timerRoute, model: timerPage }, { account: nova })).toContain("Update available · v1.0.3");
     for (const forbidden of ["settingsSchema", "portIDs", "runtimeData", "packagePath", "deepLinkScheme"]) {
-      expect(signedIn).not.toContain(forbidden);
       expect(actionNotice).not.toContain(forbidden);
     }
+  });
+
+  test("renders the entitlement copy on install previews and the account chooser dialog", async () => {
+    const { hosts, page, detail } = await fixtureData();
+    const ava = findTestAccount("test.ava") as TestAccount;
+    const route = { text: "", hostIDs: [] as string[], page: 1, pageSize: 24, tab: "discover" as const, category: "all" as const };
+    const model = toCatalogViewModel(page, hosts);
+    const notice = { productID: "product.glance-notes", message: installPreviewOutcome(ava, "premium").message };
+    const withNotice = renderCatalogState({ kind: "ready", route, model }, { account: ava, previewNotice: notice });
+    expect(withNotice).toContain("Install preview — requires Tosh++ (your plan: Tosh Free). Nothing was installed.");
+    const chooser = renderCatalogState({ kind: "ready", route, model }, { account: ava, accountChooserOpen: true });
+    expect(chooser).toContain('role="dialog" aria-modal="true" aria-labelledby="account-chooser-title"');
+    expect(chooser).toContain("Test accounts — local preview, no real sign-in.");
+    expect(chooser).toContain('data-account-id="test.ava"');
+    expect(chooser).toContain('data-account-id="test.max"');
+    expect(chooser).toContain('data-account-id="test.nova"');
+    expect(chooser).toContain("ava@tosh.test");
+    expect(chooser).toContain('data-action="sign-out"');
+    expect(chooser).toContain('aria-current="true"');
+    expect(chooser).toMatch(/<div class="marketplace-app" inert>/);
+    const signedOutChooser = renderCatalogState({ kind: "ready", route, model }, { accountChooserOpen: true });
+    expect(signedOutChooser).not.toContain('data-action="sign-out"');
+    const productMarkup = renderProductState({ kind: "ready", route: { kind: "product", productID: detail.productID, returnHostIDs: [], returnText: "", detailTab: "overview" }, model: toProductViewModel(detail, hosts) }, { account: ava });
+    expect(productMarkup).toContain("Installed · v1.1.0");
+    expect(productMarkup).toContain('<fieldset class="segmented detail-switch" data-segmented data-liquid="bar">');
   });
 
   test("accepts only external metadata URLs and rejects active or filesystem schemes", () => {
@@ -291,7 +339,8 @@ describe("F04-C serializable UI states and tabs", () => {
     const noHosts = renderCatalogState({ kind: "no-hosts", route: catalogState, model: { ...model, hosts: [], hostDataAvailable: false } });
     const apiError = renderCatalogState({ kind: "api-error", route: catalogState, endpoint: "catalog", message: "The public catalog could not be loaded. Retry to try again." });
     const offline = renderCatalogState({ kind: "offline", route: catalogState, message: "Public metadata is unavailable offline. Reconnect and retry." });
-    const categoryEmpty = renderCatalogState({ kind: "ready", route: { ...catalogState, tab: "categories", category: "develop" }, model });
+    const focusOnly = toCatalogViewModel({ ...page, items: page.items.filter((item) => item.productID === "product.focus-field-guide"), total: 1 }, hosts);
+    const categoryEmpty = renderCatalogState({ kind: "ready", route: { ...catalogState, tab: "categories", category: "develop" }, model: focusOnly });
     expect(noHosts).not.toContain("Compatible with");
     expect(loading).toContain("skeleton-card");
     expect(loading).not.toContain("Focus Field Guide");
@@ -321,11 +370,18 @@ describe("F04-C serializable UI states and tabs", () => {
     const work = renderCatalogState({ kind: "ready", route: { text: "", hostIDs: [], page: 1, pageSize: 24, tab: "work", category: "all" }, model });
     const develop = renderCatalogState({ kind: "ready", route: { text: "", hostIDs: [], page: 1, pageSize: 24, tab: "develop", category: "all" }, model });
     expect(work).toContain("Work apps");
-    expect(develop).toContain("Nothing in Develop yet");
+    expect(develop).toContain("Glance Notes");
+    expect(develop).not.toContain("Nothing in Develop yet");
     const updates = renderCatalogState({ kind: "ready", route: { text: "", hostIDs: [], page: 1, pageSize: 24, tab: "updates", category: "all" }, model });
-    expect(updates).toContain("Updates available");
-    expect(updates).toContain("8 available");
-    expect(updates.match(/class=\"update-row\"/g)?.length).toBe(8);
+    expect(updates).toContain("Public release feed");
+    expect(updates).toContain("12 releases");
+    expect(updates.match(/class=\"update-row\"/g)?.length).toBe(12);
+    expect(updates).not.toContain("count-badge");
+    const novaUpdates = renderCatalogState({ kind: "ready", route: { text: "", hostIDs: [], page: 1, pageSize: 24, tab: "updates", category: "all" }, model }, { account: findTestAccount("test.nova") as TestAccount });
+    expect(novaUpdates).toContain("Updates for Nova Test");
+    expect(novaUpdates.match(/data-library-update=/g)?.length).toBe(3);
+    expect(novaUpdates).toContain("v1.1.0 → v1.2.0");
+    expect(novaUpdates).toContain("v1.0.2 → v1.0.3");
     expect(updates).toContain("Sign in to see your apps and updates");
   });
 
@@ -334,7 +390,7 @@ describe("F04-C serializable UI states and tabs", () => {
     const model = toProductViewModel(detail, hosts);
     const baseRoute = { kind: "product" as const, productID: detail.productID, returnHostIDs: [], returnText: "", detailTab: "ratings" as const };
     const signedOut = renderProductState({ kind: "ready", route: baseRoute, model });
-    const signedIn = renderProductState({ kind: "ready", route: baseRoute, model }, { accountState: "signed-in", reviewComposerOpen: true, reviewRating: 4, reviewText: "Preview copy" });
+    const signedIn = renderProductState({ kind: "ready", route: baseRoute, model }, { account: findTestAccount("test.max") as TestAccount, reviewComposerOpen: true, reviewRating: 4, reviewText: "Preview copy" });
     const updates = renderProductState({ kind: "ready", route: { ...baseRoute, detailTab: "updates" }, model });
     const privacy = renderProductState({ kind: "ready", route: { ...baseRoute, detailTab: "privacy" }, model });
     expect(signedOut).toContain("4.8");
@@ -352,9 +408,11 @@ describe("F04-C serializable UI states and tabs", () => {
 
   test("renders unavailable detail, retry context, and selected-host incompatibility with preview install", async () => {
     const { fixture, hosts } = await fixtureData();
-    const incompatible = await fixture.catalog.getProduct("product.weather-window", "notchintosh");
+    const extra = { ...(hosts[0] as (typeof hosts)[number]), id: "unlistedtosh", displayName: "Unlisted host" };
+    await fixture.store.saveHost(extra);
+    const incompatible = await fixture.catalog.getProduct("product.weather-window", "unlistedtosh");
     if (!incompatible) throw new Error("Fixture incompatible product was not seeded.");
-    const model = toProductViewModel(incompatible, hosts, "notchintosh");
+    const model = toProductViewModel(incompatible, [...hosts, extra], "unlistedtosh");
     const route = { kind: "product" as const, productID: incompatible.productID, hostID: "notchintosh", returnHostIDs: ["notchintosh"], returnText: "weather", detailTab: "overview" as const };
     const ready = renderProductState({ kind: "ready", route, model });
     const notFound = renderProductState({ kind: "not-found", route });
@@ -362,8 +420,7 @@ describe("F04-C serializable UI states and tabs", () => {
     const offline = renderProductState({ kind: "offline", route, message: "Public metadata is unavailable offline. Reconnect and retry." });
     expect(model.selectedHostCompatible).toBe(false);
     expect(ready).not.toContain("Unavailable for NotchinTosh");
-    expect(ready).not.toContain("LaunchinTosh");
-    expect(ready).not.toContain("https://tosh.example/launchintosh");
+    expect(ready).not.toContain("https://tosh.example/clippytosh");
     expect(ready).toContain("bridge-showcase");
     expect(ready).toContain("No bridges yet.");
     expect(ready).toContain("Install");
@@ -439,7 +496,7 @@ describe("F04-C web handler and unchanged service boundary", () => {
   test("retains additive capabilities and the existing v1 envelope through the service handler", async () => {
     const { fixture } = await fixtureData();
     const handler = createMarketplaceHandler(fixture.catalog, fixture.publishing, fixture.authorizer);
-    const catalogResponse = await handler(new Request("https://marketplace.test/v1/catalog/products?q=focus"));
+    const catalogResponse = await handler(new Request("https://marketplace.test/v1/catalog/products?q=calendar"));
     const catalogJSON = await catalogResponse.json() as { apiVersion: string; items: unknown[]; page: number; pageSize: number; total: number };
     expect(catalogJSON.apiVersion).toBe("v1");
     expect(Array.isArray(catalogJSON.items)).toBe(true);

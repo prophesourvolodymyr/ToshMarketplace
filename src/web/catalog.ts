@@ -8,8 +8,8 @@ import type {
   WidgetPreview,
 } from "../domain";
 import {
+  COMPATIBILITY_LINE,
   EDITORIAL_PLACEMENTS,
-  INSTALLED_APPS,
   MARKETPLACE_CATEGORIES,
   MARKETPLACE_TABS,
   MARKETPLACE_UPDATES,
@@ -17,12 +17,27 @@ import {
   parseMarketplaceCategory,
   parseMarketplaceTab,
   productCategory,
+  productLabel,
   productPresentation,
   tabLabel,
-  type MarketplaceAccountState,
   type MarketplaceCategory,
   type MarketplaceTab,
+  type ProductAccess,
 } from "./marketplace-presentation";
+import { TAB_TILE_FAMILY, escapeHTML, morphInto, renderAccountCard, renderAccountChooser, renderRailLink, renderRailShell, renderTile } from "./chrome";
+import { createShellController, type ShellChange } from "./shell-controller";
+import { DEFAULT_RAIL_LAYOUT, type RailLayout } from "./rail-layout";
+import {
+  accessChip,
+  accessLabel,
+  availableUpdates,
+  installPreviewOutcome,
+  libraryItem,
+  libraryOf,
+  updateCount,
+  type LibraryItem,
+  type TestAccount,
+} from "./test-accounts";
 
 export type ProductDetailTab = "overview" | "ratings" | "updates" | "privacy";
 export const PRODUCT_DETAIL_TABS: readonly ProductDetailTab[] = ["overview", "ratings", "updates", "privacy"];
@@ -556,30 +571,18 @@ export type ProductViewState =
   | { kind: "api-error"; route: Extract<WebRoute, { kind: "product" }>; endpoint: APIEndpoint; message: string }
   | { kind: "offline"; route: Extract<WebRoute, { kind: "product" }>; message: string };
 
-function escapeHTML(value: string | number | boolean): string {
-  return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character);
-}
+
 
 function hostLabel(hosts: readonly HostViewModel[], hostID: string): string {
   return hosts.find((host) => host.id === hostID)?.displayName ?? hostID;
 }
 
-function renderIcon(name: MarketplaceTab): string {
-  const paths: Readonly<Record<MarketplaceTab, string>> = {
-    discover: "M12 3 20 9v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9l8-6Zm-3 9h6m-6 4h6",
-    work: "M4 8h16v11H4V8Zm3 0V5h10v3M8 13h8",
-    play: "m8 5 11 7-11 7V5Z",
-    create: "m14 4 6 6-9 9H5v-6l9-9Zm-3 12 4 4",
-    develop: "m14 4 6 6-4 4-6-6 4-4ZM4 20l6-6m-3 3 3 3",
-    categories: "M4 5h6v6H4V5Zm10 0h6v6h-6V5ZM4 15h6v4H4v-4Zm10 0h6v4h-6v-4Z",
-    updates: "M19 8a7 7 0 1 0 1 4m-1-4V4m0 4h-4",
-  };
-  return `<svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}" /></svg>`;
+function appLogoGlyph(value: string): string {
+  return value.trim().slice(0, 2).toUpperCase() || "•";
 }
 
 function renderAppLogo(value: string, size: "small" | "large" = "large"): string {
-  const glyph = value.trim().slice(0, 2).toUpperCase() || "•";
-  return `<span class="app-logo app-logo--${size}" aria-hidden="true">${escapeHTML(glyph)}</span>`;
+  return `<span class="app-logo app-logo--${size}" aria-hidden="true">${escapeHTML(appLogoGlyph(value))}</span>`;
 }
 
 function defaultCatalogState(text = "", hostIDs: readonly string[] = []): CatalogURLState {
@@ -598,7 +601,7 @@ function renderHostPicker(hosts: readonly HostViewModel[], selectedHostIDs: read
     const selected = host.id ? selectedHostIDs.includes(host.id) : selectedHostIDs.length === 0;
     const filter = host.id || "all";
     const accessibleName = host.id ? `Select ${host.displayName}` : "Show products for all apps";
-    return `<button class="host-picker__option${selected ? " host-picker__option--selected" : ""}" type="button" data-host-filter="${escapeHTML(filter)}" aria-label="${escapeHTML(accessibleName)}" aria-pressed="${selected}"${disabled ? " disabled" : ""}><span class="host-picker__logo">${renderAppLogo(host.icon, "small")}</span></button>`;
+    return `<button class="host-picker__option${selected ? " host-picker__option--selected" : ""}" type="button" data-host-filter="${escapeHTML(filter)}" aria-label="${escapeHTML(accessibleName)}" aria-pressed="${selected}" data-liquid="button"${disabled ? " disabled" : ""}><span class="host-picker__logo">${renderAppLogo(host.icon, "small")}</span></button>`;
   }).join("")}</div>`;
 }
 
@@ -616,32 +619,43 @@ function navStateForTab(route: CatalogURLState, tab: MarketplaceTab): CatalogURL
   };
 }
 
-function renderNavigation(route: WebRoute): string {
+function renderNavigation(route: WebRoute, account: TestAccount | undefined): string {
   const base = catalogContext(route);
   const activeTab = route.kind === "catalog" ? parseMarketplaceTab(route.state.tab) : "discover";
-  return `<nav class="marketplace-rail__nav" aria-label="Marketplace sections"><p class="rail-section-label">Browse</p><ul>${MARKETPLACE_TABS.map((tab) => {
-    const active = tab === activeTab;
-    const href = catalogURL(navStateForTab(base, tab));
-    const badge = tab === "updates" ? `<span class="rail-badge" aria-label="8 updates">8</span>` : "";
-    return `<li><a class="rail-link${active ? " rail-link--selected" : ""}" href="${escapeHTML(href)}" data-app-route data-marketplace-tab="${escapeHTML(tab)}"${active ? ' aria-current="page"' : ""}>${renderIcon(tab)}<span>${escapeHTML(tabLabel(tab))}</span>${badge}</a></li>`;
-  }).join("")}</ul></nav>`;
+  const updates = updateCount(account);
+  return `<nav class="marketplace-rail__nav" aria-label="Marketplace sections"><p class="rail-section-label">Browse</p><ul>${MARKETPLACE_TABS.map((tab) => renderRailLink({
+    label: tabLabel(tab),
+    href: catalogURL(navStateForTab(base, tab)),
+    glyph: tab,
+    family: TAB_TILE_FAMILY[tab],
+    selected: tab === activeTab,
+    attributes: `data-app-route data-marketplace-tab="${tab}"`,
+    badge: tab === "updates" && updates > 0 ? { text: String(updates), label: `${updates} update${updates === 1 ? "" : "s"}` } : undefined,
+  })).join("")}</ul></nav>`;
 }
 
-function renderRailLibrary(route: CatalogURLState, notice?: MarketplaceAppActionNotice): string {
+function renderRailLibrary(route: CatalogURLState, account: TestAccount | undefined, notice?: MarketplaceAppActionNotice): string {
+  const apps = libraryOf(account);
+  if (apps.length === 0) return "";
   const detailHostID = route.hostIDs.length === 1 ? route.hostIDs[0] : undefined;
-  return `<section class="rail-library" aria-labelledby="rail-library-title"><div class="rail-library__heading"><span class="rail-section-label" id="rail-library-title">Your apps</span><span class="rail-library__count">${escapeHTML(INSTALLED_APPS.length)}</span></div><div class="rail-library__viewport" aria-label="Installed app library">${INSTALLED_APPS.map((app) => {
-    const label = labelForProduct(app.productID);
+  return `<section class="rail-library" aria-labelledby="rail-library-title"><div class="rail-library__heading"><span class="rail-section-label" id="rail-library-title">Your apps</span><span class="rail-library__count">${escapeHTML(apps.length)}</span></div><div class="rail-library__viewport" aria-label="Installed app library">${apps.map((app) => {
     const detailURL = productURL(app.productID, detailHostID, route.text, route.hostIDs);
     const activeNotice = notice?.productID === app.productID ? `<p class="rail-library__notice" role="status">${escapeHTML(notice.message)}</p>` : "";
-    return `<article class="rail-library__row" data-library-product-id="${escapeHTML(app.productID)}"><div class="rail-library__identity">${renderAppLogo(label.icon, "small")}<div class="rail-library__copy"><a class="rail-library__open" href="${escapeHTML(detailURL)}" data-app-route><strong>${escapeHTML(label.name)}</strong><span>Installed v${escapeHTML(app.installedVersion)}</span></a>${app.updateAvailable ? `<span class="rail-library__update">Update available · v${escapeHTML(app.latestVersion)}</span>` : ""}</div></div><div class="rail-library__actions"><a class="rail-library__details" href="${escapeHTML(detailURL)}" data-app-route>Open</a><button class="rail-library__action rail-library__action--manage" type="button" data-action="preview-app-manage" data-product-id="${escapeHTML(app.productID)}" aria-label="Manage ${escapeHTML(label.name)} (preview)" title="Manage preview"><span aria-hidden="true">⋯</span></button><button class="rail-library__action rail-library__action--remove" type="button" data-action="preview-app-remove" data-product-id="${escapeHTML(app.productID)}" aria-label="Uninstall ${escapeHTML(label.name)} (preview)" title="Uninstall preview"><span aria-hidden="true">−</span></button></div>${activeNotice}</article>`;
+    return `<article class="rail-library__row" data-library-product-id="${escapeHTML(app.productID)}"><div class="rail-library__identity">${renderTile({ text: appLogoGlyph(app.icon) }, "graphite")}<div class="rail-library__copy"><a class="rail-library__open" href="${escapeHTML(detailURL)}" data-app-route><strong>${escapeHTML(app.name)}</strong><span>Installed v${escapeHTML(app.installedVersion)}</span></a>${app.updateAvailable ? `<span class="rail-library__update">Update available · v${escapeHTML(app.latestVersion)}</span>` : ""}</div></div><div class="rail-library__actions"><a class="rail-library__details" href="${escapeHTML(detailURL)}" data-app-route>Open</a><button class="rail-library__action rail-library__action--manage" type="button" data-action="preview-app-manage" data-product-id="${escapeHTML(app.productID)}" aria-label="Manage ${escapeHTML(app.name)} (preview)" title="Manage preview" data-liquid="button"><span aria-hidden="true">⋯</span></button><button class="rail-library__action rail-library__action--remove" type="button" data-action="preview-app-remove" data-product-id="${escapeHTML(app.productID)}" aria-label="Uninstall ${escapeHTML(app.name)} (preview)" title="Uninstall preview" data-liquid="button"><span aria-hidden="true">−</span></button></div>${activeNotice}</article>`;
   }).join("")}</div></section>`;
 }
 
-function renderRail(route: WebRoute, accountState: MarketplaceAccountState, notice?: MarketplaceAppActionNotice): string {
+function renderRail(route: WebRoute, options: MarketplaceRenderOptions): string {
   const context = catalogContext(route);
-  const library = accountState === "signed-in" ? renderRailLibrary(context, notice) : "";
-  const footer = accountState === "signed-in" ? `<div class="rail-account rail-account--signed-in"><span class="rail-avatar" aria-hidden="true">VV</span><span class="rail-account__copy"><strong>Volodymur Vasualkiw</strong><small>Signed-in preview</small></span><button class="rail-account__button" type="button" data-action="toggle-account" aria-label="Sign out of preview account">Account</button></div>` : `<div class="rail-account rail-account--signed-out"><div><strong>Make it yours</strong><p>Sign in to see your app library and updates.</p></div><button class="button button--rail" type="button" data-action="toggle-account">Sign in</button></div>`;
-  return `<aside class="marketplace-rail"><div class="marketplace-rail__header"><div class="rail-brand-row"><a class="rail-brand" href="/catalog" data-app-route><span class="rail-brand__mark" aria-hidden="true">T</span><span><strong>Tosh</strong><small>Marketplace</small></span></a><button class="rail-menu-button" type="button" data-action="toggle-menu" aria-expanded="false" aria-controls="marketplace-menu"><span class="sr-only">Open marketplace menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button></div><form class="rail-search" id="catalog-search" data-search-form>${renderSearchField(context, "catalog-query", "Search the marketplace", true)}<button type="submit" class="rail-search__submit" aria-label="Search marketplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0Z" /></svg></button></form></div><div class="marketplace-rail__navigation" id="marketplace-menu" data-mobile-menu role="dialog" aria-modal="false" aria-label="Marketplace menu" aria-hidden="false"><div class="rail-navigation__links">${renderNavigation(route)}</div>${library}</div><footer class="marketplace-rail__footer">${footer}</footer></aside>`;
+  return renderRailShell({
+    brandHref: "/catalog",
+    search: `<form class="rail-search" id="catalog-search" data-search-form>${renderSearchField(context, "catalog-query", "Search the marketplace", true)}<button type="submit" class="rail-search__submit" aria-label="Search marketplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0Z" /></svg></button></form>`,
+    navigation: renderNavigation(route, options.account),
+    library: renderRailLibrary(context, options.account, options.previewAppNotice),
+    footer: renderAccountCard(options.account),
+    layout: options.rail ?? DEFAULT_RAIL_LAYOUT,
+    announcement: options.railAnnouncement,
+  });
 }
 function renderEditorialPlacementLink(placement: (typeof EDITORIAL_PLACEMENTS)[number], route: CatalogURLState): string {
   const href = placement.productID ? productURL(placement.productID, route.hostIDs.length === 1 ? route.hostIDs[0] : undefined, route.text, route.hostIDs) : catalogURL({ ...route, tab: "categories", category: "all" });
@@ -697,7 +711,7 @@ function renderCategoryControls(route: CatalogURLState): string {
 }
 
 function renderDiscoverSearch(route: CatalogURLState, model: CatalogViewModel): string {
-  return `<section class="discover-search" aria-labelledby="search-title"><div class="section-heading"><div><h2 id="search-title">Find something that fits</h2></div></div><form id="discover-search" class="discover-search__form" data-search-form><div class="discover-search__query">${renderSearchField(route, "discover-query", "Search products, widgets, or publishers")}</div><div class="discover-search__hosts"><span class="field-label">Filter by host app</span>${renderHostPicker(model.hosts, route.hostIDs, !model.hostDataAvailable || model.hosts.length === 0)}</div><div class="discover-search__actions"><button class="button button--primary" type="submit">Search</button><button class="button button--quiet" type="button" data-action="reset">Reset</button></div></form></section>`;
+  return `<section class="discover-search" aria-labelledby="search-title"><div class="section-heading"><div><h2 id="search-title">Find something that fits</h2></div></div><form id="discover-search" class="discover-search__form" data-search-form><div class="discover-search__query">${renderSearchField(route, "discover-query", "Search products, widgets, or publishers")}</div><div class="discover-search__hosts"><span class="field-label">Filter by host app</span>${renderHostPicker(model.hosts, route.hostIDs, !model.hostDataAvailable || model.hosts.length === 0)}</div><div class="discover-search__actions"><button class="btn btn--small" type="submit" data-liquid="button">Search</button><button class="button button--quiet" type="button" data-action="reset" data-liquid="button">Reset</button></div></form></section>`;
 }
 
 function renderCardVersion(item: CatalogCardViewModel): string {
@@ -767,17 +781,27 @@ function renderBridgePreviewGallery(model: ProductViewModel): string {
 
 
 
-function renderProductInstallAction(item: CatalogCardViewModel, accountState: MarketplaceAccountState, previewNoticeProductID?: string): string {
-  const noteID = `install-note-${item.productID.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
-  const note = previewNoticeProductID === item.productID ? `<span id="${escapeHTML(noteID)}" class="card-handoff-note" role="status">Preview only — no installation or download was started.</span>` : "";
-  const describedBy = note ? ` aria-describedby="${escapeHTML(noteID)}"` : "";
-  const action = accountState === "signed-in" ? "preview-install" : "toggle-account";
-  return `<div class="product-card__get"><button class="card-action card-action--secondary" type="button" data-action="${action}" data-product-id="${escapeHTML(item.productID)}"${describedBy}>Install</button>${note}</div>`;
+function renderAccessChip(access: ProductAccess): string {
+  const prefix = access === "free" ? "" : '<span class="sr-only">Needs </span>';
+  return `<span class="access-chip access-chip--${access}" title="${escapeHTML(accessLabel(access))}">${prefix}${escapeHTML(accessChip(access))}</span>`;
 }
 
-function renderProductCard(item: CatalogCardViewModel, route: CatalogURLState, accountState: MarketplaceAccountState, previewNoticeProductID?: string): string {
+function renderProductInstallAction(item: CatalogCardViewModel, options: MarketplaceRenderOptions): string {
+  const installed = libraryItem(options.account, item.productID);
+  if (installed) {
+    const update = installed.updateAvailable ? `<span class="card-installed__update">Update available · v${escapeHTML(installed.latestVersion)}</span>` : "";
+    return `<div class="product-card__get"><span class="card-installed"><span class="card-installed__check" aria-hidden="true">✓</span>Installed · v${escapeHTML(installed.installedVersion)}</span>${update}</div>`;
+  }
+  const noteID = `install-note-${item.productID.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
+  const notice = options.previewNotice?.productID === item.productID ? options.previewNotice : undefined;
+  const note = notice ? `<span id="${escapeHTML(noteID)}" class="card-handoff-note" role="status">${escapeHTML(notice.message)}</span>` : "";
+  const describedBy = note ? ` aria-describedby="${escapeHTML(noteID)}"` : "";
+  return `<div class="product-card__get"><button class="card-action card-action--secondary" type="button" data-action="preview-install" data-product-id="${escapeHTML(item.productID)}"${describedBy} data-liquid="button">Install</button>${note}</div>`;
+}
+
+function renderProductCard(item: CatalogCardViewModel, route: CatalogURLState, options: MarketplaceRenderOptions): string {
   const detailHostID = route.hostIDs.length === 1 ? route.hostIDs[0] : undefined;
-  return `<article class="product-card" data-product-id="${escapeHTML(item.productID)}"><div class="product-card__header"><div class="product-card__identity-row">${renderAppLogo(item.icon)}<div class="product-card__identity"><h3>${escapeHTML(item.name)}</h3></div></div></div><div class="product-card__description-row"><p>${escapeHTML(item.shortDescription)}</p>${renderRating(item)}</div><div class="product-card__actions"><a class="card-action card-action--primary" href="${escapeHTML(productURL(item.productID, detailHostID, route.text, route.hostIDs))}" data-app-route>View</a>${renderProductInstallAction(item, accountState, previewNoticeProductID)}</div>${renderCardScreenshotGallery(item)}</article>`;
+  return `<article class="product-card" data-product-id="${escapeHTML(item.productID)}"><div class="product-card__header"><div class="product-card__identity-row">${renderAppLogo(item.icon)}<div class="product-card__identity"><h3>${escapeHTML(item.name)}</h3>${renderAccessChip(productPresentation(item.productID).access)}</div></div></div><div class="product-card__description-row"><p>${escapeHTML(item.shortDescription)}</p>${renderRating(item)}</div><div class="product-card__actions"><a class="btn btn--small" href="${escapeHTML(productURL(item.productID, detailHostID, route.text, route.hostIDs))}" data-app-route data-liquid="button">View</a>${renderProductInstallAction(item, options)}</div>${renderCardScreenshotGallery(item)}</article>`;
 }
 
 function filterItems(items: readonly CatalogCardViewModel[], category: MarketplaceCategory): readonly CatalogCardViewModel[] {
@@ -800,88 +824,92 @@ function filterItemsForTab(items: readonly CatalogCardViewModel[], tab: Marketpl
 }
 
 function renderEmptyState(route: CatalogURLState, title = "No matching products", detail = "Try a broader search or choose another category. Public product metadata is the only source used here."): string {
-  return `<section class="empty-state" aria-labelledby="empty-title"><div class="empty-state__mark" aria-hidden="true">∅</div><span class="eyebrow">Keep exploring</span><h2 id="empty-title">${escapeHTML(title)}</h2><p>${escapeHTML(detail)}</p><p class="empty-state__context">Current search: <strong>${escapeHTML(route.text || "All public products")}</strong></p><div class="empty-state__actions"><button class="button button--primary" type="button" data-action="reset-category">Reset category</button><button class="button button--quiet" type="button" data-action="reset">Discover all apps</button></div></section>`;
+  return `<section class="empty-state" aria-labelledby="empty-title"><div class="empty-state__mark" aria-hidden="true">∅</div><span class="eyebrow">Keep exploring</span><h2 id="empty-title">${escapeHTML(title)}</h2><p>${escapeHTML(detail)}</p><p class="empty-state__context">Current search: <strong>${escapeHTML(route.text || "All public products")}</strong></p><div class="empty-state__actions"><button class="btn btn--small" type="button" data-action="reset-category" data-liquid="button">Reset category</button><button class="button button--quiet" type="button" data-action="reset" data-liquid="button">Discover all apps</button></div></section>`;
 }
 
-function renderProductResults(route: CatalogURLState, model: CatalogViewModel, heading: string, items: readonly CatalogCardViewModel[], accountState: MarketplaceAccountState, previewNoticeProductID: string | undefined, emptyTitle: string, emptyDetail: string): string {
+function renderProductResults(route: CatalogURLState, model: CatalogViewModel, heading: string, items: readonly CatalogCardViewModel[], options: MarketplaceRenderOptions, emptyTitle: string, emptyDetail: string): string {
   if (items.length === 0) return renderEmptyState(route, emptyTitle, emptyDetail);
-  return `<section class="results-section" aria-labelledby="results-title"><div class="section-heading results-heading"><div><span class="eyebrow">${escapeHTML(heading)}</span><h2 id="results-title">${escapeHTML(String(items.length))} public app${items.length === 1 ? "" : "s"}</h2></div><p aria-live="polite">Page ${escapeHTML(String(model.page))} · ${escapeHTML(String(model.total))} total result${model.total === 1 ? "" : "s"}</p></div><div class="product-grid">${items.map((item) => renderProductCard(item, route, accountState, previewNoticeProductID)).join("")}</div></section>`;
+  return `<section class="results-section" aria-labelledby="results-title"><div class="section-heading results-heading"><div><span class="eyebrow">${escapeHTML(heading)}</span><h2 id="results-title">${escapeHTML(String(items.length))} public app${items.length === 1 ? "" : "s"}</h2></div><p aria-live="polite">Page ${escapeHTML(String(model.page))} · ${escapeHTML(String(model.total))} total result${model.total === 1 ? "" : "s"}</p></div><div class="product-grid">${items.map((item) => renderProductCard(item, route, options)).join("")}</div></section>`;
 }
 
-function renderProductSection(route: CatalogURLState, model: CatalogViewModel, heading: string, category: MarketplaceCategory, accountState: MarketplaceAccountState, previewNoticeProductID?: string): string {
+function renderProductSection(route: CatalogURLState, model: CatalogViewModel, heading: string, category: MarketplaceCategory, options: MarketplaceRenderOptions): string {
   const items = filterItems(model.items, category);
   return renderProductResults(
     route,
     model,
     heading,
     items,
-    accountState,
-    previewNoticeProductID,
+    options,
     category === "all" ? "No matching products" : `Nothing in ${categoryLabel(category)} yet`,
     category === "all" ? "Try a broader search or choose another category. Public product metadata is the only source used here." : `There are no public catalog results in ${categoryLabel(category)} for this search.`,
   );
 }
 
-function renderProductTabSection(route: CatalogURLState, model: CatalogViewModel, tab: MarketplaceTab, accountState: MarketplaceAccountState, previewNoticeProductID?: string): string {
+function renderProductTabSection(route: CatalogURLState, model: CatalogViewModel, tab: MarketplaceTab, options: MarketplaceRenderOptions): string {
   const items = filterItemsForTab(model.items, tab);
   const label = tabLabel(tab);
-  return renderProductResults(route, model, `${label} apps`, items, accountState, previewNoticeProductID, `Nothing in ${label} yet`, `There are no public catalog results in ${label} for this search.`);
+  return renderProductResults(route, model, `${label} apps`, items, options, `Nothing in ${label} yet`, `There are no public catalog results in ${label} for this search.`);
 }
 
-function renderDiscover(route: CatalogURLState, model: CatalogViewModel, accountState: MarketplaceAccountState, previewNoticeProductID?: string): string {
+function renderDiscover(route: CatalogURLState, model: CatalogViewModel, options: MarketplaceRenderOptions): string {
   const supportPlacements = EDITORIAL_PLACEMENTS.slice(1);
-  return `<div class="catalog-discover"><section class="page-intro"><span class="eyebrow">Tosh Marketplace</span><h1>Discover</h1></section>${renderEditorialHero(route)}<section class="editorial-support" aria-label="Marketplace recommendations">${supportPlacements.map((placement) => renderEditorialCard(placement, route)).join("")}</section>${renderCategoryControls(route)}${renderDiscoverSearch(route, model)}${renderProductSection(route, model, parseMarketplaceCategory(route.category) === "all" ? "Recommended for you" : `${categoryLabel(parseMarketplaceCategory(route.category))} picks`, parseMarketplaceCategory(route.category), accountState, previewNoticeProductID)}</div>`;
+  return `<div class="catalog-discover"><section class="page-intro"><span class="eyebrow">Tosh Marketplace</span><h1>Discover</h1></section>${renderEditorialHero(route)}<section class="editorial-support" aria-label="Marketplace recommendations">${supportPlacements.map((placement) => renderEditorialCard(placement, route)).join("")}</section>${renderCategoryControls(route)}${renderDiscoverSearch(route, model)}${renderProductSection(route, model, parseMarketplaceCategory(route.category) === "all" ? "Recommended for you" : `${categoryLabel(parseMarketplaceCategory(route.category))} picks`, parseMarketplaceCategory(route.category), options)}</div>`;
 }
 
-function renderTabSurface(route: CatalogURLState, model: CatalogViewModel, accountState: MarketplaceAccountState, previewNoticeProductID?: string): string {
+function renderTabSurface(route: CatalogURLState, model: CatalogViewModel, options: MarketplaceRenderOptions): string {
   const tab = parseMarketplaceTab(route.tab);
   switch (tab) {
   case "discover":
-    return renderDiscover(route, model, accountState, previewNoticeProductID);
+    return renderDiscover(route, model, options);
   case "work":
   case "play":
   case "create":
   case "develop":
-    return renderProductTabSection(route, model, tab, accountState, previewNoticeProductID);
+    return renderProductTabSection(route, model, tab, options);
   case "categories":
-    return renderCategories(route, model, accountState, previewNoticeProductID);
+    return renderCategories(route, model, options);
   case "updates":
-    return renderUpdates(route, model, accountState);
+    return renderUpdates(route, model, options);
   }
-}
-
-function labelForProduct(productID: string): { name: string; icon: string } {
-  if (productID === "product.focus-field-guide") return { name: "Focus Field Guide", icon: "focus" };
-  if (productID === "product.weather-window") return { name: "Weather Window", icon: "weather" };
-  return { name: "Public app", icon: "app" };
 }
 
 function renderUpdateRow(update: (typeof MARKETPLACE_UPDATES)[number], model: CatalogViewModel, route: CatalogURLState): string {
   const card = model.items.find((item) => item.productID === update.productID);
-  const label = card ? { name: card.name, icon: card.icon } : labelForProduct(update.productID);
+  const label = card ? { name: card.name, icon: card.icon } : productLabel(update.productID);
   const href = `${productURL(update.productID, route.hostIDs.length === 1 ? route.hostIDs[0] : undefined, route.text, route.hostIDs)}#updates`;
-  return `<article class="update-row"><div class="update-row__identity">${renderAppLogo(label.icon, "small")}<div><h3>${escapeHTML(label.name)}</h3><p>${escapeHTML(update.releaseNote)}</p></div></div><div class="update-row__version"><strong>v${escapeHTML(update.version)}</strong><span>${escapeHTML(update.publishedLabel)}</span></div><a class="card-action card-action--quiet" href="${escapeHTML(href)}" data-app-route>Review update</a></article>`;
+  return `<article class="update-row"><div class="update-row__identity">${renderAppLogo(label.icon, "small")}<div><h3>${escapeHTML(label.name)}</h3><p>${escapeHTML(update.releaseNote)}</p></div></div><div class="update-row__version"><strong>v${escapeHTML(update.version)}</strong><span>${escapeHTML(update.publishedLabel)}</span></div><a class="card-action card-action--quiet" href="${escapeHTML(href)}" data-app-route data-liquid="button">Review update</a></article>`;
 }
 
-function renderInstalledRow(app: (typeof INSTALLED_APPS)[number], model: CatalogViewModel, route: CatalogURLState): string {
+function renderAccountUpdateRow(app: LibraryItem, model: CatalogViewModel, route: CatalogURLState): string {
   const card = model.items.find((item) => item.productID === app.productID);
-  const label = card ? { name: card.name, icon: card.icon } : labelForProduct(app.productID);
+  const note = MARKETPLACE_UPDATES.find((update) => update.productID === app.productID && update.version === app.latestVersion)?.releaseNote ?? "A newer release is available.";
+  const href = `${productURL(app.productID, route.hostIDs.length === 1 ? route.hostIDs[0] : undefined, route.text, route.hostIDs)}#updates`;
+  return `<article class="update-row update-row--account" data-library-update="${escapeHTML(app.productID)}"><div class="update-row__identity">${renderAppLogo(card?.icon ?? app.icon, "small")}<div><h3>${escapeHTML(card?.name ?? app.name)}</h3><p>${escapeHTML(note)}</p></div></div><div class="update-row__version"><strong>v${escapeHTML(app.installedVersion)} → v${escapeHTML(app.latestVersion)}</strong><span>Installed → latest</span></div><a class="card-action card-action--quiet" href="${escapeHTML(href)}" data-app-route data-liquid="button">Review update</a></article>`;
+}
+
+function renderInstalledRow(app: LibraryItem, model: CatalogViewModel, route: CatalogURLState): string {
+  const card = model.items.find((item) => item.productID === app.productID);
   const hostSummary = card && card.compatibleHostIDs.length > 0 ? `${card.compatibleHostIDs.length} compatible host${card.compatibleHostIDs.length === 1 ? "" : "s"}` : "Compatibility pending";
-  return `<article class="installed-row"><div class="update-row__identity">${renderAppLogo(label.icon, "small")}<div><h3>${escapeHTML(label.name)}</h3><p>${escapeHTML(hostSummary)}</p></div></div><div class="installed-row__versions"><span>Installed <strong>v${escapeHTML(app.installedVersion)}</strong></span><span>Latest <strong>v${escapeHTML(app.latestVersion)}</strong></span></div><a class="card-action card-action--quiet" href="${escapeHTML(productURL(app.productID, route.hostIDs.length === 1 ? route.hostIDs[0] : undefined, route.text, route.hostIDs))}" data-app-route>Open details</a></article>`;
+  return `<article class="installed-row"><div class="update-row__identity">${renderAppLogo(card?.icon ?? app.icon, "small")}<div><h3>${escapeHTML(card?.name ?? app.name)}</h3><p>${escapeHTML(hostSummary)}</p></div></div><div class="installed-row__versions"><span>Installed <strong>v${escapeHTML(app.installedVersion)}</strong></span><span>Latest <strong>v${escapeHTML(app.latestVersion)}</strong></span></div><a class="card-action card-action--quiet" href="${escapeHTML(productURL(app.productID, route.hostIDs.length === 1 ? route.hostIDs[0] : undefined, route.text, route.hostIDs))}" data-app-route data-liquid="button">Open details</a></article>`;
 }
 
-function renderUpdates(route: CatalogURLState, model: CatalogViewModel, accountState: MarketplaceAccountState): string {
-  return `<div class="catalog-updates"><section class="page-intro"><span class="eyebrow">Your marketplace</span><div class="title-with-count"><h1>Updates</h1><span class="count-badge">${escapeHTML(MARKETPLACE_UPDATES.length)}</span></div><p>Review what is new in the public catalog. Updates here are presentation fixtures, not installation outcomes.</p></section><section class="updates-panel" aria-labelledby="updates-available-title"><div class="section-heading"><div><span class="eyebrow">${escapeHTML(MARKETPLACE_UPDATES.length)} available</span><h2 id="updates-available-title">Updates available</h2></div><p>Release notes stay public and readable.</p></div><div class="update-list">${MARKETPLACE_UPDATES.map((update) => renderUpdateRow(update, model, route)).join("")}</div></section><section class="updates-panel" aria-labelledby="installed-title"><div class="section-heading"><div><span class="eyebrow">Library</span><h2 id="installed-title">Installed apps</h2></div><p>Local preview of a signed-in library.</p></div>${accountState === "signed-in" ? `<div class="installed-list">${INSTALLED_APPS.map((app) => renderInstalledRow(app, model, route)).join("")}</div>` : `<div class="signed-out-library"><span class="signed-out-library__mark" aria-hidden="true">＋</span><div><h3>Sign in to see your apps and updates</h3><p>Public catalog results stay separate from your personal library.</p></div><button class="button button--primary" type="button" data-action="toggle-account">Sign in</button></div>`}</section></div>`;
+function renderUpdates(route: CatalogURLState, model: CatalogViewModel, options: MarketplaceRenderOptions): string {
+  const account = options.account;
+  const pending = availableUpdates(account);
+  const countBadge = account && pending.length > 0 ? `<span class="count-badge" aria-label="${pending.length} update${pending.length === 1 ? "" : "s"} available">${escapeHTML(pending.length)}</span>` : "";
+  const forYou = account ? `<section class="updates-panel updates-panel--account" aria-labelledby="updates-for-you-title"><div class="section-heading"><div><span class="eyebrow">${escapeHTML(pending.length)} available</span><h2 id="updates-for-you-title">Updates for ${escapeHTML(account.displayName)}</h2></div><p>Installed version to latest version. Preview only; nothing is downloaded.</p></div>${pending.length > 0 ? `<div class="update-list">${pending.map((app) => renderAccountUpdateRow(app, model, route)).join("")}</div>` : `<p class="muted-copy">Every installed app is up to date.</p>`}</section>` : "";
+  const library = account ? `<div class="installed-list">${libraryOf(account).map((app) => renderInstalledRow(app, model, route)).join("")}</div>` : `<div class="signed-out-library"><span class="signed-out-library__mark" aria-hidden="true">＋</span><div><h3>Sign in to see your apps and updates</h3><p>Public catalog results stay separate from your personal library.</p></div><button class="btn btn--small" type="button" data-action="open-account-chooser" data-liquid="button" aria-haspopup="dialog">Sign in</button></div>`;
+  return `<div class="catalog-updates"><section class="page-intro"><span class="eyebrow">Your marketplace</span><div class="title-with-count"><h1>Updates</h1>${countBadge}</div><p>Review what is new in the public catalog. Updates here are presentation fixtures, not installation outcomes.</p></section>${forYou}<section class="updates-panel" aria-labelledby="updates-feed-title"><div class="section-heading"><div><span class="eyebrow">${escapeHTML(MARKETPLACE_UPDATES.length)} releases</span><h2 id="updates-feed-title">Public release feed</h2></div><p>Release notes stay public and readable.</p></div><div class="update-list">${MARKETPLACE_UPDATES.map((update) => renderUpdateRow(update, model, route)).join("")}</div></section><section class="updates-panel" aria-labelledby="installed-title"><div class="section-heading"><div><span class="eyebrow">Library</span><h2 id="installed-title">Installed apps</h2></div><p>${account ? `Local preview library for ${escapeHTML(account.displayName)}.` : "Local preview of a signed-in library."}</p></div>${library}</section></div>`;
 }
 
-function renderCategories(route: CatalogURLState, model: CatalogViewModel, accountState: MarketplaceAccountState, previewNoticeProductID?: string): string {
+function renderCategories(route: CatalogURLState, model: CatalogViewModel, options: MarketplaceRenderOptions): string {
   const category = parseMarketplaceCategory(route.category);
-  return `<div class="catalog-categories"><section class="page-intro"><span class="eyebrow">Browse the collection</span><h1>Categories</h1><p>Start with an intent, then move through the same public app catalog.</p></section>${renderCategoryControls(route)}${renderProductSection(route, model, category === "all" ? "All categories" : `${categoryLabel(category)} apps`, category, accountState, previewNoticeProductID)}</div>`;
+  return `<div class="catalog-categories"><section class="page-intro"><span class="eyebrow">Browse the collection</span><h1>Categories</h1><p>Start with an intent, then move through the same public app catalog.</p></section>${renderCategoryControls(route)}${renderProductSection(route, model, category === "all" ? "All categories" : `${categoryLabel(category)} apps`, category, options)}</div>`;
 }
 
 function renderCatalogError(state: Extract<CatalogViewState, { kind: "api-error" | "offline" }>): string {
   const title = state.kind === "offline" ? "Public metadata is unavailable offline" : "The public catalog needs another try";
-  return `<section class="message-state message-state--${state.kind}" role="alert" aria-live="assertive"><div class="message-state__mark" aria-hidden="true">${state.kind === "offline" ? "⌁" : "!"}</div><span class="eyebrow">${escapeHTML(state.route.text || "Marketplace")}</span><h2>${title}</h2><p>${escapeHTML(state.message)}</p><button class="button button--primary" type="button" data-action="retry">Retry</button></section>`;
+  return `<section class="message-state message-state--${state.kind}" role="alert" aria-live="assertive"><div class="message-state__mark" aria-hidden="true">${state.kind === "offline" ? "⌁" : "!"}</div><span class="eyebrow">${escapeHTML(state.route.text || "Marketplace")}</span><h2>${title}</h2><p>${escapeHTML(state.message)}</p><button class="btn btn--small" type="button" data-action="retry" data-liquid="button">Retry</button></section>`;
 }
 
 export type MarketplaceAppPreviewAction = "manage" | "uninstall";
@@ -894,30 +922,33 @@ export interface MarketplaceAppActionNotice {
 
  
 export interface MarketplaceRenderOptions {
-  accountState?: MarketplaceAccountState;
+  account?: TestAccount;
+  rail?: RailLayout;
+  railAnnouncement?: string;
+  accountChooserOpen?: boolean;
   reviewComposerOpen?: boolean;
   reviewRating?: number;
   reviewText?: string;
   reviewSubmitted?: boolean;
-  previewNoticeProductID?: string;
+  previewNotice?: { productID: string; message: string };
   previewAppNotice?: MarketplaceAppActionNotice;
 }
 
-function accountOption(options: MarketplaceRenderOptions): MarketplaceAccountState {
-  return options.accountState ?? "signed-out";
+function renderApp(content: string, options: MarketplaceRenderOptions, modifier = ""): string {
+  const open = options.accountChooserOpen === true;
+  return `<div class="marketplace-app${modifier}"${open ? " inert" : ""}>${content}</div>${open ? renderAccountChooser(options.account) : ""}`;
 }
 
 export function renderCatalogState(state: CatalogViewState, options: MarketplaceRenderOptions = {}): string {
-  const accountState = accountOption(options);
   const route = state.route;
-  const rail = renderRail({ kind: "catalog", state: route }, accountState, options.previewAppNotice);
+  const rail = renderRail({ kind: "catalog", state: route }, options);
   if (state.kind === "loading") {
-    return `<div class="marketplace-app">${rail}<div class="marketplace-workspace"><main class="marketplace-page catalog-page" data-state="loading"><div class="page-width"><div class="page-intro"><span class="eyebrow">Tosh Marketplace</span><h1>Discover</h1><p>Loading public apps and editorial picks.</p></div><div class="skeleton-editorial" aria-busy="true" aria-label="Loading marketplace"><span></span><span></span><span></span></div><div class="skeleton-grid" aria-hidden="true"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div></main></div></div>`;
+    return renderApp(`${rail}<div class="marketplace-workspace"><main class="marketplace-page catalog-page" data-state="loading"><div class="page-width"><div class="page-intro"><span class="eyebrow">Tosh Marketplace</span><h1>Discover</h1><p>Loading public apps and editorial picks.</p></div><div class="skeleton-editorial" aria-busy="true" aria-label="Loading marketplace"><span></span><span></span><span></span></div><div class="skeleton-grid" aria-hidden="true"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div></main></div>`, options);
   }
   const model = "model" in state ? state.model : { page: 1, pageSize: DEFAULT_PAGE_SIZE, total: 0, items: [], hosts: [], hostDataAvailable: false };
-  const content = state.kind === "api-error" || state.kind === "offline" ? renderCatalogError(state) : renderTabSurface(route, model, accountState, options.previewNoticeProductID);
+  const content = state.kind === "api-error" || state.kind === "offline" ? renderCatalogError(state) : renderTabSurface(route, model, options);
   const hostNotice = state.kind === "no-hosts" ? `<aside class="notice notice--warning" role="status"><strong>Host compatibility needs attention.</strong><span>No active host metadata is available, so products are shown without a universal compatibility claim.</span></aside>` : "";
-  return `<div class="marketplace-app">${rail}<div class="marketplace-workspace"><main class="marketplace-page catalog-page" data-state="${escapeHTML(state.kind)}" data-active-tab="${escapeHTML(parseMarketplaceTab(route.tab))}"><div class="page-width">${hostNotice}${content}</div></main></div></div>`;
+  return renderApp(`${rail}<div class="marketplace-workspace"><main class="marketplace-page catalog-page" data-state="${escapeHTML(state.kind)}" data-active-tab="${escapeHTML(parseMarketplaceTab(route.tab))}"><div class="page-width">${hostNotice}${content}</div></main></div>`, options);
 }
 
 
@@ -933,9 +964,8 @@ function renderCapability(capability: CapabilityViewModel): string {
 
 function renderDetailTabs(route: Extract<WebRoute, { kind: "product" }>): string {
   const current = parseProductDetailTab(route.detailTab ? `#${route.detailTab}` : "#overview");
-  const base = productURL(route.productID, route.hostID, route.returnText, route.returnHostIDs);
   const labels: Readonly<Record<ProductDetailTab, string>> = { overview: "Overview", ratings: "Ratings & Reviews", updates: "What's New", privacy: "Privacy & Permissions" };
-  return `<nav class="detail-tabs" aria-label="Product details">${PRODUCT_DETAIL_TABS.map((tab) => `<a class="detail-tab${current === tab ? " detail-tab--selected" : ""}" href="${escapeHTML(`${base}#${tab}`)}" data-detail-tab="${escapeHTML(tab)}" aria-current="${current === tab ? "page" : "false"}">${escapeHTML(labels[tab])}</a>`).join("")}</nav>`;
+  return `<div class="detail-switch-row"><fieldset class="segmented detail-switch" data-segmented data-liquid="bar"><legend>Product details</legend>${PRODUCT_DETAIL_TABS.map((tab) => `<input type="radio" name="detail-tab" id="detail-tab-${tab}" value="${tab}" data-detail-tab="${tab}"${current === tab ? " checked" : ""}><label for="detail-tab-${tab}">${escapeHTML(labels[tab])}</label>`).join("")}<span class="segmented__thumb" data-segment-thumb aria-hidden="true"></span></fieldset></div>`;
 }
 
 function renderDetailStats(model: ProductViewModel): string {
@@ -955,11 +985,16 @@ function renderDetailStats(model: ProductViewModel): string {
   return `<section class="detail-stats" aria-label="Public app information">${stats.map((stat) => `<div class="detail-stat"><span class="detail-stat__label">${escapeHTML(stat.label)}</span><strong>${escapeHTML(stat.value)}</strong><span class="detail-stat__detail">${escapeHTML(stat.detail)}</span></div>`).join("")}</section>`;
 }
 
-function renderDetailHeader(model: ProductViewModel, route: Extract<WebRoute, { kind: "product" }>, accountState: MarketplaceAccountState, previewNoticeProductID?: string): string {
-  const note = previewNoticeProductID === model.productID ? `<span class="detail-get-note" role="status">Preview only — no installation or download was started.</span>` : "";
-  const action = accountState === "signed-in" ? "preview-install" : "toggle-account";
+function renderDetailHeader(model: ProductViewModel, route: Extract<WebRoute, { kind: "product" }>, options: MarketplaceRenderOptions): string {
+  const access = productPresentation(model.productID).access;
+  const installed = libraryItem(options.account, model.productID);
+  const notice = options.previewNotice?.productID === model.productID ? options.previewNotice : undefined;
+  const note = notice ? `<span class="detail-get-note" role="status">${escapeHTML(notice.message)}</span>` : "";
   const category = productCategory(model.productID);
-  return `<section class="detail-hero detail-hero--${escapeHTML(model.icon)}" aria-labelledby="product-title"><div class="detail-hero__identity"><div class="detail-hero__icon detail-hero__icon--${escapeHTML(model.icon)}">${renderAppLogo(model.icon, "large")}</div><div class="detail-hero__copy"><span class="detail-hero__eyebrow">For ${escapeHTML(categoryLabel(category as MarketplaceCategory))}</span><h1 id="product-title">${escapeHTML(model.name)}</h1><p>${escapeHTML(model.shortDescription)}</p><span class="detail-hero__publisher">By ${escapeHTML(model.publisherName)}</span><div class="detail-hero__actions"><span class="detail-hero__availability">Free <span aria-hidden="true">·</span> Public metadata</span><button class="detail-hero__share" type="button" data-action="share-product" data-product-id="${escapeHTML(model.productID)}" aria-label="Share ${escapeHTML(model.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0-4 4m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg><span>Share</span></button><button class="detail-hero__install" type="button" data-action="${action}" data-product-id="${escapeHTML(model.productID)}">Install</button>${note}</div></div></div></section>${renderDetailStats(model)}${renderDetailTabs(route)}`;
+  const get = installed
+    ? `<span class="detail-hero__installed"><span aria-hidden="true">✓</span>Installed · v${escapeHTML(installed.installedVersion)}</span>${installed.updateAvailable ? `<span class="detail-hero__update">Update available · v${escapeHTML(installed.latestVersion)}</span>` : ""}`
+    : `<button class="btn" type="button" data-action="preview-install" data-product-id="${escapeHTML(model.productID)}" data-liquid="button">Install</button>${note}`;
+  return `<section class="detail-hero detail-hero--${escapeHTML(model.icon)}" aria-labelledby="product-title"><div class="detail-hero__identity"><div class="detail-hero__icon detail-hero__icon--${escapeHTML(model.icon)}">${renderAppLogo(model.icon, "large")}</div><div class="detail-hero__copy"><span class="detail-hero__eyebrow">For ${escapeHTML(categoryLabel(category as MarketplaceCategory))}</span><h1 id="product-title">${escapeHTML(model.name)}</h1><p>${escapeHTML(model.shortDescription)}</p><span class="detail-hero__publisher">By ${escapeHTML(model.publisherName)}</span><span class="detail-hero__compat">${escapeHTML(COMPATIBILITY_LINE)}</span><div class="detail-hero__actions"><span class="detail-hero__availability">${access === "free" ? "" : renderAccessChip(access)}${escapeHTML(accessLabel(access))} <span aria-hidden="true">·</span> Public metadata</span><button class="detail-hero__share" type="button" data-action="share-product" data-product-id="${escapeHTML(model.productID)}" aria-label="Share ${escapeHTML(model.name)}" data-liquid="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0-4 4m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg><span>Share</span></button>${get}</div></div></div></section>${renderDetailStats(model)}${renderDetailTabs(route)}`;
 }
 
 function renderOverview(model: ProductViewModel): string {
@@ -970,17 +1005,17 @@ function renderReviewComposer(options: MarketplaceRenderOptions): string {
   const open = options.reviewComposerOpen === true;
   const rating = Math.min(5, Math.max(1, Math.trunc(options.reviewRating ?? 5)));
   const text = options.reviewText ?? "";
-  if (options.accountState !== "signed-in") {
-    return `<div class="review-composer review-composer--${open ? "open" : "closed"}"><p>Sign in to rate. Your account state is only a local preview in this browser.</p><button class="button button--primary" type="button" data-action="toggle-account">Sign in to rate</button></div>`;
+  if (!options.account) {
+    return `<div class="review-composer review-composer--${open ? "open" : "closed"}"><p>Sign in to rate. Your account state is only a local preview in this browser.</p><button class="btn btn--small" type="button" data-action="open-account-chooser" data-liquid="button" aria-haspopup="dialog">Sign in to rate</button></div>`;
   }
-  return `<form class="review-composer review-composer--${open ? "open" : "closed"}" id="review-composer" data-review-composer><div class="review-composer__heading"><div><span class="eyebrow">Preview composer</span><h3>Share a thought</h3></div><span class="preview-only-chip">Not saved</span></div><fieldset><legend>Choose a rating</legend><div class="review-stars">${[1, 2, 3, 4, 5].map((value) => `<button type="button" class="review-star${value <= rating ? " review-star--selected" : ""}" data-review-rating="${value}" aria-label="${value} star${value === 1 ? "" : "s"}" aria-pressed="${value === rating}">★</button>`).join("")}</div></fieldset><label for="review-text">Review text</label><textarea id="review-text" data-review-text rows="4" placeholder="What worked for you?">${escapeHTML(text)}</textarea><button class="button button--primary" type="submit" data-action="submit-review">Submit preview</button><p class="preview-only-note">Preview only — this review will not persist or call an endpoint.</p>${options.reviewSubmitted ? `<p class="review-submitted" role="status">Preview only — your review was not saved.</p>` : ""}</form>`;
+  return `<form class="review-composer review-composer--${open ? "open" : "closed"}" id="review-composer" data-review-composer><div class="review-composer__heading"><div><span class="eyebrow">Preview composer</span><h3>Share a thought</h3></div><span class="preview-only-chip">Not saved</span></div><fieldset><legend>Choose a rating</legend><div class="review-stars">${[1, 2, 3, 4, 5].map((value) => `<button type="button" class="review-star${value <= rating ? " review-star--selected" : ""}" data-review-rating="${value}" aria-label="${value} star${value === 1 ? "" : "s"}" aria-pressed="${value === rating}">★</button>`).join("")}</div></fieldset><label for="review-text">Review text</label><textarea id="review-text" data-review-text rows="4" placeholder="What worked for you?">${escapeHTML(text)}</textarea><button class="btn btn--small" type="submit" data-action="submit-review" data-liquid="button">Submit preview</button><p class="preview-only-note">Preview only — this review will not persist or call an endpoint.</p>${options.reviewSubmitted ? `<p class="review-submitted" role="status">Preview only — your review was not saved.</p>` : ""}</form>`;
 }
 
 function renderRatings(model: ProductViewModel, options: MarketplaceRenderOptions): string {
   const presentation = productPresentation(model.productID);
   const rating = presentation.rating;
   const stars = [5, 4, 3, 2, 1] as const;
-  return `<div class="detail-ratings"><section class="rating-summary" aria-labelledby="rating-summary-title"><div class="rating-summary__score"><strong>${escapeHTML(rating.score.toFixed(1))}</strong><span class="rating-stars" aria-hidden="true">★★★★★</span><span>${escapeHTML(rating.reviewCount)} ratings</span></div><div class="rating-distribution" id="rating-summary-title">${stars.map((star) => `<div class="rating-bar"><span>${star}</span><div class="rating-bar__track"><span style="width:${Math.round((rating.distribution[star] / rating.reviewCount) * 100)}%"></span></div><span>${escapeHTML(rating.distribution[star])}</span></div>`).join("")}</div></section><section class="review-list" aria-labelledby="review-list-title"><div class="section-heading"><div><span class="eyebrow">Public excerpts</span><h2 id="review-list-title">What people notice</h2></div><button class="button button--quiet" type="button" data-action="review-toggle">Write a review</button></div><p class="review-gate">${options.accountState === "signed-in" ? "Signed-in preview enabled." : "Sign in to rate; reviews are not collected in this preview."}</p><div class="review-excerpts">${presentation.reviews.slice(0, 2).map((review) => `<article class="review-excerpt"><div class="review-excerpt__stars" aria-hidden="true">★★★★★</div><h3>${escapeHTML(review.title)}</h3><p>${escapeHTML(review.body)}</p><span>${escapeHTML(review.author)}</span></article>`).join("")}</div>${renderReviewComposer(options)}</section></div>`;
+  return `<div class="detail-ratings"><section class="rating-summary" aria-labelledby="rating-summary-title"><div class="rating-summary__score"><strong>${escapeHTML(rating.score.toFixed(1))}</strong><span class="rating-stars" aria-hidden="true">★★★★★</span><span>${escapeHTML(rating.reviewCount)} ratings</span></div><div class="rating-distribution" id="rating-summary-title">${stars.map((star) => `<div class="rating-bar"><span>${star}</span><div class="rating-bar__track"><span style="width:${Math.round((rating.distribution[star] / rating.reviewCount) * 100)}%"></span></div><span>${escapeHTML(rating.distribution[star])}</span></div>`).join("")}</div></section><section class="review-list" aria-labelledby="review-list-title"><div class="section-heading"><div><span class="eyebrow">Public excerpts</span><h2 id="review-list-title">What people notice</h2></div><button class="button button--quiet" type="button" data-action="review-toggle" data-liquid="button">Write a review</button></div><p class="review-gate">${options.account ? "Signed-in preview enabled." : "Sign in to rate; reviews are not collected in this preview."}</p><div class="review-excerpts">${presentation.reviews.slice(0, 2).map((review) => `<article class="review-excerpt"><div class="review-excerpt__stars" aria-hidden="true">★★★★★</div><h3>${escapeHTML(review.title)}</h3><p>${escapeHTML(review.body)}</p><span>${escapeHTML(review.author)}</span></article>`).join("")}</div>${renderReviewComposer(options)}</section></div>`;
 }
 
 function renderWhatsNew(model: ProductViewModel): string {
@@ -1002,30 +1037,30 @@ function renderProductBody(model: ProductViewModel, route: Extract<WebRoute, { k
 
 function renderProductError(state: Extract<ProductViewState, { kind: "api-error" | "offline" }>): string {
   const title = state.kind === "offline" ? "Public metadata is unavailable offline" : "This product needs another try";
-  return `<section class="message-state message-state--${state.kind}" role="alert" aria-live="assertive"><div class="message-state__mark" aria-hidden="true">${state.kind === "offline" ? "⌁" : "!"}</div><span class="eyebrow">${escapeHTML(state.route.returnText || "Product")}</span><h2>${title}</h2><p>${escapeHTML(state.message)}</p><button class="button button--primary" type="button" data-action="retry">Retry</button></section>`;
+  return `<section class="message-state message-state--${state.kind}" role="alert" aria-live="assertive"><div class="message-state__mark" aria-hidden="true">${state.kind === "offline" ? "⌁" : "!"}</div><span class="eyebrow">${escapeHTML(state.route.returnText || "Product")}</span><h2>${title}</h2><p>${escapeHTML(state.message)}</p><button class="btn btn--small" type="button" data-action="retry" data-liquid="button">Retry</button></section>`;
 }
 
 export function renderProductState(state: ProductViewState, options: MarketplaceRenderOptions = {}): string {
-  const accountState = accountOption(options);
   const route = state.route;
   const backURL = catalogURL(defaultCatalogState(route.returnText, route.returnHostIDs));
-  const rail = renderRail(route, accountState, options.previewAppNotice);
+  const rail = renderRail(route, options);
+  const back = `<a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a>`;
   if (state.kind === "loading") {
-    return `<div class="marketplace-app marketplace-app--product">${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="loading"><div class="page-width"><a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a><div class="detail-skeleton" aria-busy="true" aria-label="Loading product"><div class="skeleton-detail-preview"></div><div class="skeleton-detail-copy"></div></div></div></main></div></div>`;
+    return renderApp(`${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="loading"><div class="page-width">${back}<div class="detail-skeleton" aria-busy="true" aria-label="Loading product"><div class="skeleton-detail-preview"></div><div class="skeleton-detail-copy"></div></div></div></main></div>`, options, " marketplace-app--product");
   }
   if (state.kind === "not-found") {
-    return `<div class="marketplace-app marketplace-app--product">${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="not-found"><div class="page-width"><a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a><section class="message-state"><div class="message-state__mark" aria-hidden="true">?</div><span class="eyebrow">Product</span><h1>Product unavailable</h1><p>This product is no longer available in the public catalog.</p><a class="button button--primary" href="${escapeHTML(backURL)}" data-app-route>Return to catalog</a></section></div></main></div></div>`;
+    return renderApp(`${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="not-found"><div class="page-width">${back}<section class="message-state"><div class="message-state__mark" aria-hidden="true">?</div><span class="eyebrow">Product</span><h1>Product unavailable</h1><p>This product is no longer available in the public catalog.</p><a class="btn btn--small" href="${escapeHTML(backURL)}" data-app-route data-liquid="button">Return to catalog</a></section></div></main></div>`, options, " marketplace-app--product");
   }
   if (state.kind === "api-error" || state.kind === "offline") {
-    return `<div class="marketplace-app marketplace-app--product">${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="${escapeHTML(state.kind)}"><div class="page-width"><a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a>${renderProductError(state)}</div></main></div></div>`;
+    return renderApp(`${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="${escapeHTML(state.kind)}"><div class="page-width">${back}${renderProductError(state)}</div></main></div>`, options, " marketplace-app--product");
   }
   const noHostsNotice = state.kind === "no-hosts" ? `<aside class="notice notice--warning" role="status"><strong>Host compatibility needs attention.</strong><span>Active host metadata is unavailable, so no universal compatibility claim is made.</span></aside>` : "";
-  return `<div class="marketplace-app marketplace-app--product">${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="${escapeHTML(state.kind)}"><div class="page-width"><a class="back-link" href="${escapeHTML(backURL)}" data-app-route>← Back to catalog</a>${noHostsNotice}<div class="product-detail"><div class="product-detail__header">${renderDetailHeader(state.model, route, accountState, options.previewNoticeProductID)}</div>${renderProductBody(state.model, route, options)}</div></div></main></div></div>`;
+  return renderApp(`${rail}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="${escapeHTML(state.kind)}"><div class="page-width">${back}${noHostsNotice}<div class="product-detail"><div class="product-detail__header">${renderDetailHeader(state.model, route, options)}</div>${renderProductBody(state.model, route, options)}</div></div></main></div>`, options, " marketplace-app--product");
 }
 
-function renderUnknownRoute(accountState: MarketplaceAccountState, notice?: MarketplaceAppActionNotice): string {
+function renderUnknownRoute(options: MarketplaceRenderOptions): string {
   const route: WebRoute = { kind: "catalog", state: defaultCatalogState() };
-  return `<div class="marketplace-app">${renderRail(route, accountState, notice)}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="not-found"><div class="page-width"><section class="message-state"><div class="message-state__mark" aria-hidden="true">?</div><span class="eyebrow">Marketplace</span><h1>Page not found</h1><p>This public marketplace route does not exist.</p><a class="button button--primary" href="/catalog" data-app-route>Return to catalog</a></section></div></main></div></div>`;
+  return renderApp(`${renderRail(route, options)}<div class="marketplace-workspace"><main class="marketplace-page product-page" data-state="not-found"><div class="page-width"><section class="message-state"><div class="message-state__mark" aria-hidden="true">?</div><span class="eyebrow">Marketplace</span><h1>Page not found</h1><p>This public marketplace route does not exist.</p><a class="btn btn--small" href="/catalog" data-app-route data-liquid="button">Return to catalog</a></section></div></main></div>`, options);
 }
 
 function isOfflineError(error: unknown): error is MarketplaceAPIError {
@@ -1096,70 +1131,58 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
   const api = new MarketplaceAPI(options.fetcher ?? browserWindow.fetch.bind(browserWindow));
   let disposed = false;
   let requestID = 0;
-  let accountState: MarketplaceAccountState = "signed-out";
   let currentViewState: CatalogViewState | ProductViewState | undefined;
-  let mobileMenuOpen = false;
-  let previewNoticeProductID: string | undefined;
+  let unknownRoute = false;
+  let previewNotice: { productID: string; message: string } | undefined;
   let previewAppNotice: MarketplaceAppActionNotice | undefined;
   let reviewComposerOpen = false;
   let reviewRating = 5;
   let reviewText = "";
   let reviewSubmitted = false;
 
-  const renderOptions = (): MarketplaceRenderOptions => ({ accountState, previewNoticeProductID, previewAppNotice, reviewComposerOpen, reviewRating, reviewText, reviewSubmitted });
-
-  const syncMobileMenu = (): void => {
-    const menu = root.querySelector<HTMLElement>("[data-mobile-menu]");
-    const button = root.querySelector<HTMLButtonElement>("[data-action=toggle-menu]");
-    if (!menu || !button) return;
-    const isNarrow = typeof browserWindow.matchMedia === "function" && browserWindow.matchMedia("(max-width: 760px)").matches;
-    if (!isNarrow) {
-      menu.classList.remove("is-open");
-      menu.setAttribute("aria-hidden", "false");
-      menu.setAttribute("aria-modal", "false");
-      menu.removeAttribute("inert");
-      button.setAttribute("aria-expanded", "false");
-      return;
-    }
-    menu.classList.toggle("is-open", mobileMenuOpen);
-    menu.setAttribute("aria-hidden", String(!mobileMenuOpen));
-    menu.setAttribute("aria-modal", "true");
-    if (mobileMenuOpen) menu.removeAttribute("inert");
-    else menu.setAttribute("inert", "");
-    button.setAttribute("aria-expanded", String(mobileMenuOpen));
+  const renderOptions = (): MarketplaceRenderOptions => {
+    const view = shell.view;
+    return { account: view.account, rail: view.rail, railAnnouncement: view.announcement, accountChooserOpen: view.chooserOpen, previewNotice, previewAppNotice, reviewComposerOpen, reviewRating, reviewText, reviewSubmitted };
   };
 
-  const setMobileMenuOpen = (open: boolean, returnFocus = false): void => {
-    mobileMenuOpen = open;
-    syncMobileMenu();
-    if (open) root.querySelector<HTMLElement>("[data-mobile-menu] a")?.focus();
-    else if (returnFocus) root.querySelector<HTMLButtonElement>("[data-action=toggle-menu]")?.focus();
+  const paint = (html: string): void => {
+    morphInto(root, html);
+    for (const control of root.querySelectorAll(".segmented")) control.dispatchEvent(new CustomEvent("tosh:sync"));
+    shell.afterRender();
   };
 
   const render = (state: CatalogViewState | ProductViewState): void => {
     if (disposed) return;
     currentViewState = state;
+    unknownRoute = false;
     const route = state.route;
-    if ("kind" in route && route.kind === "product") {
-      root.innerHTML = renderProductState(state as ProductViewState, renderOptions());
-    } else {
-      root.innerHTML = renderCatalogState(state as CatalogViewState, renderOptions());
-    }
-    syncMobileMenu();
+    paint("kind" in route && route.kind === "product" ? renderProductState(state as ProductViewState, renderOptions()) : renderCatalogState(state as CatalogViewState, renderOptions()));
   };
 
   const renderCurrent = (): void => {
-    if (!currentViewState) return;
-    render(currentViewState);
+    if (currentViewState) render(currentViewState);
+    else if (unknownRoute && !disposed) paint(renderUnknownRoute(renderOptions()));
   };
+
+  const shell = createShellController({
+    root,
+    window: browserWindow,
+    onChange: (change: ShellChange) => {
+      if (change === "account") {
+        previewNotice = undefined;
+        previewAppNotice = undefined;
+      }
+      renderCurrent();
+    },
+  });
 
   const load = async (): Promise<void> => {
     const token = ++requestID;
     const parsedRoute = parseRoute(new URL(browserWindow.location.href));
     if (parsedRoute.kind === "not-found") {
       currentViewState = undefined;
-      if (!disposed) root.innerHTML = renderUnknownRoute(accountState, previewAppNotice);
-      syncMobileMenu();
+      unknownRoute = true;
+      if (!disposed) paint(renderUnknownRoute(renderOptions()));
       return;
     }
     if (parsedRoute.kind === "catalog") {
@@ -1242,11 +1265,6 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
     render({ ...productState, route } as ProductViewState);
   };
 
-  const toggleAccount = (): void => {
-    accountState = accountState === "signed-in" ? "signed-out" : "signed-in";
-    previewAppNotice = undefined;
-    renderCurrent();
-  };
 
   const onPointerOver = (event: PointerEvent): void => {
     const target = event.target;
@@ -1291,13 +1309,9 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
 
 
   const onClick = (event: MouseEvent): void => {
+    if (shell.click(event)) return;
     const target = event.target;
     if (!(target instanceof Element)) return;
-    const menu = target.closest<HTMLElement>("[data-mobile-menu]");
-    if (menu && target === menu) {
-      setMobileMenuOpen(false, true);
-      return;
-    }
     const hostFilter = target.closest<HTMLButtonElement>("[data-host-filter]")?.dataset.hostFilter;
     if (hostFilter !== undefined) {
       event.preventDefault();
@@ -1316,12 +1330,7 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
       updateCatalogLocally({ ...route.state, category: parseMarketplaceCategory(category), page: DEFAULT_PAGE, pageSize: DEFAULT_PAGE_SIZE });
       return;
     }
-    const detailTab = target.closest<HTMLElement>("[data-detail-tab]")?.dataset.detailTab;
-    if (detailTab !== undefined) {
-      event.preventDefault();
-      updateProductTabLocally(parseProductDetailTab(`#${detailTab}`));
-      return;
-    }
+
     const marketplaceTab = target.closest<HTMLElement>("[data-marketplace-tab]")?.dataset.marketplaceTab;
     if (marketplaceTab !== undefined) {
       event.preventDefault();
@@ -1329,24 +1338,18 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
       const tab = parseMarketplaceTab(marketplaceTab);
       if (route.kind === "catalog") updateCatalogLocally(navStateForTab(route.state, tab));
       else navigate(catalogURL(navStateForTab(catalogContext(route), tab)));
-      setMobileMenuOpen(false);
+      shell.closeMenu();
       return;
     }
     const action = target.closest<HTMLElement>("[data-action]")?.dataset.action;
-    if (action === "toggle-menu") {
-      event.preventDefault();
-      setMobileMenuOpen(!mobileMenuOpen);
-      return;
-    }
-    if (action === "toggle-account") {
-      event.preventDefault();
-      toggleAccount();
-      return;
-    }
     if (action === "preview-install") {
       event.preventDefault();
-      previewNoticeProductID = target.closest<HTMLElement>("[data-product-id]")?.dataset.productId;
-      renderCurrent();
+      const productID = target.closest<HTMLElement>("[data-product-id]")?.dataset.productId;
+      if (!productID) return;
+      const outcome = installPreviewOutcome(shell.view.account, productPresentation(productID).access);
+      previewNotice = { productID, message: outcome.message };
+      if (outcome.kind === "sign-in") shell.openChooser(target.closest<HTMLElement>("button") ?? undefined);
+      else renderCurrent();
       return;
     }
     if (action === "share-product") {
@@ -1366,9 +1369,9 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
     if (action === "preview-app-manage" || action === "preview-app-remove") {
       event.preventDefault();
       const productID = target.closest<HTMLElement>("[data-product-id]")?.dataset.productId;
-      const app = INSTALLED_APPS.find((candidate) => candidate.productID === productID);
+      const app = productID ? libraryItem(shell.view.account, productID) : undefined;
       if (!app || !productID) return;
-      const label = labelForProduct(productID);
+      const label = productLabel(productID);
       const previewAction: MarketplaceAppPreviewAction = action === "preview-app-manage" ? "manage" : "uninstall";
       previewAppNotice = {
         productID,
@@ -1441,6 +1444,19 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
     if (target instanceof HTMLTextAreaElement && target.matches("[data-review-text]")) reviewText = target.value;
   };
 
+  const onChange = (event: Event): void => {
+    const target = event.target;
+    if (target instanceof HTMLInputElement && target.matches("[data-detail-tab]")) updateProductTabLocally(parseProductDetailTab(`#${target.dataset.detailTab ?? ""}`));
+  };
+
+  const onPointerDown = (event: PointerEvent): void => {
+    shell.pointerdown(event);
+  };
+
+  const onDoubleClick = (event: MouseEvent): void => {
+    shell.dblclick(event);
+  };
+
   const onKeyDown = (event: KeyboardEvent): void => {
     const target = event.target;
     if (target instanceof Element) {
@@ -1472,10 +1488,6 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
         return;
       }
     }
-    if (event.key === "Escape" && mobileMenuOpen) {
-      event.preventDefault();
-      setMobileMenuOpen(false, true);
-    }
   };
 
   const onPopState = (): void => {
@@ -1498,7 +1510,6 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
     void load();
   };
 
-  const onResize = (): void => syncMobileMenu();
 
   root.addEventListener("pointerover", onPointerOver);
   root.addEventListener("pointermove", onPointerMove);
@@ -1510,7 +1521,9 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
   root.addEventListener("input", onInput);
   root.addEventListener("keydown", onKeyDown);
   browserWindow.addEventListener("popstate", onPopState);
-  browserWindow.addEventListener("resize", onResize);
+  root.addEventListener("change", onChange);
+  root.addEventListener("pointerdown", onPointerDown);
+  root.addEventListener("dblclick", onDoubleClick);
   void load();
 
   return {
@@ -1526,7 +1539,10 @@ export function mountMarketplaceApp(root: HTMLElement, options: MarketplaceAppOp
       root.removeEventListener("pointermove", onPointerMove);
       root.removeEventListener("pointerout", onPointerOut);
       root.removeEventListener("focusout", onFocusOut);
-      browserWindow.removeEventListener("resize", onResize);
+      root.removeEventListener("change", onChange);
+      root.removeEventListener("pointerdown", onPointerDown);
+      root.removeEventListener("dblclick", onDoubleClick);
+      shell.dispose();
       root.removeEventListener("pointerover", onPointerOver);
       root.removeEventListener("focusin", onFocusIn);
     },

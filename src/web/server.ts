@@ -4,12 +4,17 @@ import { renderWidgetPreviewSVG } from "./widget-preview";
 import { createMarketplaceHandler, type MarketplaceAuthorizer } from "../http";
 import type { PublishingService } from "../publishing";
 import type { MarketplaceEconomyServices } from "../http";
+import { composeMarketplaceShell, createMarketplaceSiteHandler, type MarketplaceSiteHandler } from "./static-site";
 
 export interface MarketplaceWebAssets {
   html: string;
   script: string;
   accountScript?: string;
   styles: string;
+  liquidStyles?: string;
+}
+export interface MarketplaceWebServerOptions {
+  siteDirectory?: string | false;
 }
 export interface MarketplaceWebServer {
   readonly url: URL;
@@ -47,7 +52,8 @@ export async function loadMarketplaceWebAssets(): Promise<MarketplaceWebAssets> 
         return output.text();
       }),
       readFile(new URL("./catalog.css", import.meta.url), "utf8"),
-    ]).then(([html, script, accountScript, styles]) => ({ html, script, accountScript, styles }));
+      readFile(new URL("./liquid.css", import.meta.url), "utf8"),
+    ]).then(([html, script, accountScript, styles, liquidStyles]) => ({ html, script, accountScript, styles, liquidStyles }));
   }
   return assetsPromise;
 }
@@ -106,15 +112,23 @@ export function createMarketplaceWebHandler(
   apiHandler: (request: Request) => Promise<Response>,
   assets: MarketplaceWebAssets,
   widgetPreviewHandler?: (request: Request) => Promise<Response>,
+  siteHandler?: MarketplaceSiteHandler,
 ): (request: Request) => Promise<Response> {
+  const shell = composeMarketplaceShell(assets.html, siteHandler !== undefined);
+  const accountShell = shell.replace("/assets/catalog.js", "/assets/account.js");
   return async (request) => {
     const url = new URL(request.url);
+    const siteResponse = siteHandler ? await siteHandler(request) : undefined;
+    if (siteResponse) return siteResponse;
     if (url.pathname.startsWith("/assets/widget-previews/")) {
       if (!widgetPreviewHandler) return textResponse("Not found.", "text/plain; charset=utf-8", 404);
       return widgetPreviewHandler(request);
     }
     if (url.pathname === "/assets/catalog.css" && (request.method === "GET" || request.method === "HEAD")) {
       return request.method === "HEAD" ? textResponse("", "text/css; charset=utf-8") : textResponse(assets.styles, "text/css; charset=utf-8");
+    }
+    if (url.pathname === "/assets/liquid.css" && (request.method === "GET" || request.method === "HEAD")) {
+      return request.method === "HEAD" ? textResponse("", "text/css; charset=utf-8") : textResponse(assets.liquidStyles ?? "", "text/css; charset=utf-8");
     }
     if (url.pathname === "/assets/catalog.js" && (request.method === "GET" || request.method === "HEAD")) {
       return request.method === "HEAD" ? textResponse("", "text/javascript; charset=utf-8") : textResponse(assets.script, "text/javascript; charset=utf-8");
@@ -124,7 +138,7 @@ export function createMarketplaceWebHandler(
     }
     if (url.pathname === "/v1" || url.pathname.startsWith("/v1/")) return apiHandler(request);
     if (request.method === "GET" && (isShellPath(url.pathname) || isAccountShellPath(url.pathname))) {
-      const html = isAccountShellPath(url.pathname) ? assets.html.replace("/assets/catalog.js", "/assets/account.js") : assets.html;
+      const html = isAccountShellPath(url.pathname) ? accountShell : shell;
       return textResponse(html, "text/html; charset=utf-8");
     }
     return textResponse("Not found.", "text/plain; charset=utf-8", 404);
@@ -137,9 +151,12 @@ export async function createMarketplaceWebServer(
   authorizer: MarketplaceAuthorizer,
   port: number,
   economy?: MarketplaceEconomyServices,
+  options: MarketplaceWebServerOptions = {},
 ): Promise<MarketplaceWebServer> {
   const assets = await loadMarketplaceWebAssets();
   const apiHandler = createMarketplaceHandler(catalog, publishing, authorizer, economy);
-  return Bun.serve({ port, fetch: createMarketplaceWebHandler(apiHandler, assets, createMarketplaceWidgetPreviewHandler(catalog)) });
+  const siteDirectory = options.siteDirectory === false ? undefined : (options.siteDirectory ?? process.env.TOSH_SITE_DIR);
+  const siteHandler = siteDirectory ? await createMarketplaceSiteHandler(siteDirectory) : undefined;
+  return Bun.serve({ port, fetch: createMarketplaceWebHandler(apiHandler, assets, createMarketplaceWidgetPreviewHandler(catalog), siteHandler) });
 }
 

@@ -271,3 +271,14 @@ The visual rule is complete only when the feature documentation points back here
 - F05 web economy surfaces: the F05 root and child `DOCKS.md` files
 
 Feature documents describe what a surface owns and every product state. This file describes how that surface looks, moves, speaks, and remains accessible. A visual deviation is valid only when the owning feature document explains the host/platform reason and keeps the shared hierarchy intact.
+
+## Liquid web client (2026-12-03)
+
+- The web catalog keeps its white canvas and card layout. `src/web/liquid.css` is the final layer, loaded after `catalog.css` and after the website's `tosh.css` and `menubar.css`, which `server.ts` serves from the read-only `/site/` mount.
+- One menu bar: the website's capsule (`mountMenuBar`) sits in `<body>` outside `#app`, so route re-renders never destroy it. Content clears it with `--marketplace-nav-clearance`; narrow layouts keep the capsule's mobile sheet.
+- Rail: a floating liquid-glass panel inset 10 px (radius 24) with the website's refraction where the browser supports it (`data-glass="refract"`) and a frosted fallback elsewhere, a smoked dark tint, a bright specular rim, and a lighter selected-row capsule. Reduced transparency and increased contrast switch it to opaque graphite.
+- Banner: the real Tosh logo (`/site/shared/brand/tosh-logo-96.png`, 36 px), "Tosh" over "Marketplace", and a plain background-free collapse icon; 56 px tall with a hairline below.
+- Row icons are tiles built with CSS and inline SVG: 28 px black-glass rounded squares with an accent family (Discover blue, Work violet, Play rose, Create amber, Develop teal, Categories graphite, Updates green).
+- The rail collapses and resizes: default 240 px, clamp 200–380 px, snap-collapse under 150 px, Alt+S, session persistence, and a separator handle (`role="separator"`, arrow keys ±16 px, Home/End, double-click resets). This replaces the earlier 220–300 px web guidance; narrow layouts keep the sticky header and sheet without a handle.
+- Primary actions use the website's black liquid `.btn`; secondary actions, chips, search fields, and the host switcher are light glass; detail tabs use the website's liquid segmented control. Press physics comes from `data-liquid`.
+- Test accounts (local preview, no real sign-in): Ava Test (Tosh Free), Max Test (Tosh+), Nova Test (Tosh++, Developer), and signed out, chosen from the rail footer card. They drive the plan and Developer chips, the per-account library, the Updates count, and the entitlement copy on install previews. The choice lives in `sessionStorage` for the tab session.

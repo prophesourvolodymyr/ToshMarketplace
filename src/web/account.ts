@@ -1,3 +1,7 @@
+import { escapeHTML as escapeText, morphInto, renderAccountCard, renderAccountChooser, renderRailLink, renderRailShell } from "./chrome";
+import { createShellController } from "./shell-controller";
+import type { TestAccount } from "./test-accounts";
+
 type RecordValue = Record<string, unknown>;
 
 type AccountProjection = {
@@ -52,13 +56,14 @@ type View = "account" | "dashboard";
 type LoadState = "signed-out" | "loading" | "ready" | "error";
 
 const fixtureToken = "fixture-account-token";
-const root = document.querySelector<HTMLElement>("#app");
+const root = document.querySelector<HTMLElement>("#app") ?? document.body;
 let view: View = window.location.pathname.startsWith("/publishers/") ? "dashboard" : "account";
 let state: LoadState = "signed-out";
 let accountPayload: AccountPayload | undefined;
 let dashboardPayload: DashboardPayload | undefined;
 let errorMessage = "";
 let notice = "";
+let loadToken = 0;
 
 function escapeHTML(value: unknown): string {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character);
@@ -110,11 +115,23 @@ function fixtureBadge(): string {
 function rail(): string {
   const publisherID = accountPayload?.publisher?.publisherID ?? dashboardPayload?.publisher?.publisherID;
   const dashboardLink = publisherID ? `/publishers/${encodeURIComponent(publisherID)}/dashboard` : "/account";
-  return `<aside class="marketplace-rail marketplace-rail--economy"><div class="marketplace-rail__header"><a class="rail-brand" href="/catalog"><span class="rail-brand__mark" aria-hidden="true">T</span><span><strong>Tosh</strong><small>Marketplace</small></span></a></div><nav class="marketplace-rail__nav" aria-label="Private marketplace sections"><p class="rail-section-label">Workspace</p><ul><li><a class="rail-link${view === "account" ? " rail-link--active" : ""}" href="/account"><span class="rail-link__icon" aria-hidden="true">◎</span><span>Account & status</span></a></li><li><a class="rail-link${view === "dashboard" ? " rail-link--active" : ""}" href="${escapeHTML(dashboardLink)}"><span class="rail-link__icon" aria-hidden="true">▦</span><span>Publisher workspace</span></a></li></ul><p class="rail-section-label">Public</p><ul><li><a class="rail-link" href="/catalog"><span class="rail-link__icon" aria-hidden="true">⌂</span><span>Discover catalog</span></a></li></ul></nav><div class="rail-account rail-account--signed-in"><span class="rail-avatar" aria-hidden="true">T</span><span class="rail-account__copy"><strong>${escapeHTML(accountPayload?.account.displayName ?? dashboardPayload?.account.displayName ?? "Tosh account")}</strong><small>${state === "signed-out" ? "Signed out" : "Authenticated fixture"}</small></span><button class="rail-account__button" type="button" data-action="sign-out">Sign out</button></div></aside>`;
+  const current = shell.view;
+  const workspace = [
+    renderRailLink({ label: "Account & status", href: "/account", glyph: "person", family: "graphite", selected: view === "account" }),
+    renderRailLink({ label: "Publisher workspace", href: dashboardLink, glyph: "work", family: "violet", selected: view === "dashboard" }),
+  ].join("");
+  return renderRailShell({
+    brandHref: "/catalog",
+    navigation: `<nav class="marketplace-rail__nav" aria-label="Private marketplace sections"><p class="rail-section-label">Workspace</p><ul>${workspace}</ul><p class="rail-section-label">Public</p><ul>${renderRailLink({ label: "Discover catalog", href: "/catalog", glyph: "discover", family: "blue", selected: false })}</ul></nav>`,
+    footer: renderAccountCard(current.account),
+    layout: current.rail,
+    announcement: current.announcement,
+  });
 }
 
 function layout(content: string): string {
-  return `<div class="marketplace-app marketplace-app--economy">${rail()}<div class="marketplace-workspace"><main class="marketplace-page economy-page" data-state="${escapeHTML(state)}"><div class="page-width">${fixtureBadge()}${content}</div></main></div></div>`;
+  const { account, chooserOpen } = shell.view;
+  return `<div class="marketplace-app marketplace-app--economy"${chooserOpen ? " inert" : ""}>${rail()}<div class="marketplace-workspace"><main class="marketplace-page economy-page" data-state="${escapeHTML(state)}"><div class="page-width">${fixtureBadge()}${content}</div></main></div></div>${chooserOpen ? renderAccountChooser(account) : ""}`;
 }
 
 function loadingView(): string {
@@ -122,7 +139,7 @@ function loadingView(): string {
 }
 
 function signedOutView(): string {
-  return layout(`<section class="economy-state economy-state--signed-out" aria-labelledby="account-title"><span class="eyebrow">Authenticated workspace</span><h1 id="account-title">Your account, on your terms.</h1><p>Public discovery stays open. Sign in only when you need Developer Status, publisher settings, product submissions, earnings projections, or withdrawal controls.</p><div class="economy-state__actions"><button class="button button--primary" type="button" data-action="sign-in">Sign in to Tosh account</button><a class="button button--secondary" href="/catalog">Keep browsing</a></div><p class="economy-safe-copy">The development preview uses a visibly marked local account fixture. It is not production authentication.</p></section>`);
+  return layout(`<section class="economy-state economy-state--signed-out" aria-labelledby="account-title"><span class="eyebrow">Authenticated workspace</span><h1 id="account-title">Your account, on your terms.</h1><p>Public discovery stays open. Sign in only when you need Developer Status, publisher settings, product submissions, earnings projections, or withdrawal controls.</p><div class="economy-state__actions"><button class="btn btn--small" type="button" data-action="open-account-chooser" data-liquid="button" aria-haspopup="dialog">Sign in to Tosh account</button><a class="button button--secondary" href="/catalog">Keep browsing</a></div><p class="economy-safe-copy">The development preview uses a visibly marked local account fixture. It is not production authentication.</p></section>`);
 }
 
 function errorView(): string {
@@ -144,7 +161,8 @@ function accountStatusCopy(status: string): { title: string; body: string; tone:
 
 function profileForm(publisher: PublisherProjection | undefined, account: AccountProjection, enabled: boolean): string {
   const profile = publisher;
-  const disabled = account.lifecycle === "suspended" || account.lifecycle === "removed" || account.developerStatus === "restricted" || account.developerStatus === "suspended" || account.developerStatus === "provider-unavailable";
+  const testLock = shell.view.account !== undefined && shell.view.account.developer === undefined;
+  const disabled = testLock || account.lifecycle === "suspended" || account.lifecycle === "removed" || account.developerStatus === "restricted" || account.developerStatus === "suspended" || account.developerStatus === "provider-unavailable";
   return `<form class="economy-form" data-account-form><div class="section-heading"><div><span class="eyebrow">Publisher profile</span><h2>${enabled ? "Keep your public defaults current" : "Set up a publisher namespace"}</h2></div><span class="economy-form__required">Required fields marked *</span></div><div class="economy-form__grid"><label>Namespace *<input name="namespace" required pattern="[a-z][a-z0-9-]{2,31}" value="${escapeHTML(profile?.namespace ?? "field-guide")}" ${profile ? "readonly" : ""}></label><label>Display name *<input name="displayName" required value="${escapeHTML(profile?.displayName ?? account.displayName)}"></label><label>Support contact *<input name="supportContact" required value="${escapeHTML(profile?.supportContact ?? "support@example.com")}"></label><label>Support URL *<input name="supportURL" type="url" required value="${escapeHTML(profile?.supportURL ?? "https://example.com/support")}"></label><label>Source repository<input name="sourceRepositoryURL" type="url" value="${escapeHTML(profile?.sourceRepositoryURL ?? "https://github.com/example/project")}"></label><label>License default *<input name="licenseIdentifier" required value="${escapeHTML(profile?.licenseIdentifier ?? "MIT")}"></label><label>License URL<input name="licenseURL" type="url" value="${escapeHTML(profile?.licenseURL ?? "https://spdx.org/licenses/MIT.html")}"></label><label>Self-declared country<input name="selfDeclaredCountry" maxlength="2" pattern="[A-Z]{2}" value="${escapeHTML(profile?.selfDeclaredCountry ?? account.selfDeclaredCountry ?? "US")}"><small>Availability messaging only; not verified identity.</small></label><label>Preferred payout currency<input name="preferredPayoutCurrency" maxlength="3" pattern="[A-Z]{3}" value="${escapeHTML(profile?.preferredPayoutCurrency ?? account.preferredPayoutCurrency ?? "USD")}"><small>Availability messaging only; not payout capability.</small></label></div><label class="economy-check"><input name="termsAccepted" type="checkbox" ${profile?.termsAcceptedAt ? "checked" : ""}> I accept the current publisher terms (${escapeHTML(profile?.termsVersion ?? "publisher-terms-2026-01")}).</label><label>Signing enrollment reference *<input name="signingEnrollmentReference" required value="${escapeHTML(profile?.signingEnrollmentReference ?? "fixture-signing-enrollment")}"><small>External enrollment reference only. No key material is stored here.</small></label><button class="button button--primary" type="submit" ${disabled ? "disabled" : ""}>${enabled ? "Save publisher settings" : "Enable Developer Status"}</button><p class="form-status" data-form-status role="status" aria-live="polite">${escapeHTML(notice)}</p></form>`;
 }
 
@@ -197,8 +215,12 @@ function renderWithdrawal(withdrawal: RecordValue, publisherID: string): string 
   return `<section class="economy-panel economy-panel--withdrawal" aria-labelledby="withdrawal-title"><div class="economy-panel__heading"><div><span class="eyebrow">Withdrawal</span><h2 id="withdrawal-title">External provider boundary</h2></div><span class="status-pill status-pill--${escapeHTML(request.status ? "pending" : availability.countryAvailable === false ? "warning" : "neutral")}">${escapeHTML(statusLabel(request.status ?? "not-requested"))}</span></div><p>${escapeHTML(text(availability.safeMessage, "Availability is shown from self-declared country and currency metadata only."))}</p><dl class="economy-facts economy-facts--wide"><div><dt>Available balance</dt><dd>${escapeHTML(money(available, currency))}</dd></div><div><dt>Country</dt><dd>${escapeHTML(text(availability.country, "Not declared"))}</dd></div><div><dt>Currency</dt><dd>${escapeHTML(currency)}</dd></div><div><dt>Provider</dt><dd>${escapeHTML(text(withdrawal.providerState))}</dd></div></dl>${request.id ? `<div class="withdrawal-request" role="status"><strong>${escapeHTML(statusLabel(request.status))}</strong><p>${escapeHTML(text(request.safeMessage))}</p><span>Requested ${escapeHTML(money(request.amountCents, text(request.currency, currency)))} · frozen: ${escapeHTML(Boolean(request.frozen))}</span></div>` : `<form class="withdrawal-form" data-withdrawal-form><label>Amount to request *<input name="amountCents" type="number" min="1" max="${escapeHTML(available)}" value="${escapeHTML(available)}" required></label><label>Included periods<input name="includedPeriodIDs" value="" placeholder="period ID, comma separated"></label><button class="button button--primary" type="submit" ${blocked ? "disabled" : ""}>Request local-preview withdrawal</button><p class="form-status" data-withdrawal-status role="status" aria-live="polite">${blocked ? "Withdrawal waits for available balance and provider-ready country/currency state." : "No real payout or transfer will be created in this local adapter."}</p></form>`}<p class="economy-safe-copy">Tosh never renders a fake KYC form. Hosted onboarding, provider minimums, fees, verification, holds, reversals, and payout capability stay external and explicit.</p></section>`;
 }
 
+function developerOffView(account: TestAccount): string {
+  return layout(`<section class="economy-state economy-state--off" aria-labelledby="developer-off-title"><span class="eyebrow">Publisher workspace</span><h1 id="developer-off-title">Developer Mode is off for ${escapeText(account.displayName)}.</h1><p>This test account has no publisher workspace. Choose Nova Test, whose Developer Status is active, to preview the publisher workspace.</p><div class="economy-state__actions"><button class="btn btn--small" type="button" data-action="open-account-chooser" data-liquid="button" aria-haspopup="dialog">Choose account</button><a class="button button--secondary" href="/account">Account settings</a></div></section>`);
+}
+
 function renderDashboard(): string {
-  if (!dashboardPayload) return signedOutView();
+  if (!dashboardPayload) return shell.view.account && !shell.view.account.developer ? developerOffView(shell.view.account) : signedOutView();
   const dashboard = dashboardPayload;
   const publisherID = text(dashboard.publisher?.publisherID, "publisher");
   const products = dashboard.products.length > 0 ? dashboard.products.map(renderProduct).join("") : `<div class="economy-empty"><h3>No private products yet</h3><p>Enable Developer Status and create a draft before submitting work.</p></div>`;
@@ -206,12 +228,21 @@ function renderDashboard(): string {
 }
 
 function render(): void {
-  if (!root) return;
-  root.innerHTML = state === "signed-out" ? signedOutView() : state === "loading" ? loadingView() : state === "error" ? errorView() : view === "account" ? renderAccount() : renderDashboard();
+  morphInto(root, state === "signed-out" ? signedOutView() : state === "loading" ? loadingView() : state === "error" ? errorView() : view === "account" ? renderAccount() : renderDashboard());
+  shell.afterRender();
+}
+
+function personalize(payload: AccountPayload, active: TestAccount): AccountPayload {
+  const account = { ...payload.account, displayName: active.displayName };
+  if (!active.developer) return { account: { ...account, developerStatus: "off" } };
+  return { account, publisher: payload.publisher ? { ...payload.publisher, displayName: active.developer.publisherName } : undefined };
 }
 
 async function load(): Promise<void> {
-  if (state === "signed-out") {
+  const active = shell.view.account;
+  const token = ++loadToken;
+  if (!active) {
+    state = "signed-out";
     render();
     return;
   }
@@ -221,16 +252,23 @@ async function load(): Promise<void> {
   try {
     if (view === "account") {
       const result = record(await request("/v1/account"));
-      accountPayload = { account: record(result.account) as unknown as AccountProjection, publisher: result.publisher ? record(result.publisher) as unknown as PublisherProjection : undefined };
+      if (token !== loadToken) return;
+      accountPayload = personalize({ account: record(result.account) as unknown as AccountProjection, publisher: result.publisher ? record(result.publisher) as unknown as PublisherProjection : undefined }, active);
+      notice = active.developer ? "" : "Test accounts keep Developer Mode off here. Choose Nova Test to preview Developer Status.";
+    } else if (!active.developer) {
+      dashboardPayload = undefined;
     } else {
       const match = window.location.pathname.match(/^\/publishers\/([^/]+)\/dashboard\/?$/);
       const publisherSegment = match?.[1];
       if (!publisherSegment) throw new Error("Publisher workspace route not found.");
       const result = record(await request(`/v1/publishers/${encodeURIComponent(decodeURIComponent(publisherSegment))}/dashboard`));
-      dashboardPayload = result as unknown as DashboardPayload;
+      if (token !== loadToken) return;
+      const payload = result as unknown as DashboardPayload;
+      dashboardPayload = { ...payload, account: { ...payload.account, displayName: active.displayName }, publisher: payload.publisher ? { ...payload.publisher, displayName: active.developer.publisherName } : undefined };
     }
     state = "ready";
   } catch (error) {
+    if (token !== loadToken) return;
     state = "error";
     errorMessage = error instanceof Error ? error.message : "Private marketplace request failed.";
   }
@@ -282,33 +320,46 @@ async function submitWithdrawalForm(form: HTMLFormElement): Promise<void> {
   render();
 }
 
-root?.addEventListener("click", (event) => {
+const shell = createShellController({
+  root,
+  window,
+  onChange: (change) => {
+    if (change === "account") {
+      accountPayload = undefined;
+      dashboardPayload = undefined;
+      notice = "";
+      void load();
+      return;
+    }
+    render();
+  },
+});
+
+root.addEventListener("click", (event) => {
+  if (shell.click(event)) return;
   const target = event.target;
   if (!(target instanceof Element)) return;
   const action = target.closest<HTMLElement>("[data-action]")?.dataset.action;
-  if (action === "sign-in") {
+  if (action === "retry") {
     event.preventDefault();
-    state = "loading";
-    void load();
-  } else if (action === "sign-out") {
-    event.preventDefault();
-    state = "signed-out";
-    accountPayload = undefined;
-    dashboardPayload = undefined;
-    render();
-  } else if (action === "retry") {
-    event.preventDefault();
-    state = "loading";
     void load();
   } else if (action === "disable-status") {
     event.preventDefault();
     const button = target.closest<HTMLButtonElement>("button");
     if (button) button.disabled = true;
-    void request("/v1/account/developer-status", { method: "POST", headers: { "content-type": "application/json", "idempotency-key": idempotencyKey("developer-status-disable") }, body: JSON.stringify({ action: "disable" }) }).then((value) => { const payload = record(value); accountPayload = { account: record(payload.account) as unknown as AccountProjection, publisher: payload.publisher ? record(payload.publisher) as unknown as PublisherProjection : accountPayload?.publisher }; notice = "Developer Status disabled. Existing releases remain intact."; render(); }).catch((error) => { errorMessage = error instanceof Error ? error.message : "The status change failed."; state = "error"; render(); });
+    void request("/v1/account/developer-status", { method: "POST", headers: { "content-type": "application/json", "idempotency-key": idempotencyKey("developer-status-disable") }, body: JSON.stringify({ action: "disable" }) }).then((value) => { const payload = record(value); const active = shell.view.account; const next = { account: record(payload.account) as unknown as AccountProjection, publisher: payload.publisher ? record(payload.publisher) as unknown as PublisherProjection : accountPayload?.publisher }; accountPayload = active ? personalize(next, active) : next; notice = "Developer Status disabled. Existing releases remain intact."; render(); }).catch((error) => { errorMessage = error instanceof Error ? error.message : "The status change failed."; state = "error"; render(); });
   }
 });
 
-root?.addEventListener("submit", (event) => {
+root.addEventListener("pointerdown", (event) => {
+  shell.pointerdown(event);
+});
+
+root.addEventListener("dblclick", (event) => {
+  shell.dblclick(event);
+});
+
+root.addEventListener("submit", (event) => {
   const form = event.target;
   if (!(form instanceof HTMLFormElement)) return;
   event.preventDefault();
@@ -316,4 +367,4 @@ root?.addEventListener("submit", (event) => {
   if (form.matches("[data-withdrawal-form]")) void submitWithdrawalForm(form);
 });
 
-render();
+void load();

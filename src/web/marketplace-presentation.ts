@@ -1,6 +1,6 @@
 export type MarketplaceTab = "discover" | "work" | "play" | "create" | "develop" | "categories" | "updates";
 
-export type MarketplaceAccountState = "signed-out" | "signed-in";
+export type ProductAccess = "free" | "plus" | "premium";
 
 export interface ProductRatingPresentation {
   score: number;
@@ -15,13 +15,6 @@ export interface EditorialPlacement {
   productID?: string;
   tone: "violet" | "teal" | "coral" | "graphite";
   actionLabel: string;
-}
-
-export interface InstalledAppPresentation {
-  productID: string;
-  installedVersion: string;
-  latestVersion: string;
-  updateAvailable: boolean;
 }
 
 export interface MarketplaceUpdatePresentation {
@@ -48,6 +41,8 @@ export interface ProductPresentation {
   rating: ProductRatingPresentation;
   reviews: readonly ReviewExcerptPresentation[];
   screenshots: readonly ProductScreenshotPresentation[];
+  access: ProductAccess;
+  latestVersion: string;
 }
 
 export const MARKETPLACE_TABS: readonly MarketplaceTab[] = ["discover", "work", "play", "create", "develop", "categories", "updates"];
@@ -61,8 +56,12 @@ function screenshotSlots(prefix: string): readonly ProductScreenshotPresentation
   }));
 }
 
-const FOCUS_PRODUCT_ID = "product.focus-field-guide";
-const WEATHER_PRODUCT_ID = "product.weather-window";
+export const FOCUS_PRODUCT_ID = "product.focus-field-guide";
+export const WEATHER_PRODUCT_ID = "product.weather-window";
+export const TIMER_PRODUCT_ID = "product.quiet-timer";
+export const NOTES_PRODUCT_ID = "product.glance-notes";
+
+export const COMPATIBILITY_LINE = "Works with NotchinTosh and Clippytosh preview hosts.";
 
 const fallbackPresentation: ProductPresentation = {
   productID: "fallback",
@@ -77,6 +76,8 @@ const fallbackPresentation: ProductPresentation = {
     { title: "Easy to understand", body: "Focused on the work it helps with.", author: "Public catalog tester" },
   ],
   screenshots: screenshotSlots("fallback"),
+  access: "free",
+  latestVersion: "1.0.0",
 };
 
 export const PRODUCT_PRESENTATION: Readonly<Record<string, ProductPresentation>> = {
@@ -93,6 +94,8 @@ export const PRODUCT_PRESENTATION: Readonly<Record<string, ProductPresentation>>
       { title: "The right amount of focus", body: "Makes empty days feel intentional.", author: "Public catalog tester" },
     ],
     screenshots: screenshotSlots("focus-field-guide"),
+    access: "free",
+    latestVersion: "1.2.0",
   },
   [WEATHER_PRODUCT_ID]: {
     productID: WEATHER_PRODUCT_ID,
@@ -107,7 +110,48 @@ export const PRODUCT_PRESENTATION: Readonly<Record<string, ProductPresentation>>
       { title: "Good fallback behavior", body: "Explains offline conditions without getting in the way.", author: "Public catalog tester" },
     ],
     screenshots: screenshotSlots("weather-window"),
+    access: "free",
+    latestVersion: "2.0.1",
   },
+  [TIMER_PRODUCT_ID]: {
+    productID: TIMER_PRODUCT_ID,
+    categories: ["work", "play"],
+    rating: {
+      score: 4.7,
+      reviewCount: 61,
+      distribution: { 1: 1, 2: 2, 3: 4, 4: 14, 5: 40 },
+    },
+    reviews: [
+      { title: "Calm and exact", body: "A countdown that stays out of the way.", author: "Marketplace reader" },
+      { title: "Great for focused blocks", body: "The end cue is gentle but clear.", author: "Public catalog tester" },
+    ],
+    screenshots: screenshotSlots("quiet-timer"),
+    access: "plus",
+    latestVersion: "1.0.3",
+  },
+  [NOTES_PRODUCT_ID]: {
+    productID: NOTES_PRODUCT_ID,
+    categories: ["create", "develop"],
+    rating: {
+      score: 4.9,
+      reviewCount: 37,
+      distribution: { 1: 0, 2: 0, 3: 1, 4: 4, 5: 32 },
+    },
+    reviews: [
+      { title: "One glance is enough", body: "Keeps the note I need in view.", author: "Marketplace reader" },
+      { title: "Quick to capture", body: "Small enough to use between tasks.", author: "Public catalog tester" },
+    ],
+    screenshots: screenshotSlots("glance-notes"),
+    access: "premium",
+    latestVersion: "0.9.2",
+  },
+};
+
+export const PRODUCT_LABELS: Readonly<Record<string, { name: string; icon: string }>> = {
+  [FOCUS_PRODUCT_ID]: { name: "Focus Field Guide", icon: "focus" },
+  [WEATHER_PRODUCT_ID]: { name: "Weather Window", icon: "weather" },
+  [TIMER_PRODUCT_ID]: { name: "Quiet Timer", icon: "timer" },
+  [NOTES_PRODUCT_ID]: { name: "Glance Notes", icon: "notes" },
 };
 
 export const EDITORIAL_PLACEMENTS: readonly EditorialPlacement[] = [
@@ -138,18 +182,17 @@ export const EDITORIAL_PLACEMENTS: readonly EditorialPlacement[] = [
 
 export const MARKETPLACE_UPDATES: readonly MarketplaceUpdatePresentation[] = [
   { productID: FOCUS_PRODUCT_ID, version: "1.2.0", releaseNote: "Clearer empty state.", publishedLabel: "Today" },
+  { productID: TIMER_PRODUCT_ID, version: "1.0.3", releaseNote: "Softer end-of-block cue.", publishedLabel: "Today" },
   { productID: WEATHER_PRODUCT_ID, version: "2.0.1", releaseNote: "Better offline fallback.", publishedLabel: "Yesterday" },
+  { productID: NOTES_PRODUCT_ID, version: "0.9.2", releaseNote: "Keeps the last note in view.", publishedLabel: "Yesterday" },
   { productID: FOCUS_PRODUCT_ID, version: "1.2.0", releaseNote: "Keeps the daily note visible.", publishedLabel: "2 days ago" },
   { productID: WEATHER_PRODUCT_ID, version: "2.0.1", releaseNote: "Refines compact temperature.", publishedLabel: "3 days ago" },
+  { productID: TIMER_PRODUCT_ID, version: "1.0.2", releaseNote: "Fixes the pause label.", publishedLabel: "4 days ago" },
   { productID: FOCUS_PRODUCT_ID, version: "1.1.0", releaseNote: "Quieter loading state.", publishedLabel: "5 days ago" },
   { productID: WEATHER_PRODUCT_ID, version: "2.0.0", releaseNote: "Simpler forecast summary.", publishedLabel: "1 week ago" },
+  { productID: NOTES_PRODUCT_ID, version: "0.9.1", releaseNote: "Clearer empty note.", publishedLabel: "9 days ago" },
   { productID: FOCUS_PRODUCT_ID, version: "1.0.2", releaseNote: "Improves compact layout.", publishedLabel: "2 weeks ago" },
   { productID: WEATHER_PRODUCT_ID, version: "1.9.4", releaseNote: "Clearer offline message.", publishedLabel: "3 weeks ago" },
-];
-
-export const INSTALLED_APPS: readonly InstalledAppPresentation[] = [
-  { productID: FOCUS_PRODUCT_ID, installedVersion: "1.1.0", latestVersion: "1.2.0", updateAvailable: true },
-  { productID: WEATHER_PRODUCT_ID, installedVersion: "2.0.0", latestVersion: "2.0.1", updateAvailable: true },
 ];
 
 export function parseMarketplaceTab(value: string | null | undefined): MarketplaceTab {
@@ -166,6 +209,10 @@ export function productPresentation(productID: string): ProductPresentation {
 
 export function productCategory(productID: string): string {
   return productPresentation(productID).categories[0] ?? "work";
+}
+
+export function productLabel(productID: string): { name: string; icon: string } {
+  return PRODUCT_LABELS[productID] ?? { name: "Public app", icon: "app" };
 }
 
 export function tabLabel(tab: MarketplaceTab): string {

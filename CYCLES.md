@@ -100,3 +100,21 @@ F05 implementation starts after the F04 service and account boundaries are imple
   - [ ] F05-K — Engagement Attribution and Revenue-Share Ledger
   - [ ] F05-L — Refunds, Disputes, Reserves, Tax, Fraud, and Compliance
   - [ ] F05-M — Developer Earnings Statements and Withdrawal Dashboard
+
+## Cycle 7 — Liquid web client and test accounts (2026-12-03)
+
+Checks run: `bunx tsc --noEmit` (the body of `bun run typecheck`) passed and `bun test` passed 66/66 (7 files, 661 assertions) after the last source edit. Browser checks ran in Chromium only, desktop 1440x900, against `bun run web` on a scratch port; captures are in /tmp/tosh-shots/web/final/.
+
+- [x] Read-only mount of the website `site/` directory at `/site/` (`src/web/static-site.ts`): GET/HEAD only, extension allowlist, no dotfiles, traversal and symlink-escape safe, directory index with a deterministic `tosh:marketplace` meta injection, configurable by `TOSH_SITE_DIR` or the `siteDirectory` option (the sibling `../ToshWebsite/site` is the dev default only); 12 focused tests on a temp directory fixture
+- [x] The shell loads the website tokens and mounts the shared capsule outside `#app` on every SPA route, including `/account` and publisher dashboard routes (shell composition unit-tested; the catalog routes loaded in Chromium)
+- [x] Menu bar round trip through the merged dev server in Chromium: website, Marketplace, then the NotchinTosh link and the logo back
+- [x] Four-product fixture (adds Quiet Timer and Glance Notes), Free / Tosh+ / Tosh++ access chips, hosts NotchinTosh and Clippytosh, compatibility line (unit-tested; Discover seen in Chromium)
+- [x] Test accounts Ava, Max, Nova, and signed out: footer account card, accessible chooser (Escape, outside click, focus trap, page and capsule made inert), plan and Developer chips, per-account library and Updates count (Chromium: 2 / 1 / 3), tab-session persistence across reload, entitlement copy on install previews. Install-preview notices, Open/Manage/Uninstall notices, and product-detail installed states are unit-tested only
+- [x] Liquid rail in Chromium: floating glass panel with refraction, banner with the real Tosh logo, accent tiles, selected-row capsule, plain background-free collapse icon
+- [x] Rail collapse, resize, and persistence rules (clamp 200–380, default 240, snap under 150, ±16 px keys, Home/End, session storage) as a pure module with unit tests
+- [ ] Not tested in a browser: drag resize, double-click reset, snap-collapse, Alt+S, the collapsed reveal icon, persistence of the rail layout, overlap at 200 and 380 px
+- [ ] Not tested: WebKit, 390x844, signed-in product detail, reduced-motion / reduced-transparency / increased-contrast, `/account` and the publisher dashboard after the shared-shell rewrite of `account.ts`, the DOM morph and shell controller (no DOM test harness)
+- [ ] Known defect: with an account signed in, the rail footer card is squeezed to 34 px because `catalog.css` still sets `.rail-account--signed-in { grid-template-columns: 34px minmax(0, 1fr) }`; override it with `grid-template-columns: minmax(0, 1fr)` on `.marketplace-app .marketplace-rail .rail-account`
+- [ ] Known defect: the Updates count badge sits at the far right of the page title (`margin-left: auto` from the shared badge rule); set `.title-with-count .count-badge { margin-left: 0 }`
+- [ ] `catalog.css` still holds rules that `liquid.css` supersedes (old white rail, anchor-style detail tabs, `.rail-brand__mark`); prune after review
+- [ ] Human review of the liquid rail, banner, chooser, segmented detail tabs, and the ambient glow behind the rail over the light canvas
