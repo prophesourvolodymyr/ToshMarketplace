@@ -36,6 +36,7 @@ input {
   --rail-inset: 10px;
   --rail-gap: 14px;
   --rail-footprint: calc(var(--rail-width) + var(--rail-inset) + var(--rail-gap));
+  --rail-top: calc(var(--marketplace-nav-clearance) + var(--rail-inset));
   --marketplace-nav-clearance: 0px;
   --workspace-top: calc(var(--marketplace-nav-clearance) + 4px);
   --workspace-lead: 22px;
@@ -67,7 +68,6 @@ html[data-rail-dragging] {
 }
 
 .nav.glass,
-.marketplace-rail.glass,
 .account-chooser__panel.glass {
   --glass-refract-blur: var(--smoke-blur);
   --glass-refract-saturate: var(--smoke-saturate);
@@ -78,7 +78,6 @@ html[data-rail-dragging] {
 }
 
 .nav.glass[data-glass-live="true"],
-.marketplace-rail.glass[data-glass-live="true"],
 .account-chooser__panel.glass[data-glass-live="true"] {
   background-color: var(--smoke-tint);
 }
@@ -119,8 +118,15 @@ html[data-rail-dragging] {
 }
 
 .marketplace-app .marketplace-rail {
+  --rail-ink: rgb(18 20 28 / 0.92);
+  --rail-ink-soft: rgb(18 20 28 / 0.62);
+  --rail-ink-faint: rgb(18 20 28 / 0.44);
+  --rail-hairline: rgb(18 20 28 / 0.1);
+  --rail-fill: rgb(255 255 255 / 0.4);
+  --rail-fill-hover: rgb(255 255 255 / 0.58);
+  --rail-fill-selected: rgb(255 255 255 / 0.84);
   position: fixed;
-  top: calc(var(--marketplace-nav-clearance) + var(--rail-inset));
+  top: var(--rail-top);
   right: auto;
   bottom: var(--rail-inset);
   left: var(--rail-inset);
@@ -134,9 +140,33 @@ html[data-rail-dragging] {
   overflow: visible;
   border: 0;
   border-radius: 24px;
-  color: #f5f5f7;
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.03) 22%, rgb(0 0 0 / 0.1));
+  color: var(--rail-ink);
+  animation: rail-enter 780ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   transition: translate 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease, visibility 0s linear 0s;
+}
+
+.marketplace-app .marketplace-rail.glass {
+  --glass-refract-blur: 3px;
+  --glass-refract-saturate: 1.8;
+  --glass-refract-brightness: 1.05;
+  background-color: rgb(255 255 255 / 0.3);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.56), rgb(255 255 255 / 0.2) 34%, rgb(255 255 255 / 0.12));
+  -webkit-backdrop-filter: blur(28px) saturate(1.8) brightness(1.05);
+  backdrop-filter: blur(28px) saturate(1.8) brightness(1.05);
+  box-shadow:
+    0 24px 56px rgb(44 54 96 / 0.2),
+    0 2px 10px rgb(44 54 96 / 0.12),
+    0 0 0 1px rgb(20 26 50 / 0.07),
+    inset 0 0 0 1px rgb(255 255 255 / 0.6),
+    inset 0 1px 1px rgb(255 255 255 / 0.95),
+    inset 0 -1px 1px rgb(255 255 255 / 0.4);
+}
+
+@keyframes rail-enter {
+  from {
+    opacity: 0;
+    translate: calc(-100% - 24px) 0;
+  }
 }
 
 .marketplace-app .marketplace-rail::before {
@@ -144,7 +174,7 @@ html[data-rail-dragging] {
 }
 
 .marketplace-app .marketplace-rail :focus-visible {
-  outline-color: #fff;
+  outline-color: rgb(10 111 224);
 }
 
 .marketplace-app .marketplace-rail__header {
@@ -162,7 +192,7 @@ html[data-rail-dragging] {
   height: 56px;
   min-height: 56px;
   padding: 0 10px 0 20px;
-  border-bottom: 1px solid rgb(255 255 255 / 0.13);
+  border-bottom: 1px solid var(--rail-hairline);
 }
 
 .marketplace-app .rail-brand {
@@ -171,7 +201,7 @@ html[data-rail-dragging] {
   flex: 1 1 auto;
   align-items: center;
   gap: 10px;
-  color: #fff;
+  color: var(--rail-ink);
 }
 
 .rail-logo {
@@ -192,7 +222,7 @@ html[data-rail-dragging] {
 
 .marketplace-app .marketplace-rail .rail-brand strong {
   overflow: hidden;
-  color: #fff;
+  color: var(--rail-ink);
   font-size: 17px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -203,7 +233,7 @@ html[data-rail-dragging] {
 .marketplace-app .marketplace-rail .rail-brand small {
   overflow: hidden;
   margin: 0;
-  color: rgb(255 255 255 / 0.62);
+  color: var(--rail-ink-soft);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0;
@@ -227,7 +257,7 @@ html[data-rail-dragging] {
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  color: rgb(245 245 247 / 0.6);
+  color: rgb(18 20 28 / 0.6);
   cursor: pointer;
   transition: color 180ms ease, opacity 180ms ease, scale 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -243,7 +273,7 @@ html[data-rail-dragging] {
 .rail-toggle:hover,
 .rail-reveal:hover,
 .marketplace-app .rail-menu-button:hover {
-  color: #fff;
+  color: rgb(18 20 28 / 1);
 }
 
 .rail-toggle:active,
@@ -294,21 +324,21 @@ html[data-rail-dragging] {
   padding: 0 38px 0 15px;
   border: 0;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.1);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13), inset 0 1px 0 rgb(255 255 255 / 0.12);
-  color: #fff;
+  background: var(--rail-fill);
+  box-shadow: inset 0 0 0 1px var(--rail-hairline), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  color: var(--rail-ink);
   font-size: 14px;
   transition: background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .marketplace-app .marketplace-rail .search-field input::placeholder {
-  color: rgb(245 245 247 / 0.46);
+  color: var(--rail-ink-faint);
 }
 
 .marketplace-app .marketplace-rail .search-field input:hover,
 .marketplace-app .marketplace-rail .search-field input:focus {
-  background: rgb(255 255 255 / 0.14);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.16);
+  background: var(--rail-fill-hover);
+  box-shadow: inset 0 0 0 1px rgb(10 111 224 / 0.38), inset 0 1px 0 rgb(255 255 255 / 0.8);
 }
 
 .marketplace-app .marketplace-rail .search-field__icon {
@@ -318,7 +348,7 @@ html[data-rail-dragging] {
   width: 17px;
   height: 17px;
   translate: 0 -50%;
-  color: rgb(245 245 247 / 0.55);
+  color: var(--rail-ink-faint);
 }
 
 .marketplace-app .marketplace-rail .rail-search__submit {
@@ -350,13 +380,13 @@ html[data-rail-dragging] {
   padding: 2px 10px 10px;
   overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-color: rgb(255 255 255 / 0.22) transparent;
+  scrollbar-color: rgb(18 20 28 / 0.22) transparent;
   scrollbar-width: thin;
 }
 
 .marketplace-app .marketplace-rail .rail-section-label {
   margin: 4px 10px 8px;
-  color: rgb(245 245 247 / 0.44);
+  color: var(--rail-ink-faint);
   font-size: 10.5px;
   letter-spacing: 0.12em;
 }
@@ -368,7 +398,7 @@ html[data-rail-dragging] {
   padding: 7px 10px 7px 8px;
   border: 0;
   border-radius: 14px;
-  color: rgb(245 245 247 / 0.88);
+  color: var(--rail-ink);
   font-size: 14px;
   font-weight: 560;
   transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
@@ -383,17 +413,17 @@ html[data-rail-dragging] {
 }
 
 .marketplace-app .marketplace-rail .rail-link:hover {
-  background: rgb(255 255 255 / 0.09);
-  color: #fff;
+  background: var(--rail-fill);
+  color: var(--rail-ink);
 }
 
 .marketplace-app .marketplace-rail .rail-link--selected,
 .marketplace-app .marketplace-rail .rail-link--selected:hover {
-  background: rgb(255 255 255 / 0.17);
+  background: var(--rail-fill-selected);
   -webkit-backdrop-filter: blur(10px) saturate(1.5);
   backdrop-filter: blur(10px) saturate(1.5);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.34), inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 6px 16px rgb(0 0 0 / 0.16);
-  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 6px 16px rgb(44 54 96 / 0.16);
+  color: var(--rail-ink);
 }
 
 .marketplace-app .marketplace-rail .rail-badge {
@@ -401,9 +431,9 @@ html[data-rail-dragging] {
   height: 22px;
   flex: none;
   margin-left: 0;
-  background: rgb(255 255 255 / 0.94);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
-  color: #111214;
+  background: rgb(18 20 28 / 0.88);
+  box-shadow: 0 2px 6px rgb(18 20 28 / 0.25);
+  color: #fff;
   font-size: 11.5px;
 }
 
@@ -484,8 +514,8 @@ html[data-rail-dragging] {
 
 .marketplace-app .marketplace-rail .rail-library__count {
   border: 0;
-  background: rgb(255 255 255 / 0.12);
-  color: rgb(245 245 247 / 0.78);
+  background: rgb(18 20 28 / 0.08);
+  color: var(--rail-ink-soft);
 }
 
 .marketplace-app .marketplace-rail .rail-library__viewport {
@@ -503,12 +533,12 @@ html[data-rail-dragging] {
   padding: 8px;
   border: 0;
   border-radius: 16px;
-  background: rgb(255 255 255 / 0.07);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  background: var(--rail-fill);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55);
 }
 
 .marketplace-app .marketplace-rail .rail-library__row:hover {
-  background: rgb(255 255 255 / 0.1);
+  background: var(--rail-fill-hover);
 }
 
 .marketplace-app .marketplace-rail .rail-library__identity {
@@ -526,7 +556,7 @@ html[data-rail-dragging] {
 
 .marketplace-app .marketplace-rail .rail-library__open strong {
   overflow: hidden;
-  color: #fff;
+  color: var(--rail-ink);
   font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -535,7 +565,7 @@ html[data-rail-dragging] {
 .marketplace-app .marketplace-rail .rail-library__open span,
 .marketplace-app .marketplace-rail .rail-library__update {
   overflow: hidden;
-  color: rgb(245 245 247 / 0.6);
+  color: var(--rail-ink-soft);
   font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -546,7 +576,7 @@ html[data-rail-dragging] {
   margin-top: 2px;
   padding: 0;
   background: none;
-  color: rgb(255 214 130 / 0.95);
+  color: rgb(158 92 0);
 }
 
 .marketplace-app .marketplace-rail .rail-library__actions {
@@ -561,8 +591,8 @@ html[data-rail-dragging] {
   padding: 0 11px;
   place-items: center;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.13);
-  color: #fff;
+  background: rgb(18 20 28 / 0.08);
+  color: var(--rail-ink);
   font-size: 12px;
   font-weight: 600;
 }
@@ -575,13 +605,13 @@ html[data-rail-dragging] {
   place-items: center;
   border: 0;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.1);
-  color: rgb(245 245 247 / 0.8);
+  background: rgb(18 20 28 / 0.07);
+  color: var(--rail-ink-soft);
 }
 
 .marketplace-app .marketplace-rail .rail-library__action:hover {
-  background: rgb(255 255 255 / 0.2);
-  color: #fff;
+  background: rgb(18 20 28 / 0.14);
+  color: var(--rail-ink);
 }
 
 .marketplace-app .marketplace-rail .rail-library__notice {
@@ -589,8 +619,8 @@ html[data-rail-dragging] {
   margin: 0;
   padding: 7px 9px;
   border-radius: 10px;
-  background: rgb(255 255 255 / 0.1);
-  color: rgb(245 245 247 / 0.88);
+  background: rgb(255 255 255 / 0.5);
+  color: var(--rail-ink);
   font-size: 11px;
   line-height: 1.4;
 }
@@ -600,7 +630,7 @@ html[data-rail-dragging] {
   flex: none;
   margin: 0;
   padding: 10px;
-  border-top: 1px solid rgb(255 255 255 / 0.12);
+  border-top: 1px solid var(--rail-hairline);
 }
 
 .marketplace-app .marketplace-rail .rail-account {
@@ -621,9 +651,9 @@ html[data-rail-dragging] {
   padding: 8px;
   border: 0;
   border-radius: 16px;
-  background: rgb(255 255 255 / 0.1);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.14);
-  color: #fff;
+  background: var(--rail-fill);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  color: var(--rail-ink);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -631,7 +661,7 @@ html[data-rail-dragging] {
 }
 
 .rail-account__card:hover {
-  background: rgb(255 255 255 / 0.15);
+  background: var(--rail-fill-hover);
 }
 
 .rail-account__summary {
@@ -651,7 +681,7 @@ html[data-rail-dragging] {
 
 .rail-account__copy strong {
   overflow: hidden;
-  color: #fff;
+  color: var(--rail-ink);
   font-size: 13.5px;
   font-weight: 650;
   text-overflow: ellipsis;
@@ -668,7 +698,7 @@ html[data-rail-dragging] {
 .marketplace-app .marketplace-rail .rail-account p {
   margin: 0;
   padding: 0 4px;
-  color: rgb(245 245 247 / 0.62);
+  color: var(--rail-ink-soft);
   font-size: 11.5px;
   line-height: 1.4;
 }
@@ -679,7 +709,7 @@ html[data-rail-dragging] {
   height: 18px;
   flex: none;
   place-items: center;
-  color: rgb(245 245 247 / 0.5);
+  color: var(--rail-ink-faint);
 }
 
 .rail-account__chevron svg {
@@ -729,28 +759,24 @@ html[data-rail-dragging] {
   color: #0e8fa3;
 }
 
-.marketplace-rail .plan-chip,
 .account-chooser .plan-chip {
   background: rgb(255 255 255 / 0.12);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
   color: rgb(245 245 247 / 0.9);
 }
 
-.marketplace-rail .plan-chip--plus,
 .account-chooser .plan-chip--plus {
   background: rgb(10 132 255 / 0.3);
   box-shadow: inset 0 0 0 1px rgb(10 132 255 / 0.55);
   color: #a9d1ff;
 }
 
-.marketplace-rail .plan-chip--premium,
 .account-chooser .plan-chip--premium {
   background: rgb(158 92 250 / 0.32);
   box-shadow: inset 0 0 0 1px rgb(158 92 250 / 0.6);
   color: #dcc6ff;
 }
 
-.marketplace-rail .plan-chip--developer,
 .account-chooser .plan-chip--developer {
   background: rgb(51 199 219 / 0.26);
   box-shadow: inset 0 0 0 1px rgb(51 199 219 / 0.55);
@@ -785,8 +811,8 @@ html[data-rail-dragging] {
 .rail-resizer:hover::after,
 .rail-resizer:focus-visible::after,
 html[data-rail-dragging] .rail-resizer::after {
-  background: rgb(255 255 255 / 0.75);
-  box-shadow: 0 0 10px 1px rgb(80 90 120 / 0.35);
+  background: rgb(18 20 28 / 0.3);
+  box-shadow: 0 0 10px 1px rgb(80 90 120 / 0.2);
 }
 
 html[data-rail-snapping] .marketplace-rail {
@@ -1184,8 +1210,8 @@ html[data-rail-dragging] .marketplace-rail {
 }
 
 .marketplace-app .marketplace-rail .search-field input {
-  background: rgb(255 255 255 / 0.1);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  background: var(--rail-fill);
+  box-shadow: inset 0 0 0 1px var(--rail-hairline), inset 0 1px 0 rgb(255 255 255 / 0.7);
 }
 
 .count-badge,
@@ -1267,10 +1293,10 @@ html[data-rail-dragging] .marketplace-rail {
     overflow: hidden;
     border: 0;
     border-radius: 24px;
-    background-color: rgb(14 14 18 / 0.72);
-    -webkit-backdrop-filter: blur(26px) saturate(1.9) brightness(0.7);
-    backdrop-filter: blur(26px) saturate(1.9) brightness(0.7);
-    box-shadow: var(--glass-shadow), inset 0 1px 0 rgb(255 255 255 / 0.3);
+    background-color: rgb(252 252 255 / 0.94);
+    -webkit-backdrop-filter: blur(26px) saturate(1.8) brightness(1.05);
+    backdrop-filter: blur(26px) saturate(1.8) brightness(1.05);
+    box-shadow: 0 22px 54px rgb(44 54 96 / 0.2), inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 1px rgb(255 255 255 / 0.55);
   }
 
   .marketplace-app .marketplace-rail__navigation.is-open {
@@ -1306,14 +1332,21 @@ html[data-rail-dragging] .marketplace-rail {
 
 @media (prefers-reduced-transparency: reduce) {
   .nav.glass,
-  .marketplace-rail.glass,
-  .account-chooser__panel.glass,
-  .marketplace-app .marketplace-rail__navigation {
+  .account-chooser__panel.glass {
     background-color: #161618;
     background-image: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18), var(--glass-shadow);
+  }
+
+  .marketplace-app .marketplace-rail.glass,
+  .marketplace-app .marketplace-rail__navigation {
+    background-color: #f2f3f8;
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: inset 0 0 0 1px rgb(18 20 28 / 0.16), var(--glass-shadow);
   }
 
   .marketplace-app .marketplace-rail .rail-link--selected,
@@ -1335,22 +1368,27 @@ html[data-rail-dragging] .marketplace-rail {
 }
 
 @media (prefers-contrast: more) {
-  .marketplace-rail.glass,
   .account-chooser__panel.glass {
     background-color: #0b0b0c;
     background-image: none;
     box-shadow: inset 0 0 0 1.5px #fff, var(--glass-shadow);
   }
 
+  .marketplace-app .marketplace-rail.glass {
+    background-color: #fff;
+    background-image: none;
+    box-shadow: inset 0 0 0 1.5px #111214, var(--glass-shadow);
+  }
+
   .marketplace-app .marketplace-rail .rail-link--selected {
-    background: rgb(255 255 255 / 0.3);
-    box-shadow: inset 0 0 0 1.5px #fff;
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px #111214;
   }
 
   .marketplace-app .marketplace-rail .rail-section-label,
   .marketplace-app .marketplace-rail .rail-brand small,
   .rail-account__copy small {
-    color: rgb(245 245 247 / 0.86);
+    color: rgb(18 20 28 / 0.86);
   }
 }
 
@@ -1363,5 +1401,21 @@ html[data-rail-dragging] .marketplace-rail {
   .rail-toggle,
   .rail-reveal {
     transition: none;
+    animation: none;
   }
+}
+
+@media (min-width: 1180px) {
+  :root {
+    --rail-top: var(--nav-inset);
+  }
+
+  html[data-menubar="marketplace"] .nav {
+    left: calc(var(--rail-footprint) + (100% - var(--rail-footprint)) / 2);
+    width: min(1080px, calc(100% - var(--rail-footprint) - var(--gutter) * 2 - 20px));
+  }
+}
+
+.marketplace-app--product .product-page .back-link {
+  top: calc(var(--marketplace-nav-clearance) + 14px);
 }
