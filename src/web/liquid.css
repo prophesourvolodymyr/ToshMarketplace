@@ -606,6 +606,7 @@ html[data-rail-dragging] {
 .marketplace-app .marketplace-rail .rail-account {
   display: grid;
   gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
   padding: 0;
   border: 0;
   background: none;
@@ -1193,6 +1194,10 @@ html[data-rail-dragging] .marketplace-rail {
 .status-pill {
   -webkit-backdrop-filter: blur(10px) saturate(1.5);
   backdrop-filter: blur(10px) saturate(1.5);
+}
+
+.title-with-count .count-badge {
+  margin-left: 0;
 }
 
 .update-row--account {
