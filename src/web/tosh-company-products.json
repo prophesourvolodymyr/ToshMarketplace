@@ -2578,7 +2578,7 @@
       "bridgeDirectory": "SystemBridge",
       "title": "System",
       "tagline": "Battery, CPU, memory, thermal and top-app widgets for your Mac",
-      "description": "Battery rings, strips and details with a live battery activity in the notch, this Mac and Bluetooth device batteries with a live AirPods activity, CPU and memory gauges with recent history, top apps ranked by CPU or memory with sustained-use alerts, memory pressure and thermal state. Each live activity is enabled by adding its owner widget: Battery Ring, Device Batteries, CPU or Memory. Everything is read from local macOS counters; nothing leaves the Mac.",
+      "description": "Battery rings, strips and details with a live battery activity in the notch, this Mac and Bluetooth device batteries with a live AirPods low battery alert, CPU and memory gauges with recent history, top apps ranked by CPU or memory with sustained-use alerts, memory pressure and thermal state. Each live activity is enabled by adding its owner widget: Battery Ring, Device Batteries, CPU or Memory. Everything is read from local macOS counters; nothing leaves the Mac.",
       "icon": "system",
       "category": "productivity",
       "marketplaceCategories": [
@@ -2616,8 +2616,8 @@
         },
         {
           "id": "capability.tosh-company.system.5",
-          "title": "Adding Device Batteries enables a live AirPods activity in the…",
-          "explanation": "Adding Device Batteries enables a live AirPods activity in the notch when AirPods connect or run low",
+          "title": "Adding Device Batteries enables a live AirPods low battery…",
+          "explanation": "Adding Device Batteries enables a live AirPods low battery alert in the notch; the connected card appears on its own",
           "risk": "low",
           "dataClasses": []
         },
@@ -2689,7 +2689,7 @@
             "wide",
             "full"
           ],
-          "style": "smoked glass ring row for this Mac and Bluetooth devices, green accent, red when low. Adding this widget enables the AirPods live activity in the notch."
+          "style": "smoked glass ring row for this Mac and Bluetooth devices, green accent, red when low. Adding this widget enables the AirPods low battery alert in the notch."
         },
         {
           "id": "com.toshcompany.system.cpu",
