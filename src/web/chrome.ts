@@ -58,11 +58,19 @@ export function renderRailLink(link: RailLinkOptions): string {
   return `<li><a class="rail-link${link.selected ? " rail-link--selected" : ""}" href="${escapeHTML(link.href)}"${link.attributes ? ` ${link.attributes}` : ""}${link.selected ? ' aria-current="page"' : ""} data-liquid="bar">${renderTile(link.glyph, link.family)}<span class="rail-link__label">${escapeHTML(link.label)}</span>${badge}</a></li>`;
 }
 
+function planTier(account: TestAccount): "premium" | "plus" | "free" {
+  return account.planRank === 2 ? "premium" : account.planRank === 1 ? "plus" : "free";
+}
+
 export function renderPlanChips(account: TestAccount | undefined): string {
   if (!account) return `<span class="plan-chip plan-chip--public">${escapeHTML(SIGNED_OUT_PLAN_LABEL)}</span>`;
-  const tier = account.planRank === 2 ? "premium" : account.planRank === 1 ? "plus" : "free";
   const developer = account.developer ? `<span class="plan-chip plan-chip--developer">Developer</span>` : "";
-  return `<span class="plan-chip plan-chip--${tier}">${escapeHTML(account.plan)}</span>${developer}`;
+  return `<span class="plan-chip plan-chip--${planTier(account)}">${escapeHTML(account.plan)}</span>${developer}`;
+}
+
+export function renderPlanLine(account: TestAccount): string {
+  const developer = account.developer ? `<span aria-hidden="true"> · </span><span class="plan-text plan-text--developer">Developer</span>` : "";
+  return `<span class="plan-text plan-text--${planTier(account)}">${escapeHTML(account.plan)}</span>${developer}`;
 }
 
 export function renderAccountCard(account: TestAccount | undefined): string {
@@ -70,7 +78,7 @@ export function renderAccountCard(account: TestAccount | undefined): string {
     return `<div class="rail-account rail-account--signed-out"><div class="rail-account__summary">${renderTile("person", "graphite", "rail-tile--avatar")}<span class="rail-account__copy"><strong>Signed out</strong><span class="rail-account__chips">${renderPlanChips(undefined)}</span></span></div><p>Sign in to see your app library and updates.</p><button class="btn btn--small rail-account__signin" type="button" data-action="open-account-chooser" data-liquid="button" aria-haspopup="dialog">Sign in</button></div>`;
   }
   const developer = account.developer ? `, Developer, ${account.developer.publisherName}` : "";
-  return `<div class="rail-account rail-account--signed-in"><button class="rail-account__card" type="button" data-action="open-account-chooser" data-liquid="bar" aria-haspopup="dialog" aria-label="${escapeHTML(`${account.displayName}, ${account.plan}${developer}. Switch test account`)}">${renderTile({ text: account.initials }, "graphite", "rail-tile--avatar")}<span class="rail-account__copy"><strong>${escapeHTML(account.displayName)}</strong><span class="rail-account__chips">${renderPlanChips(account)}</span></span><span class="rail-account__chevron" aria-hidden="true">${renderGlyph("chevron")}</span></button></div>`;
+  return `<div class="rail-account rail-account--signed-in"><button class="rail-account__card" type="button" data-plan="${planTier(account)}" data-action="open-account-chooser" data-liquid="bar" aria-haspopup="dialog" aria-label="${escapeHTML(`${account.displayName}, ${account.plan}${developer}. Switch test account`)}">${renderTile({ text: account.initials }, "graphite", "rail-tile--avatar")}<span class="rail-account__copy"><strong>${escapeHTML(account.displayName)}</strong><span class="rail-account__plan">${renderPlanLine(account)}</span></span><span class="rail-account__chevron" aria-hidden="true">${renderGlyph("chevron")}</span></button></div>`;
 }
 
 export function renderAccountChooser(account: TestAccount | undefined): string {

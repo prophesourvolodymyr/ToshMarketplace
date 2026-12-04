@@ -695,6 +695,42 @@ html[data-rail-dragging] {
   gap: 4px;
 }
 
+.rail-account__plan {
+  display: block;
+  overflow: hidden;
+  color: var(--rail-ink-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plan-text--plus {
+  color: #0a6fe0;
+}
+
+.plan-text--premium {
+  color: #7a3fd6;
+}
+
+.plan-text--developer {
+  color: #0e8fa3;
+}
+
+.rail-account__card .rail-tile--avatar {
+  outline: 2px solid rgb(18 20 28 / 0.16);
+  outline-offset: 2px;
+}
+
+.rail-account__card[data-plan="plus"] .rail-tile--avatar {
+  outline-color: rgb(10 132 255);
+}
+
+.rail-account__card[data-plan="premium"] .rail-tile--avatar {
+  outline-color: rgb(158 92 250);
+}
+
 .marketplace-app .marketplace-rail .rail-account p {
   margin: 0;
   padding: 0 4px;
