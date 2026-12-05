@@ -3796,7 +3796,7 @@
       "bridgeDirectory": "WeatherBridge",
       "title": "Weather",
       "tagline": "Live weather for the notch and your desktop: conditions, forecasts, air quality, sun path and rain alerts",
-      "description": "Weather widgets for the notch and your desktop. Fourteen widgets cover current conditions with a six hour strip, a one-line summary, hourly and seven-day forecasts, minutely rain, wind, pressure, visibility, UV, air quality, a sun path and a list of cities. Pick any place from a worldwide search or use your current location. A morning live activity appears on the first wake or unlock of each day, and weather-change live activities warn about rain, temperature swings, storms and snow, with quiet hours and at most one alert per hour. Weather data by Open-Meteo.com (CC BY 4.0). An optional Open-Meteo API key for commercial use, entered in any widget's settings, switches requests to Open-Meteo's customer endpoints.",
+      "description": "Weather widgets for the notch and your desktop, all in one collection. Fourteen widgets cover current conditions with a six hour strip, short sentences in bright and dim words for the summary, the rain outlook, the temperature, wind and visibility, hourly and seven-day forecasts in glass capsules, minutely rain, pressure, UV, air quality, a sun path and a list of cities. Pick any place from a worldwide search or use your current location. A morning live activity appears on the first wake or unlock of each day, and weather-change live activities warn about rain, temperature swings, storms and snow, with quiet hours and at most one alert per hour. Weather data by Open-Meteo.com (CC BY 4.0). An optional Open-Meteo API key for commercial use, entered in any widget's settings, switches requests to Open-Meteo's customer endpoints.",
       "icon": "weather",
       "category": "weather",
       "marketplaceCategories": [
@@ -3805,63 +3805,77 @@
       "capabilities": [
         {
           "id": "capability.tosh-company.weather.1",
-          "title": "Shows the current temperature, conditions, high and low on a…",
+          "title": "Shows the current temperature, conditions, high and low on…",
           "explanation": "Shows the current temperature, conditions, high and low on a scene that follows day and night",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.2",
-          "title": "Forecasts the next hours, seven days ahead, and two hours of…",
-          "explanation": "Forecasts the next hours, seven days ahead, and two hours of minutely rain with a 24 hour probability chart",
+          "title": "Forecasts the next hours and seven days ahead in tall glass…",
+          "explanation": "Forecasts the next hours and seven days ahead in tall glass capsules, with today lifted",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.3",
-          "title": "Reads wind with direction and gusts, pressure with its trend,…",
-          "explanation": "Reads wind with direction and gusts, pressure with its trend, visibility, UV index and air quality with its pollutants",
+          "title": "Tells the weather in short sentences of bright and dim word…",
+          "explanation": "Tells the weather in short sentences of bright and dim words: the summary, the rain outlook, the temperature, wind and visibility",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.4",
-          "title": "Draws the sun's path from sunrise to sunset with the current…",
-          "explanation": "Draws the sun's path from sunrise to sunset with the current position and a daylight bar",
+          "title": "Reads two hours of minutely rain with a bar for every quart…",
+          "explanation": "Reads two hours of minutely rain with a bar for every quarter hour",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.5",
-          "title": "Searches any city worldwide, or uses the current location, and…",
-          "explanation": "Searches any city worldwide, or uses the current location, and keeps up to three cities in a Cities widget",
+          "title": "Reads wind with direction and gusts, pressure with its tren…",
+          "explanation": "Reads wind with direction and gusts, pressure with its trend, visibility, UV index and air quality with its pollutants",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.6",
-          "title": "Posts a morning live activity on the first wake or unlock of…",
-          "explanation": "Posts a morning live activity on the first wake or unlock of each day on macOS",
-          "risk": "medium",
+          "title": "Draws the sun's path from sunrise to sunset with the curren…",
+          "explanation": "Draws the sun's path from sunrise to sunset with the current position and a daylight bar",
+          "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.7",
-          "title": "Posts weather-change live activities for rain within 30…",
-          "explanation": "Posts weather-change live activities for rain within 30 minutes, temperature swings, storms and snow",
+          "title": "Searches any city worldwide, or uses the current location,…",
+          "explanation": "Searches any city worldwide, or uses the current location, and keeps up to three cities in a Cities widget",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.8",
-          "title": "Respects quiet hours, sends at most one weather alert per hour…",
+          "title": "Posts a morning live activity on the first wake or unlock o…",
+          "explanation": "Posts a morning live activity on the first wake or unlock of each day on macOS",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather.9",
+          "title": "Posts weather-change live activities for rain within 30 min…",
+          "explanation": "Posts weather-change live activities for rain within 30 minutes, temperature swings, storms and snow",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather.10",
+          "title": "Respects quiet hours, sends at most one weather alert per h…",
           "explanation": "Respects quiet hours, sends at most one weather alert per hour and keeps a cooldown per alert kind",
           "risk": "low",
           "dataClasses": []
         },
         {
-          "id": "capability.tosh-company.weather.9",
-          "title": "Uses Open-Meteo forecast, air quality and geocoding data, free…",
+          "id": "capability.tosh-company.weather.11",
+          "title": "Uses Open-Meteo forecast, air quality and geocoding data, f…",
           "explanation": "Uses Open-Meteo forecast, air quality and geocoding data, free without an account, password or key",
           "risk": "low",
           "dataClasses": []
@@ -3888,15 +3902,16 @@
             "large",
             "full"
           ],
-          "style": "dark glass scene with a large temperature and condition; full adds a header row, a divider and six hourly cells"
+          "style": "scene with a large temperature and condition; full adds a header row, a divider and six hourly cells"
         },
         {
           "id": "com.toshcompany.weather.minimal",
           "title": "Temperature",
           "sizes": [
-            "half"
+            "half",
+            "compact"
           ],
-          "style": "glass tile with the condition icon and the temperature"
+          "style": "one sentence of bright and dim words with the temperature, the condition and, at 2x1, the place"
         },
         {
           "id": "com.toshcompany.weather.hourly",
@@ -3905,25 +3920,27 @@
             "compact",
             "wide"
           ],
-          "style": "glass tile with the next hours in a row; wide shows six"
+          "style": "glass capsules, one per hour with the first lifted; 2x1 shows four and 4x1 shows eight"
         },
         {
           "id": "com.toshcompany.weather.daily",
           "title": "7-Day Forecast",
           "sizes": [
             "tall",
+            "extended",
             "full"
           ],
-          "style": "glass tile with five day rows; full shows seven day tiles with today accented"
+          "style": "tall glass capsules with the day, a color icon, the high and the low and today lifted; 3x2 shows five and 4x2 shows seven; 1x2 lists five days with today in a soft capsule"
         },
         {
           "id": "com.toshcompany.weather.precipitation",
           "title": "Precipitation",
           "sizes": [
+            "compact",
             "large",
             "extended"
           ],
-          "style": "glass tile with two hours of rain bars; extended adds a 24 hour probability area"
+          "style": "one sentence about the next two hours of rain with dim bars below, one per quarter hour"
         },
         {
           "id": "com.toshcompany.weather.wind",
@@ -3932,7 +3949,7 @@
             "compact",
             "large"
           ],
-          "style": "glass dial with a direction arrow; large adds a compass ring and the 16 point name"
+          "style": "2x1 is one sentence with a turning arrow, the speed, the compass point and the gusts; 2x2 is a dial with a direction arrow and the 16 point name"
         },
         {
           "id": "com.toshcompany.weather.details",
@@ -3940,7 +3957,7 @@
           "sizes": [
             "large"
           ],
-          "style": "glass grid of six readings: feels like, humidity, dew point, cloud cover, pressure and visibility"
+          "style": "grid of six readings: feels like, humidity, dew point, cloud cover, pressure and visibility"
         },
         {
           "id": "com.toshcompany.weather.uv",
@@ -3949,7 +3966,7 @@
             "half",
             "large"
           ],
-          "style": "glass ring for the UV index in its category color with today's peak"
+          "style": "ring for the UV index in its category color; 2x2 adds a sentence with the level, when it changes and today's peak"
         },
         {
           "id": "com.toshcompany.weather.airquality",
@@ -3958,7 +3975,7 @@
             "compact",
             "large"
           ],
-          "style": "glass ring for the air quality index with four pollutant readings"
+          "style": "ring for the air quality index beside a short sentence; 2x2 adds four pollutant readings"
         },
         {
           "id": "com.toshcompany.weather.pressure",
@@ -3967,7 +3984,7 @@
             "compact",
             "large"
           ],
-          "style": "glass tile with a 24 hour pressure sparkline and trend; large draws a line with the last point highlighted"
+          "style": "24 hour pressure sparkline and trend; 2x2 draws a line with the last point highlighted"
         },
         {
           "id": "com.toshcompany.weather.visibility",
@@ -3975,7 +3992,7 @@
           "sizes": [
             "half"
           ],
-          "style": "glass tile with the visibility distance"
+          "style": "one sentence with the visibility distance"
         },
         {
           "id": "com.toshcompany.weather.sun",
@@ -3983,7 +4000,7 @@
           "sizes": [
             "large"
           ],
-          "style": "dark glass day arc from sunrise to sunset with the sun's position now and a daylight bar"
+          "style": "day arc from sunrise to sunset with the sun's position now and a daylight bar"
         },
         {
           "id": "com.toshcompany.weather.cities",
@@ -3992,7 +4009,7 @@
             "extended",
             "full"
           ],
-          "style": "glass list of up to three saved places with their temperatures; full lays them out in columns"
+          "style": "glass capsule rows for up to three saved places with their temperatures; 4x2 lays them out in glass columns"
         },
         {
           "id": "com.toshcompany.weather.summary",
@@ -4001,7 +4018,7 @@
             "compact",
             "large"
           ],
-          "style": "glass strip with a big condition icon, a one-line headline and advice; large adds a scene with the temperature"
+          "style": "plain sentences of bright and dim words: the sky until it changes and what to bring; 2x2 reads like 17 degrees now in the place, feels like, then the rain outlook with a symbol"
         }
       ],
       "screenshots": [
@@ -4050,171 +4067,6 @@
           "fileCount": 3,
           "binaryName": "WeatherBridge",
           "binaryDigest": "07e0907acde9a1e7f1caabcb52f12f276650a1d3fcd5208b3ed86faf781da66f",
-          "immutable": true
-        }
-      }
-    },
-    {
-      "productID": "tosh.weather-glass",
-      "bridgeDirectory": "WeatherGlassBridge",
-      "title": "Weather Glass",
-      "tagline": "Glass weather cards for the notch, from current conditions to a week ahead",
-      "description": "Nine glass-style weather widgets: current conditions with an hourly strip, an hourly outlook with precipitation chance, a five-day daily outlook with sunrise and sunset, a compact temperature card, a frosted details card, a seven-day week, a sun card, multi-city temperatures, and a rain card for the next two hours. Forecasts come from Open-Meteo, a free service that needs no API key. Set a place by search, enter coordinates, or allow the device location. Weather data by Open-Meteo.com.",
-      "icon": "weather",
-      "category": "weather",
-      "marketplaceCategories": [
-        "play"
-      ],
-      "capabilities": [
-        {
-          "id": "capability.tosh-company.weather-glass.1",
-          "title": "network",
-          "explanation": "network",
-          "risk": "medium",
-          "dataClasses": []
-        },
-        {
-          "id": "capability.tosh-company.weather-glass.2",
-          "title": "location",
-          "explanation": "location",
-          "risk": "low",
-          "dataClasses": []
-        }
-      ],
-      "tags": [
-        "weather",
-        "forecast",
-        "glass",
-        "rain",
-        "sun",
-        "cities",
-        "open-meteo",
-        "play"
-      ],
-      "widgets": [
-        {
-          "id": "com.toshcompany.weather-glass.current",
-          "title": "Glass Current",
-          "sizes": [
-            "large",
-            "full",
-            "grand"
-          ],
-          "style": "dark glass"
-        },
-        {
-          "id": "com.toshcompany.weather-glass.hourly",
-          "title": "Glass Hourly",
-          "sizes": [
-            "wide"
-          ],
-          "style": "dark glass"
-        },
-        {
-          "id": "com.toshcompany.weather-glass.daily",
-          "title": "Glass Daily",
-          "sizes": [
-            "tall"
-          ],
-          "style": "dark glass"
-        },
-        {
-          "id": "com.toshcompany.weather-glass.compact",
-          "title": "Glass Compact",
-          "sizes": [
-            "half",
-            "compact"
-          ],
-          "style": "dark glass"
-        },
-        {
-          "id": "com.toshcompany.weather-glass.details",
-          "title": "Glass Details",
-          "sizes": [
-            "large"
-          ],
-          "style": "frosted light glass"
-        },
-        {
-          "id": "com.toshcompany.weather-glass.week",
-          "title": "Glass Week",
-          "sizes": [
-            "full"
-          ],
-          "style": "dark glass"
-        },
-        {
-          "id": "com.toshcompany.weather-glass.sun",
-          "title": "Glass Sun",
-          "sizes": [
-            "large"
-          ],
-          "style": "dark glass"
-        },
-        {
-          "id": "com.toshcompany.weather-glass.multi-city",
-          "title": "Glass Multi-city",
-          "sizes": [
-            "full"
-          ],
-          "style": "dark glass"
-        },
-        {
-          "id": "com.toshcompany.weather-glass.rain",
-          "title": "Glass Rain",
-          "sizes": [
-            "compact",
-            "large"
-          ],
-          "style": "dark glass"
-        }
-      ],
-      "screenshots": [
-        {
-          "path": "/assets/tosh/tosh.weather-glass/shot-1.png",
-          "source": "com.toshcompany.weather-glass.current-sheet.png",
-          "width": 862,
-          "height": 748,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.weather-glass/shot-2.png",
-          "source": "com.toshcompany.weather-glass.hourly-sheet.png",
-          "width": 912,
-          "height": 356,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.weather-glass/shot-3.png",
-          "source": "com.toshcompany.weather-glass.daily-sheet.png",
-          "width": 752,
-          "height": 504,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.weather-glass/shot-4.png",
-          "source": "com.toshcompany.weather-glass.compact-sheet.png",
-          "width": 752,
-          "height": 356,
-          "contentType": "image/png"
-        }
-      ],
-      "component": {
-        "id": "component.tosh-company.weather-glass",
-        "bridgeID": "tosh.weather-glass"
-      },
-      "release": {
-        "id": "release.tosh-company.weather-glass.1",
-        "version": "1.0.0",
-        "releaseNotes": "Glass weather cards for the notch, from current conditions to a week ahead",
-        "artifact": {
-          "digest": "24489908f2cf87e374aee1f033a4b0ac10497572a641e8e409521b44212ba7a4",
-          "objectKey": "widgets/WeatherGlassBridge/dist/WeatherGlassBridge.notchbridge",
-          "sizeBytes": 2676910,
-          "contentType": "application/vnd.tosh.notchbridge",
-          "fileCount": 3,
-          "binaryName": "WeatherGlassBridge",
-          "binaryDigest": "69376642b9fe4c303defabf1708fbd306d159efa928323de76f9717456bfbd10",
           "immutable": true
         }
       }
