@@ -123,7 +123,7 @@
           "sizes": [
             "grand"
           ],
-          "style": "scientific keypad with a basic and scientific switch, DEG or RAD badge, a history popover and pin in the header, trig, logs, roots, memory and constants"
+          "style": "scientific keypad with a basic and scientific switch, history, pin and copy icons, a DEG or RAD badge, a large result, trig, logs, roots, memory and constants"
         }
       ],
       "screenshots": [
@@ -165,13 +165,13 @@
         "version": "1.0.0",
         "releaseNotes": "A calculator for the notch and your desktop, with history and a scientific keypad",
         "artifact": {
-          "digest": "28fd25ee445d6342492b54a0af6de41f2df678898f065c04945869ece52245b3",
+          "digest": "6ee819ad178892513462d016f0fe0d8b5017b183ed9860d8e01faa80eb7684e7",
           "objectKey": "widgets/CalculatorBridge/dist/CalculatorBridge.notchbridge",
-          "sizeBytes": 2262439,
+          "sizeBytes": 2590367,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "CalculatorBridge",
-          "binaryDigest": "132f0a35ba8d75f33bd1a3b815fd5d43369752b3c764feeed33131516e84141b",
+          "binaryDigest": "d8ee29e40f7233ddb1b33cb71ad1e9e44a05f0e410e49341cca44c13c1863d68",
           "immutable": true
         }
       }
@@ -181,7 +181,7 @@
       "bridgeDirectory": "CalendarBridge",
       "title": "Calendar",
       "tagline": "Your next event, your day and your month, in the notch",
-      "description": "Calendar widgets for NotchinTosh: a big date, a date counter, the next event with a countdown, a day agenda and timeline, week and month grids, and a day popover with an Add Event form. Events come from the calendars already on your Mac through EventKit. The next event can take over the notch with a live countdown shortly before it starts.",
+      "description": "Calendar widgets for NotchinTosh: a big date, a date counter, the next event with a countdown, a day agenda and timeline, week and month grids, an agenda beside a month, and a day popover with an Add Event form. Events come from the calendars already on your Mac through EventKit. The next event can take over the notch with a live countdown shortly before it starts.",
       "icon": "calendar",
       "category": "productivity",
       "marketplaceCategories": [
@@ -336,7 +336,16 @@
             "large",
             "grand"
           ],
-          "style": "month grid with week numbers, today ring and selected day"
+          "style": "month name in accent caps with navigation, dimmed weekends and a filled today circle"
+        },
+        {
+          "id": "com.toshcompany.calendar.agenda-month",
+          "title": "Agenda Month",
+          "sizes": [
+            "extended",
+            "full"
+          ],
+          "style": "day agenda rows beside a month grid, with an add button and an expand button in the header"
         },
         {
           "id": "com.toshcompany.calendar.date-counter",
@@ -387,13 +396,13 @@
         "version": "1.0.0",
         "releaseNotes": "Your next event, your day and your month, in the notch",
         "artifact": {
-          "digest": "380d4a9ca1bbdf470de6914e0e8f0da8acba4a8009964d69bdf9f323e910cbaa",
+          "digest": "1257faa1ffcff3c7dae0880cba9b415b376b1146b9ea24ff2a53b3dc68d8ddf7",
           "objectKey": "widgets/CalendarBridge/dist/CalendarBridge.notchbridge",
-          "sizeBytes": 2413942,
+          "sizeBytes": 2798882,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "CalendarBridge",
-          "binaryDigest": "15fde4b52f80b555805cb53267e067d7553f4c7551b3a251e14d2b6563b7f1c5",
+          "binaryDigest": "748eac402e6d094fb1203ea26ef0e3aa9f287dd8fdce6837689efab516be66db",
           "immutable": true
         }
       }
@@ -802,13 +811,13 @@
         "version": "1.0.0",
         "releaseNotes": "Start, watch and stop your CoffeeTosh sessions from the notch, with a live countdown ring",
         "artifact": {
-          "digest": "5564886dc5565a35151d1e4712864c5a6cb05e746f942a0de9d7922714589d25",
+          "digest": "90475c54a57ed48dd9807d725b58f62fb71abb22b281ee3df024a85e779f5b9e",
           "objectKey": "widgets/CoffeeToshBridge/dist/CoffeeToshBridge.notchbridge",
-          "sizeBytes": 2814242,
+          "sizeBytes": 3138922,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 9,
           "binaryName": "CoffeeToshBridge",
-          "binaryDigest": "e90db213da582cca9d8a578f836229887beb1082a84c43eda285e4dce2ff29b3",
+          "binaryDigest": "5bc89b4ff6474e57b055aa81724d4b92e6010c5e635af2111b833de0e27647be",
           "immutable": true
         }
       }
@@ -817,8 +826,8 @@
       "productID": "tosh.command-center",
       "bridgeDirectory": "CommandCenterBridge",
       "title": "Command Center",
-      "tagline": "Control Center tiles for everyday Mac switches",
-      "description": "Quick tiles for Dark Mode, Caffeinate, Mute, Hidden Files, Show Desktop, volume, screenshots and more, a configurable one-tap action, a Favorites strip of four tiles, and a keyboard clean timer that locks the keyboard and blacks out the display with a live countdown in the notch.",
+      "tagline": "Quick tiles, media keys and a keyboard timer for everyday switches",
+      "description": "Quick tiles for Dark Mode, Caffeinate, Mute, Hidden Files, Show Desktop, volume and screenshots, a control panel with media keys, a Favorites strip of four tiles, and a keyboard timer that locks the keyboard and blacks out the display for 5 to 25 minutes.",
       "icon": "command",
       "category": "productivity",
       "marketplaceCategories": [
@@ -827,15 +836,15 @@
       "capabilities": [
         {
           "id": "capability.tosh-company.command-center.1",
-          "title": "Runs Mac actions with system tools, no shell",
-          "explanation": "Runs Mac actions with system tools, no shell",
+          "title": "Runs system actions with built-in tools, no shell",
+          "explanation": "Runs system actions with built-in tools, no shell",
           "risk": "medium",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.command-center.2",
-          "title": "Keeps the Mac awake with Caffeinate while its tile is on",
-          "explanation": "Keeps the Mac awake with Caffeinate while its tile is on",
+          "title": "Keeps the computer awake with Caffeinate while its tile is on",
+          "explanation": "Keeps the computer awake with Caffeinate while its tile is on",
           "risk": "low",
           "dataClasses": []
         },
@@ -866,6 +875,13 @@
           "explanation": "Opens apps and runs Shortcuts you name",
           "risk": "medium",
           "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.command-center.7",
+          "title": "Plays, pauses and skips in the built-in music app while it is…",
+          "explanation": "Plays, pauses and skips in the built-in music app while it is running",
+          "risk": "low",
+          "dataClasses": []
         }
       ],
       "tags": [
@@ -874,6 +890,7 @@
         "shortcuts",
         "keyboard",
         "focus",
+        "media keys",
         "work"
       ],
       "widgets": [
@@ -1060,9 +1077,10 @@
           "id": "com.toshcompany.command-center.clean-keyboard-timer",
           "title": "Keyboard Timer",
           "sizes": [
-            "large"
+            "large",
+            "full"
           ],
-          "style": "glass timer with 5 to 25 minute ruler"
+          "style": "dark timer with a 5 to 25 minute ruler"
         },
         {
           "id": "com.toshcompany.command-center.favorites",
@@ -1071,6 +1089,15 @@
             "wide"
           ],
           "style": "four glass tiles, each one tap, chosen in settings"
+        },
+        {
+          "id": "com.toshcompany.command-center.control-panel",
+          "title": "Control Panel",
+          "sizes": [
+            "full",
+            "grand"
+          ],
+          "style": "black panel with media keys and a grid of glass tiles"
         }
       ],
       "screenshots": [
@@ -1078,7 +1105,7 @@
           "path": "/assets/tosh/tosh.command-center/shot-1.png",
           "source": "live-activities.png",
           "width": 1072,
-          "height": 716,
+          "height": 706,
           "contentType": "image/png"
         },
         {
@@ -1110,15 +1137,15 @@
       "release": {
         "id": "release.tosh-company.command-center.1",
         "version": "1.0.0",
-        "releaseNotes": "Control Center tiles for everyday Mac switches",
+        "releaseNotes": "Quick tiles, media keys and a keyboard timer for everyday switches",
         "artifact": {
-          "digest": "798143ab7dca09f78d8664e07f66d850d80f6f626c713c10c78bbfd02a48e3fd",
+          "digest": "140cb5b6f0cd0124ec0d39a96136966307976c6a3095ef289fcc682a9c62849b",
           "objectKey": "widgets/CommandCenterBridge/dist/CommandCenterBridge.notchbridge",
-          "sizeBytes": 2247499,
+          "sizeBytes": 2619498,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "CommandCenterBridge",
-          "binaryDigest": "b2e0f7982a696407c63dd371451e6cc7856e98f00d7b5ca1c8409093dcc97ed9",
+          "binaryDigest": "74674a7d501e1c4ebbe9dbf1e0ac594a091f229957834596afdcb22e6d672a55",
           "immutable": true
         }
       }
@@ -1341,6 +1368,242 @@
       }
     },
     {
+      "productID": "tosh.islamic",
+      "bridgeDirectory": "IslamicBridge",
+      "title": "Islamic",
+      "tagline": "Prayer times, the Qibla, the Hijri date and calligraphy clocks for the notch",
+      "description": "Nine widgets for a Muslim day. Next Prayer shows the coming prayer with its time and a live countdown beside the day's timetable, Prayer Table and Prayer Tile show the six times of the day, and Qibla points to the Kaaba. Hijri Date, Arabic Date and Ramadan show the Islamic calendar, the date in Arabic calligraphy and the days to Ramadan and Eid. Two analog clocks complete the set: one in a twelve-lobed arabesque rosette and one whose dial is filled with a verse of the Quran.",
+      "icon": "islamic",
+      "category": "lifestyle",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.islamic.1",
+          "title": "Calculates the prayer times on the device, with nine…",
+          "explanation": "Calculates the prayer times on the device, with nine calculation methods and a choice of Asr rule",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.islamic.2",
+          "title": "Uses your current location when you allow it, or a latitude…",
+          "explanation": "Uses your current location when you allow it, or a latitude and longitude you enter",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.islamic.3",
+          "title": "Shows the next prayer with a live countdown beside the full…",
+          "explanation": "Shows the next prayer with a live countdown beside the full day, or all six times in a table",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.islamic.4",
+          "title": "Points to the Qibla with a compass dial",
+          "explanation": "Points to the Qibla with a compass dial",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.islamic.5",
+          "title": "Shows the Hijri date from the Umm al-Qura calendar with a day…",
+          "explanation": "Shows the Hijri date from the Umm al-Qura calendar with a day adjustment, and counts the days to Ramadan and Eid",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.islamic.6",
+          "title": "Writes the month, the weekday or the date in Arabic calligraphy",
+          "explanation": "Writes the month, the weekday or the date in Arabic calligraphy",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.islamic.7",
+          "title": "Two analog clocks, one in a twelve-lobed rosette and one…",
+          "explanation": "Two analog clocks, one in a twelve-lobed rosette and one filled with a verse of the Quran",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.islamic.8",
+          "title": "Works offline, with no network calls or accounts",
+          "explanation": "Works offline, with no network calls or accounts",
+          "risk": "medium",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "islamic",
+        "muslim",
+        "prayer times",
+        "salah",
+        "namaz",
+        "fajr",
+        "maghrib",
+        "qibla",
+        "hijri",
+        "ramadan",
+        "eid",
+        "arabic",
+        "calligraphy",
+        "quran",
+        "aya",
+        "arabesque",
+        "clock",
+        "date",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.islamic.next-prayer",
+          "title": "Next Prayer",
+          "sizes": [
+            "compact",
+            "large",
+            "extended",
+            "full"
+          ],
+          "style": "the next prayer in big type with its time and a live countdown, beside the day's six times with the next one bold; the compact card keeps the name, time and countdown"
+        },
+        {
+          "id": "com.toshcompany.islamic.prayer-table",
+          "title": "Prayer Table",
+          "sizes": [
+            "tall",
+            "large",
+            "extended",
+            "grand"
+          ],
+          "style": "all six prayer times as a list with the next one on a lighter row and the countdown in the header; the three column grid for the extended card"
+        },
+        {
+          "id": "com.toshcompany.islamic.prayer-tile",
+          "title": "Prayer Tile",
+          "sizes": [
+            "half",
+            "compact",
+            "wide"
+          ],
+          "style": "the next prayer and its time in a tile, with the countdown on the compact card and a strip of all six times on the wide card"
+        },
+        {
+          "id": "com.toshcompany.islamic.qibla",
+          "title": "Qibla",
+          "sizes": [
+            "half",
+            "compact",
+            "large"
+          ],
+          "style": "a compass dial with a green needle toward the Kaaba, the bearing in degrees and its compass direction"
+        },
+        {
+          "id": "com.toshcompany.islamic.hijri-date",
+          "title": "Hijri Date",
+          "sizes": [
+            "half",
+            "compact",
+            "wide",
+            "large"
+          ],
+          "style": "the Hijri month in tracked capitals over a large faded day numeral, with the Hijri year and the full date on the large card"
+        },
+        {
+          "id": "com.toshcompany.islamic.arabic-date",
+          "title": "Arabic Date",
+          "sizes": [
+            "half",
+            "compact",
+            "wide",
+            "large"
+          ],
+          "style": "the month, the weekday or the date in Arabic calligraphy with the day in Arabic numerals, or a metallic tile with the weekday, day and month"
+        },
+        {
+          "id": "com.toshcompany.islamic.ramadan",
+          "title": "Ramadan",
+          "sizes": [
+            "half",
+            "compact",
+            "large"
+          ],
+          "style": "the day of Ramadan in a large faded numeral under tracked capitals, the days left until it starts, and a greeting for Eid"
+        },
+        {
+          "id": "com.toshcompany.islamic.clock-arabesque",
+          "title": "Arabesque Clock",
+          "sizes": [
+            "half",
+            "large",
+            "grand"
+          ],
+          "style": "an analog clock set in a twelve-lobed rosette with numerals, thick white hands and a red seconds hand"
+        },
+        {
+          "id": "com.toshcompany.islamic.clock-aya",
+          "title": "Aya Clock",
+          "sizes": [
+            "half",
+            "large",
+            "grand"
+          ],
+          "style": "an analog clock whose dial is filled with a verse of the Quran in white calligraphy, with thin white hands and a red seconds hand"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.islamic/shot-1.png",
+          "source": "com.toshcompany.islamic.next-prayer-sheet.png",
+          "width": 1580,
+          "height": 874,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.islamic/shot-2.png",
+          "source": "com.toshcompany.islamic.prayer-table-sheet.png",
+          "width": 1376,
+          "height": 1170,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.islamic/shot-3.png",
+          "source": "com.toshcompany.islamic.prayer-tile-sheet.png",
+          "width": 1580,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.islamic/shot-4.png",
+          "source": "com.toshcompany.islamic.qibla-sheet.png",
+          "width": 1172,
+          "height": 504,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.islamic",
+        "bridgeID": "tosh.islamic"
+      },
+      "release": {
+        "id": "release.tosh-company.islamic.1",
+        "version": "1.0.0",
+        "releaseNotes": "Prayer times, the Qibla, the Hijri date and calligraphy clocks for the notch",
+        "artifact": {
+          "digest": "6b343cddcf7b8141ece52c501db3655859019eac5abd0d00cbb84e71792967e8",
+          "objectKey": "widgets/IslamicBridge/dist/IslamicBridge.notchbridge",
+          "sizeBytes": 2614696,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "IslamicBridge",
+          "binaryDigest": "161ed8f882c9b911f1c905f9b328d726671daaa5aec1e803491a429bc5bb4a08",
+          "immutable": true
+        }
+      }
+    },
+    {
       "productID": "tosh.messages",
       "bridgeDirectory": "MessagesBridge",
       "title": "Messages",
@@ -1440,7 +1703,7 @@
       ],
       "tags": [
         "messages",
-        "imessage",
+        "text",
         "sms",
         "chat",
         "reply",
@@ -1535,7 +1798,7 @@
           "path": "/assets/tosh/tosh.messages/shot-1.png",
           "source": "live-activities.png",
           "width": 1072,
-          "height": 776,
+          "height": 786,
           "contentType": "image/png"
         },
         {
@@ -1569,13 +1832,13 @@
         "version": "1.0.0",
         "releaseNotes": "Recent chats, replies, photos and voice notes from Messages, right on the notch and desktop",
         "artifact": {
-          "digest": "6cded7968a359eb1c14bcb3b6808e98a5ffe7e87aacbefadf683489cdb5deb8b",
+          "digest": "f3fcab35c123ce3c8f8537ee8be4afeff00b62d1d4d1d8eeb29762fae53713da",
           "objectKey": "widgets/MessagesBridge/dist/MessagesBridge.notchbridge",
-          "sizeBytes": 2546439,
+          "sizeBytes": 2862910,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "MessagesBridge",
-          "binaryDigest": "39df276aa0088a4cd5d62ed34f43fd83ab67d64f80ffe78f4a0c3fc5c2c7e68d",
+          "binaryDigest": "bcad78ba160f9e9c789561872faf7a4680d98bbe313ae7791198312a964068ce",
           "immutable": true
         }
       }
@@ -1859,7 +2122,7 @@
             "large",
             "grand"
           ],
-          "style": "bold note title with its folder below and age on the right, ellipsis menu per row, one accent"
+          "style": "search, open and compose buttons above dark rows with a bold title, clock time or Yesterday, and the first line of the note"
         },
         {
           "id": "com.toshcompany.obsidian.daily-note",
@@ -1984,13 +2247,13 @@
         "version": "1.0.0",
         "releaseNotes": "Your Obsidian vault in the notch: notes, tasks and quick capture",
         "artifact": {
-          "digest": "00f5fb5b3f9edaa26df4c4ad111c8fa2bc3541cdd2842c6f4762e63adca08f3c",
+          "digest": "85d6ff4a598c08a4e51557851e7a2051a90dfad7ea8faa6411373a733bdda5e6",
           "objectKey": "widgets/ObsidianBridge/dist/ObsidianBridge.notchbridge",
-          "sizeBytes": 2472990,
+          "sizeBytes": 2810650,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "ObsidianBridge",
-          "binaryDigest": "0dfcbdcb264d8b872d1ce8798857c9496d1a9f5bd1e99c232df28aedda841af8",
+          "binaryDigest": "b1e3a78a2d6faf7f3694b94ebc5cd2c4eaad41f400231065c9dc565b13f6feb0",
           "immutable": true
         }
       }
@@ -2582,8 +2845,8 @@
       "productID": "tosh.stocks",
       "bridgeDirectory": "StocksBridge",
       "title": "Stocks",
-      "tagline": "Live prices, market status, sparklines and sudden-move alerts in the notch",
-      "description": "Glass widgets for live stock, ETF, index, futures and crypto prices: price graphs over several ranges, a ticker strip, a watchlist with sparklines, top movers, day range, weekly bars and compact tiles. Gains show in green and losses in red. Stock, index and futures quotes come from Yahoo Finance's public chart endpoint: unofficial, delayed and informational only, with no availability guarantee. Crypto quotes come from Coinbase public market data, with CoinGecko as a fallback for coins Coinbase does not list (Powered by CoinGecko). No API keys and no logins. No trading and no wallets.",
+      "tagline": "Live prices, pill rows, sparklines and sudden-move alerts in the notch",
+      "description": "Glass widgets for live stock, ETF, index, futures and crypto prices: price graphs over several ranges, a ticker strip, pill rows, a change ring, a watchlist with sparklines, top movers, day range, weekly bars and compact tiles. Gains show in green and losses in red. Stock, index and futures quotes come from Yahoo Finance's public chart endpoint: unofficial, delayed and informational only, with no availability guarantee. Crypto quotes come from Coinbase public market data, with CoinGecko as a fallback for coins Coinbase does not list (Powered by CoinGecko). No API keys and no logins. No trading and no wallets.",
       "icon": "stocks",
       "category": "finance",
       "marketplaceCategories": [
@@ -2627,8 +2890,8 @@
         },
         {
           "id": "capability.tosh-company.stocks.6",
-          "title": "Market status chip in the Price Graph and Ticker Strip: Open,…",
-          "explanation": "Market status chip in the Price Graph and Ticker Strip: Open, Pre-market or Closed with a live countdown, and 24h for crypto",
+          "title": "Pill rows and a change ring that fills toward the alert…",
+          "explanation": "Pill rows and a change ring that fills toward the alert threshold, with a bell when it triggers",
           "risk": "low",
           "dataClasses": []
         }
@@ -2650,7 +2913,7 @@
             "large",
             "full"
           ],
-          "style": "glass card, glowing green or red price line, market status chip"
+          "style": "glass card, green or red area line with a dashed baseline, move beside the price"
         },
         {
           "id": "com.toshcompany.stocks.ticker-strip",
@@ -2658,7 +2921,16 @@
           "sizes": [
             "wide"
           ],
-          "style": "glass strip, green or red move with sparkline, market status chip"
+          "style": "glass strip with the mark, name, price and move, plus search and add buttons"
+        },
+        {
+          "id": "com.toshcompany.stocks.pill-row",
+          "title": "Pill Row",
+          "sizes": [
+            "compact",
+            "wide"
+          ],
+          "style": "glass capsule with the time, symbol and green or red move, plus a search button when wide"
         },
         {
           "id": "com.toshcompany.stocks.mini-pill",
@@ -2674,9 +2946,10 @@
           "title": "Change Ring",
           "sizes": [
             "half",
-            "large"
+            "large",
+            "wide"
           ],
-          "style": "glass ring, green or red fill toward the alert threshold"
+          "style": "glass ring, bell and green or red fill toward the alert threshold"
         },
         {
           "id": "com.toshcompany.stocks.weekly-bars",
@@ -2685,7 +2958,7 @@
             "large",
             "full"
           ],
-          "style": "glass card, seven green or red pill bars"
+          "style": "glass card, fifteen pill bars labelled by weekday, rising days in green"
         },
         {
           "id": "com.toshcompany.stocks.day-range",
@@ -2713,6 +2986,33 @@
             "full"
           ],
           "style": "glass card, gainers in green and losers in red"
+        },
+        {
+          "id": "com.toshcompany.stocks.coin-tiles",
+          "title": "Coin Tiles",
+          "sizes": [
+            "extended",
+            "full"
+          ],
+          "style": "glass tiles with letter marks, price and green or red bars for the day's moves"
+        },
+        {
+          "id": "com.toshcompany.stocks.heat-map",
+          "title": "Heat Map",
+          "sizes": [
+            "extended",
+            "grand"
+          ],
+          "style": "glass treemap, tiles sized by the day's traded value and tinted green or red by the move"
+        },
+        {
+          "id": "com.toshcompany.stocks.investment-chart",
+          "title": "Investment Chart",
+          "sizes": [
+            "large",
+            "extended"
+          ],
+          "style": "glass card, large price beside an area chart with a range tag"
         },
         {
           "id": "com.toshcompany.stocks.compact-stat",
@@ -2747,8 +3047,8 @@
         },
         {
           "path": "/assets/tosh/tosh.stocks/shot-4.png",
-          "source": "com.toshcompany.stocks.mini-pill-sheet.png",
-          "width": 752,
+          "source": "com.toshcompany.stocks.pill-row-sheet.png",
+          "width": 1348,
           "height": 356,
           "contentType": "image/png"
         }
@@ -2760,15 +3060,15 @@
       "release": {
         "id": "release.tosh-company.stocks.1",
         "version": "1.0.0",
-        "releaseNotes": "Live prices, market status, sparklines and sudden-move alerts in the notch",
+        "releaseNotes": "Live prices, pill rows, sparklines and sudden-move alerts in the notch",
         "artifact": {
-          "digest": "bedc426d98a6940555ff8c885c51f16973c9745ec20fa37ff7ef7000145c3324",
+          "digest": "194c76d642c0748269599efebf2ffcb1def93de35eb176e31756a395db46403f",
           "objectKey": "widgets/StocksBridge/dist/StocksBridge.notchbridge",
-          "sizeBytes": 2854595,
+          "sizeBytes": 3280965,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "StocksBridge",
-          "binaryDigest": "818f42e97504f29c8726ba4f91ae96f3e8754ca87e8ecbadc4ba4feac43b0279",
+          "binaryDigest": "9adbe5d39c1551e2a18ae16f9c995505b24a50e103328af11f354414894c35a2",
           "immutable": true
         }
       }
@@ -2778,7 +3078,7 @@
       "bridgeDirectory": "StudioBridge",
       "title": "Studio",
       "tagline": "Mirror your camera and work on images from the notch",
-      "description": "Studio puts a camera mirror and file tools in the notch. Mirror your camera in a live preview, drop an image to remove its background with Vision or rembg, or drop files to convert, compress or resize them with the setting you pick. A transform tray converts images, audio, video and documents, rotates, strips metadata, renames, zips or combines images into a PDF, and an image info widget reads pixel size, file size, type, camera and capture details. Everything runs on your Mac with Apple frameworks and the sips and zip tools that ship with macOS, and optional tools such as ffmpeg, cwebp, pdftoppm, textutil and rembg are used only when they are already installed. No file leaves the machine. Jobs show progress in the notch, and finished files open in their app or reveal in Finder.",
+      "description": "Studio puts a camera mirror and file tools in the notch. Mirror your camera in a live preview, drop an image to remove its background on device or with a local model, or drop files to convert, compress or resize them with the setting you pick. A transform tray converts images, audio, video and documents, rotates, removes metadata, renames, zips or combines images into a PDF, and an image info widget reads pixel size, file size, type, camera and capture details. Everything runs on this computer, and optional converters are used only when they are already installed. No file leaves the machine. Jobs show progress in the notch, and finished files open in their app or reveal in the folder.",
       "icon": "studio",
       "category": "media",
       "marketplaceCategories": [
@@ -2787,15 +3087,15 @@
       "capabilities": [
         {
           "id": "capability.tosh-company.studio.1",
-          "title": "Mirrors the Mac camera in a live preview that starts and stops…",
-          "explanation": "Mirrors the Mac camera in a live preview that starts and stops from the widget",
+          "title": "Mirrors the camera in a live preview that starts and stops…",
+          "explanation": "Mirrors the camera in a live preview that starts and stops from the widget",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.studio.2",
-          "title": "Removes the background from one photo at a time with Vision…",
-          "explanation": "Removes the background from one photo at a time with Vision subject lifting, or with rembg when it is already installed, and downloads no models",
+          "title": "Removes the background from one photo at a time on device, or…",
+          "explanation": "Removes the background from one photo at a time on device, or with a local model when one is installed, and downloads no models",
           "risk": "low",
           "dataClasses": []
         },
@@ -2808,15 +3108,15 @@
         },
         {
           "id": "capability.tosh-company.studio.4",
-          "title": "Rotates, strips metadata, renames, zips and combines images…",
-          "explanation": "Rotates, strips metadata, renames, zips and combines images into a PDF",
+          "title": "Rotates, removes metadata, renames, zips and combines images…",
+          "explanation": "Rotates, removes metadata, renames, zips and combines images into a PDF",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.studio.5",
-          "title": "Converts audio, video, PDF and document files with ffmpeg,…",
-          "explanation": "Converts audio, video, PDF and document files with ffmpeg, cwebp, pdftoppm or textutil when they are installed",
+          "title": "Converts audio, video, PDF and document files with the…",
+          "explanation": "Converts audio, video, PDF and document files with the converters that are already installed",
           "risk": "medium",
           "dataClasses": []
         },
@@ -2853,13 +3153,13 @@
       "widgets": [
         {
           "id": "com.toshcompany.studio.camera-mirror",
-          "title": "Camera Mirror",
+          "title": "Camera",
           "sizes": [
             "half",
             "compact",
             "large"
           ],
-          "style": "host-drawn mirrored live preview with a red Live chip, tap to start or stop, asks for camera access on first start"
+          "style": "host-drawn mirrored live preview with a red Live label, tap to start or stop, asks for camera access on first start"
         },
         {
           "id": "com.toshcompany.studio.remove-background",
@@ -2868,7 +3168,7 @@
             "large",
             "full"
           ],
-          "style": "drop zone with an engine picker (auto, Vision or rembg) that cuts out the subject, saves a PNG next to the original, then copies it or reveals it in Finder"
+          "style": "drop zone with an engine picker (auto, on device or local model) that cuts out the subject, saves a PNG next to the original, then copies it or reveals it in the folder"
         },
         {
           "id": "com.toshcompany.studio.transform",
@@ -2877,7 +3177,7 @@
             "extended",
             "grand"
           ],
-          "style": "tray of dropped or picked files with operation chips, a target and destination picker, one run button, and open or reveal for the result"
+          "style": "tray of dropped or picked files, an operation menu at extended size or operation tiles with a settings panel at grand size, one run button, and open or reveal for the result"
         },
         {
           "id": "com.toshcompany.studio.quick-convert",
@@ -2952,13 +3252,13 @@
         "version": "1.0.0",
         "releaseNotes": "Mirror your camera and work on images from the notch",
         "artifact": {
-          "digest": "090b563caf2f1412329b869686a09d027199f17db2c11770b93526ab56fa363f",
+          "digest": "2fcdf69baa9b70a3ac00f8cd28d1f1075dfdc95260a4d7c08d97c3c2cf493c90",
           "objectKey": "widgets/StudioBridge/dist/StudioBridge.notchbridge",
-          "sizeBytes": 2524422,
+          "sizeBytes": 2878853,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "StudioBridge",
-          "binaryDigest": "1ceb3f481f7a1c7b3d94b9fa394df1e35c42f6f1e9318abb9b3c563227b174bb",
+          "binaryDigest": "0f4d648f84405d94d0824b15342a7d475b39105c60cfe2780ca1c04f3e991020",
           "immutable": true
         }
       }
@@ -2967,8 +3267,8 @@
       "productID": "tosh.system",
       "bridgeDirectory": "SystemBridge",
       "title": "System",
-      "tagline": "Battery, CPU, memory, thermal and top-app widgets for your Mac",
-      "description": "Battery rings, strips and details with a live battery activity in the notch, this Mac and Bluetooth device batteries with a live AirPods low battery alert, CPU and memory gauges with recent history, top apps ranked by CPU or memory with sustained-use alerts, memory pressure and thermal state. Each live activity is enabled by adding its owner widget: Battery Ring, Device Batteries, CPU or Memory. Everything is read from local macOS counters; nothing leaves the Mac.",
+      "tagline": "Battery, CPU, memory, thermal and top-app widgets for your computer",
+      "description": "Battery rings, strips and details with a live battery activity in the notch, this computer and Bluetooth device batteries with a live headphone low battery alert, CPU and memory gauges with recent history, top apps ranked by CPU or memory with sustained-use alerts, memory pressure and thermal state. Each live activity is enabled by adding its owner widget: Battery Ring, Device Batteries, CPU or Memory. Everything is read from local system counters; nothing leaves the computer.",
       "icon": "system",
       "category": "productivity",
       "marketplaceCategories": [
@@ -3006,8 +3306,8 @@
         },
         {
           "id": "capability.tosh-company.system.5",
-          "title": "Adding Device Batteries enables a live AirPods low battery…",
-          "explanation": "Adding Device Batteries enables a live AirPods low battery alert in the notch; the connected card appears on its own",
+          "title": "Adding Device Batteries enables a live headphone low battery…",
+          "explanation": "Adding Device Batteries enables a live headphone low battery alert in the notch; the connected card appears on its own",
           "risk": "low",
           "dataClasses": []
         },
@@ -3079,7 +3379,7 @@
             "wide",
             "full"
           ],
-          "style": "smoked glass ring row for this Mac and Bluetooth devices, green accent, red when low. Adding this widget enables the AirPods low battery alert in the notch."
+          "style": "smoked glass ring row for this computer and Bluetooth devices, green accent, red when low. Adding this widget enables the headphone low battery alert in the notch."
         },
         {
           "id": "com.toshcompany.system.cpu",
@@ -3101,7 +3401,7 @@
         },
         {
           "id": "com.toshcompany.system.cpu-ram",
-          "title": "CPU and Memory",
+          "title": "CPU and RAM",
           "sizes": [
             "extended",
             "full"
@@ -3182,15 +3482,15 @@
       "release": {
         "id": "release.tosh-company.system.1",
         "version": "1.0.0",
-        "releaseNotes": "Battery, CPU, memory, thermal and top-app widgets for your Mac",
+        "releaseNotes": "Battery, CPU, memory, thermal and top-app widgets for your computer",
         "artifact": {
-          "digest": "752abd9b647e728f0c506afb6d0ebcaa564b2a30640061c5af6ebd48795d75e5",
+          "digest": "7cb90c2fc41afcd55a1f5ba0786308dbe30d27c111afc7657c53d2244d84bbc1",
           "objectKey": "widgets/SystemBridge/dist/SystemBridge.notchbridge",
-          "sizeBytes": 2497862,
+          "sizeBytes": 2853563,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "SystemBridge",
-          "binaryDigest": "e7cd9dee17755fc3669f6c7b8275bee2b359e7b0d843992d26ff37648724e72d",
+          "binaryDigest": "859a70d9082b7b4b9320ddc0103d0071ba93e081322abb86c504befca18c5570",
           "immutable": true
         }
       }
@@ -3369,7 +3669,7 @@
       "bridgeDirectory": "TimeClocksBridge",
       "title": "Time Clocks",
       "tagline": "Analog, digital, word, date and world clocks, plus a collection of watches, for the notch",
-      "description": "Eighteen widgets: thirteen clocks and a Watches collection of five. The clocks are classic analog dials in several styles, a minimal dial, a glass dial, big and tick digits, flip tiles, a Words Clock that writes the time as a sentence in big type, a date tile, a World Clock with round dials for your place and up to three more cities, a time strip, a day, week, month or year progress ring, a sunrise clock and a countdown to a date or date and time. The Watches collection adds five Swiss-style dials with a fixed face each: a diver, a chronograph, a dress watch, a sport watch and an octagon watch. Zone 1 follows your location when you allow it, and other zones show named time zones. Time comes from the system clock, time-zone data and, when you allow it, your current location, with no accounts, keys or network calls.",
+      "description": "Twenty-two widgets: seventeen clocks and a Watches collection of five. The clocks are classic analog dials in several styles, a minimal dial, a dial with bold diagonal hatching, a glass dial, a wide dial with a tick ring, big, tick, tall and stacked digits, flip tiles, a Words Clock that writes the time as a sentence in big type, a date tile, a World Clock with round dials for your place and up to three more cities, a time strip, a day, week, month or year progress ring, a sunrise clock and a countdown to a date or date and time. The Watches collection adds five Swiss-style dials with a fixed face each: a diver, a chronograph, a dress watch, a sport watch and an octagon watch. Zone 1 follows your location when you allow it, and other zones show named time zones. Time comes from the system clock, time-zone data and, when you allow it, your current location, with no accounts, keys or network calls.",
       "icon": "time",
       "category": "productivity",
       "marketplaceCategories": [
@@ -3539,6 +3839,17 @@
           "style": "plain ring dial with hands and no numerals"
         },
         {
+          "id": "com.toshcompany.time-clocks.analog-lines",
+          "title": "Analog Lines",
+          "sizes": [
+            "half",
+            "large",
+            "tall",
+            "grand"
+          ],
+          "style": "round dial with bold diagonal hatching, large numerals at three and nine, a time and weekday line on the larger cards, and a red seconds hand"
+        },
+        {
           "id": "com.toshcompany.time-clocks.liquid-glass-clock",
           "title": "Glass Clock",
           "sizes": [
@@ -3565,6 +3876,36 @@
             "extended"
           ],
           "style": "digits inside a tick-marked ring with an optional date"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.digital-tall",
+          "title": "Digital Tall",
+          "sizes": [
+            "large",
+            "extended",
+            "tall"
+          ],
+          "style": "tall condensed digits in a metal gradient with a two-dot colon; the tall card stacks hours over minutes"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.digital-stacked",
+          "title": "Digital Stacked",
+          "sizes": [
+            "half",
+            "large",
+            "tall"
+          ],
+          "style": "hours stacked over minutes in heavy silver digits, with the lower row fading like a reflection"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.clock-wide",
+          "title": "Wide Clock",
+          "sizes": [
+            "wide",
+            "extended",
+            "full"
+          ],
+          "style": "wide rounded dial with a tick ring around the edge, big grey hour and minute numerals and a red seconds hand"
         },
         {
           "id": "com.toshcompany.time-clocks.flip-clock",
@@ -3672,13 +4013,13 @@
         "version": "1.0.0",
         "releaseNotes": "Analog, digital, word, date and world clocks, plus a collection of watches, for the notch",
         "artifact": {
-          "digest": "eb0d30b4da74d4be3531c92ae474695f0422105d508e7582d8cb63bc6d6e551f",
+          "digest": "fdf0458eb7c4cf715919beaccbc49980f202686be78f0b663419020e5d69c916",
           "objectKey": "widgets/TimeClocksBridge/dist/TimeClocksBridge.notchbridge",
-          "sizeBytes": 2675302,
+          "sizeBytes": 2939201,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "TimeClocksBridge",
-          "binaryDigest": "46a380bfabffc049280490c4b8d6253d162c17b822a0c1e2130a1e717ce2038a",
+          "binaryDigest": "93f4081924256f97b5f294c4ce1fae2d29edb878dc8fe2babdc2daddf052ca01",
           "immutable": true
         }
       }
@@ -3980,9 +4321,10 @@
           "id": "com.toshcompany.todo.full",
           "title": "Todo Full",
           "sizes": [
-            "full"
+            "full",
+            "grand"
           ],
-          "style": "all, today and done filters in the header, round checkmarks, plus button to add a task"
+          "style": "all, today, later and done chips with counts, round checkmarks, plus button to add a task; the tallest size adds search and card rows"
         },
         {
           "id": "com.toshcompany.todo.focus",
@@ -4041,13 +4383,13 @@
         "version": "1.0.0",
         "releaseNotes": "Your tasks on the desktop, one tap away in the notch",
         "artifact": {
-          "digest": "192295f079399b634204d697aa6e911bcb363d5657fb31c2fa4b67476702507c",
+          "digest": "34603db1616a5f996612565c4a84a4b7a5e7d3a966a81794744f58407066c09a",
           "objectKey": "widgets/TodoBridge/dist/TodoBridge.notchbridge",
-          "sizeBytes": 2354993,
+          "sizeBytes": 2715588,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "TodoBridge",
-          "binaryDigest": "ca52d1fef5903acdab2e0f59b36e70f2165038d5bb3ce2dcd07f61369eb943c7",
+          "binaryDigest": "5ce3fbe9201c4ad47d49013511f83c39be34452a62169200b99cd200342ba8f6",
           "immutable": true
         }
       }
@@ -4056,8 +4398,8 @@
       "productID": "tosh.transfers",
       "bridgeDirectory": "TransfersBridge",
       "title": "Transfers",
-      "tagline": "Downloads, transfer speed, folder storage and AirDrop in the notch",
-      "description": "Glass widgets for what is arriving on this Mac: a Downloads Now card that follows the download in progress, a Latest Download card, recent downloads, download speed, Downloads folder storage by file type, a one-line summary and AirDrop receive status. Partial files from Chrome, Opera, Firefox and Safari are recognised by their names and sizes. Picture files get a small thumbnail cached on this Mac, and no other file contents are read. AirDrop state comes from the macOS sharingd unified log through the read-only /usr/bin/log stream; send and receive state machines are told apart, so outgoing sends are ignored and only incoming transfers are visible. Icons are SF Symbols. No API keys and no logins.",
+      "tagline": "Downloads, transfer speed, folder storage and nearby transfers in the notch",
+      "description": "Glass widgets for what is arriving on this computer: a Downloads Now card that follows the download in progress, a Latest Download card, recent downloads, download speed, Downloads folder storage by file type, a one-line summary and nearby receive status. Partial browser downloads are recognised by their names and sizes. Picture files get a small thumbnail cached on this computer, and no other file contents are read. Nearby transfer state comes from the system sharing log through a read-only log stream; send and receive state machines are told apart, so outgoing sends are ignored and only incoming transfers are visible. Icons are built-in symbols. No API keys and no logins.",
       "icon": "transfers",
       "category": "productivity",
       "marketplaceCategories": [
@@ -4066,22 +4408,22 @@
       "capabilities": [
         {
           "id": "capability.tosh-company.transfers.1",
-          "title": "Downloads Now live activity with a picture thumbnail or file…",
-          "explanation": "Downloads Now live activity with a picture thumbnail or file glyph, the file name, browser source and speed while a download runs",
+          "title": "Downloads Now live activity with the live speed, file name and…",
+          "explanation": "Downloads Now live activity with the live speed, file name and bytes so far while a download runs, and a check when it finishes",
           "risk": "medium",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.transfers.2",
           "title": "Latest Download card that shows the newest file and reveals it…",
-          "explanation": "Latest Download card that shows the newest file and reveals it in Finder on tap",
+          "explanation": "Latest Download card that shows the newest file and reveals it in the folder on tap",
           "risk": "medium",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.transfers.3",
-          "title": "Recent Downloads list that reveals a file in Finder on tap",
-          "explanation": "Recent Downloads list that reveals a file in Finder on tap",
+          "title": "Recent Downloads list that reveals a file in the folder on tap",
+          "explanation": "Recent Downloads list that reveals a file in the folder on tap",
           "risk": "medium",
           "dataClasses": []
         },
@@ -4108,15 +4450,15 @@
         },
         {
           "id": "capability.tosh-company.transfers.7",
-          "title": "AirDrop Status live activity for incoming requests, transfers…",
-          "explanation": "AirDrop Status live activity for incoming requests, transfers and outcomes",
+          "title": "Nearby Status live activity for incoming requests, transfers…",
+          "explanation": "Nearby Status live activity for incoming requests, transfers and outcomes",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.transfers.8",
-          "title": "AirDrop Recent list of the latest receive outcomes with times",
-          "explanation": "AirDrop Recent list of the latest receive outcomes with times",
+          "title": "Nearby Recent list of the latest receive outcomes with times",
+          "explanation": "Nearby Recent list of the latest receive outcomes with times",
           "risk": "low",
           "dataClasses": []
         },
@@ -4129,8 +4471,8 @@
         },
         {
           "id": "capability.tosh-company.transfers.10",
-          "title": "Optional completion sound (Glass) when a download finishes",
-          "explanation": "Optional completion sound (Glass) when a download finishes",
+          "title": "Optional completion sound when a download finishes",
+          "explanation": "Optional completion sound when a download finishes",
           "risk": "low",
           "dataClasses": []
         }
@@ -4138,7 +4480,7 @@
       "tags": [
         "downloads",
         "transfers",
-        "airdrop",
+        "nearby",
         "files",
         "speed",
         "storage",
@@ -4170,7 +4512,7 @@
           "sizes": [
             "half"
           ],
-          "style": "glass card, newest file with a picture thumbnail or file glyph, tap reveals it in Finder"
+          "style": "glass card, newest file with a picture thumbnail or file glyph, tap reveals it in the folder"
         },
         {
           "id": "com.toshcompany.transfers.download-speed",
@@ -4200,16 +4542,16 @@
         },
         {
           "id": "com.toshcompany.transfers.airdrop-status",
-          "title": "AirDrop Status",
+          "title": "Nearby Status",
           "sizes": [
             "half",
             "compact"
           ],
-          "style": "glass capsule, blue AirDrop glyph and receive state"
+          "style": "glass capsule, blue nearby glyph and receive state"
         },
         {
           "id": "com.toshcompany.transfers.airdrop-recent",
-          "title": "AirDrop Recent",
+          "title": "Nearby Recent",
           "sizes": [
             "large",
             "full"
@@ -4222,7 +4564,7 @@
           "path": "/assets/tosh/tosh.transfers/shot-1.png",
           "source": "live-activities.png",
           "width": 1072,
-          "height": 1632,
+          "height": 1264,
           "contentType": "image/png"
         },
         {
@@ -4254,15 +4596,15 @@
       "release": {
         "id": "release.tosh-company.transfers.1",
         "version": "1.0.0",
-        "releaseNotes": "Downloads, transfer speed, folder storage and AirDrop in the notch",
+        "releaseNotes": "Downloads, transfer speed, folder storage and nearby transfers in the notch",
         "artifact": {
-          "digest": "cd6224dde328690ed14f91cf0537fe40ab0309d7ce229a4c13b0cda8b86e56ff",
+          "digest": "e136ea6bc66e91d71896418e44362976e918f7f4bf82bef7daf67d24b420013d",
           "objectKey": "widgets/TransfersBridge/dist/TransfersBridge.notchbridge",
-          "sizeBytes": 2575213,
+          "sizeBytes": 2908283,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "TransfersBridge",
-          "binaryDigest": "45bf0b3117dbf671d74924573132dee3a68ac81be02ab5a1f4fa9ace42bbf78e",
+          "binaryDigest": "d5922d64aa79141b2e8482909c9ab89c0bd791b256a7fba38f2f6a42249d7827",
           "immutable": true
         }
       }
@@ -4272,7 +4614,7 @@
       "bridgeDirectory": "WeatherBridge",
       "title": "Weather",
       "tagline": "Live weather for the notch and your desktop: conditions, forecasts, air quality, sun path and rain alerts",
-      "description": "Weather widgets for the notch and your desktop, all in one collection. Fourteen widgets cover current conditions with a six hour strip, short sentences in bright and dim words for the summary, the rain outlook, the temperature, wind and visibility, hourly and seven-day forecasts in glass capsules, minutely rain, pressure, UV, air quality, a sun path and a list of cities. Pick any place from a worldwide search or use your current location. A morning live activity appears on the first wake or unlock of each day, and weather-change live activities warn about rain, temperature swings, storms and snow, with quiet hours and at most one alert per hour. Weather data by Open-Meteo.com (CC BY 4.0). An optional Open-Meteo API key for commercial use, entered in any widget's settings, switches requests to Open-Meteo's customer endpoints.",
+      "description": "Weather widgets for the notch and your desktop, all in one collection. Twenty-one widgets cover current conditions with a six hour strip, short sentences in bright and dim words for the summary, the rain outlook, the temperature, wind and visibility, hourly and seven-day forecasts in glass capsules, minutely rain, pressure, UV, air quality, a sun path, daylight progress, a month grid, glowing, frosted and striped temperature cards, a rain glass outlook, a season dial and a list of cities. Pick any place from a worldwide search or use your current location. A morning live activity appears on the first wake or unlock of each day, and weather-change live activities warn about rain, temperature swings, storms and snow, with quiet hours and at most one alert per hour. Weather data by Open-Meteo.com (CC BY 4.0). An optional Open-Meteo API key for commercial use, entered in any widget's settings, switches requests to Open-Meteo's customer endpoints.",
       "icon": "weather",
       "category": "weather",
       "marketplaceCategories": [
@@ -4316,41 +4658,55 @@
         },
         {
           "id": "capability.tosh-company.weather.6",
-          "title": "Draws the sun's path from sunrise to sunset with the current…",
-          "explanation": "Draws the sun's path from sunrise to sunset with the current position and a daylight bar",
+          "title": "Draws the sun's path from sunrise to sunset with its current…",
+          "explanation": "Draws the sun's path from sunrise to sunset with its current position and both times",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.7",
+          "title": "Shows daylight progress, a month grid of daily forecast dots…",
+          "explanation": "Shows daylight progress, a month grid of daily forecast dots and the season on a dial",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather.8",
+          "title": "Draws a glowing temperature card, a frosted card, a rain glass…",
+          "explanation": "Draws a glowing temperature card, a frosted card, a rain glass outlook and striped temperature bands",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.weather.9",
           "title": "Searches any city worldwide, or uses the current location, and…",
           "explanation": "Searches any city worldwide, or uses the current location, and keeps up to three cities in a Cities widget",
           "risk": "low",
           "dataClasses": []
         },
         {
-          "id": "capability.tosh-company.weather.8",
+          "id": "capability.tosh-company.weather.10",
           "title": "Posts a morning live activity on the first wake or unlock of…",
           "explanation": "Posts a morning live activity on the first wake or unlock of each day on macOS",
           "risk": "medium",
           "dataClasses": []
         },
         {
-          "id": "capability.tosh-company.weather.9",
+          "id": "capability.tosh-company.weather.11",
           "title": "Posts weather-change live activities for rain within 30…",
           "explanation": "Posts weather-change live activities for rain within 30 minutes, temperature swings, storms and snow",
           "risk": "low",
           "dataClasses": []
         },
         {
-          "id": "capability.tosh-company.weather.10",
+          "id": "capability.tosh-company.weather.12",
           "title": "Respects quiet hours, sends at most one weather alert per hour…",
           "explanation": "Respects quiet hours, sends at most one weather alert per hour and keeps a cooldown per alert kind",
           "risk": "low",
           "dataClasses": []
         },
         {
-          "id": "capability.tosh-company.weather.11",
+          "id": "capability.tosh-company.weather.13",
           "title": "Uses Open-Meteo forecast, air quality and geocoding data, free…",
           "explanation": "Uses Open-Meteo forecast, air quality and geocoding data, free without an account, password or key",
           "risk": "low",
@@ -4378,7 +4734,7 @@
             "large",
             "full"
           ],
-          "style": "scene with a large temperature and condition; full adds a header row, a divider and six hourly cells"
+          "style": "scene with a large temperature beside its condition icon, the condition and the high and low; full adds a header row, a divider and six hourly cells"
         },
         {
           "id": "com.toshcompany.weather.minimal",
@@ -4425,7 +4781,7 @@
             "compact",
             "large"
           ],
-          "style": "2x1 is one sentence with a turning arrow, the speed, the compass point and the gusts; 2x2 is a dial with a direction arrow and the 16 point name"
+          "style": "2x1 is one sentence with a turning arrow, the speed, the compass point and the gusts; 2x2 is a compass dial with the speed in its centre and a needle on the wind direction"
         },
         {
           "id": "com.toshcompany.weather.details",
@@ -4433,7 +4789,7 @@
           "sizes": [
             "large"
           ],
-          "style": "grid of six readings: feels like, humidity, dew point, cloud cover, pressure and visibility"
+          "style": "card with the temperature and its high and low, then four readings: feels like, humidity, clouds and air quality"
         },
         {
           "id": "com.toshcompany.weather.uv",
@@ -4476,7 +4832,7 @@
           "sizes": [
             "large"
           ],
-          "style": "day arc from sunrise to sunset with the sun's position now and a daylight bar"
+          "style": "sunrise time in large type, a sun arc with the sun's position now and the sunset time"
         },
         {
           "id": "com.toshcompany.weather.cities",
@@ -4495,6 +4851,63 @@
             "large"
           ],
           "style": "plain sentences of bright and dim words: the sky until it changes and what to bring; 2x2 reads like 17 degrees now in the place, feels like, then the rain outlook with a symbol"
+        },
+        {
+          "id": "com.toshcompany.weather.glow",
+          "title": "Glow",
+          "sizes": [
+            "extended",
+            "full"
+          ],
+          "style": "dark card with a large temperature, the condition, high and low, and a glow along the bottom that turns from blue when cold to red when hot"
+        },
+        {
+          "id": "com.toshcompany.weather.daylight",
+          "title": "Daylight",
+          "sizes": [
+            "large"
+          ],
+          "style": "day progress bar with a sun marker between sunrise and sunset, the temperature, humidity and the sunrise time"
+        },
+        {
+          "id": "com.toshcompany.weather.month",
+          "title": "Month",
+          "sizes": [
+            "grand"
+          ],
+          "style": "grid of dots for the month, one per day, colored by that day's condition, with weekday names across the top and today's dot glowing"
+        },
+        {
+          "id": "com.toshcompany.weather.rainglass",
+          "title": "Rain Glass",
+          "sizes": [
+            "extended"
+          ],
+          "style": "rain outlook in one sentence with the temperature top right, wind and humidity, and a row of the next hours"
+        },
+        {
+          "id": "com.toshcompany.weather.frosted",
+          "title": "Frosted",
+          "sizes": [
+            "large"
+          ],
+          "style": "light frosted card with the place, a large temperature in front of a big condition icon, and wind, humidity and rain chance along the bottom"
+        },
+        {
+          "id": "com.toshcompany.weather.stripes",
+          "title": "Stripes",
+          "sizes": [
+            "large"
+          ],
+          "style": "black tile with white and amber streaks across the top, the condition and the temperature in the bottom corner"
+        },
+        {
+          "id": "com.toshcompany.weather.seasonal",
+          "title": "Season Dial",
+          "sizes": [
+            "large"
+          ],
+          "style": "centred season name over a dial of ticks, a needle at the year's progress and the temperature in the centre, glowing warmer as it heats"
         }
       ],
       "screenshots": [
@@ -4536,13 +4949,170 @@
         "version": "1.0.0",
         "releaseNotes": "Live weather for the notch and your desktop: conditions, forecasts, air quality, sun path and rain alerts",
         "artifact": {
-          "digest": "627698ec19466aa7761f2a03dfdeb77be685b1d867639a17f703509a0c88b58b",
+          "digest": "729b960133982fa2051324b863e744f1958d944ca8710c012e79bb781c1b53e3",
           "objectKey": "widgets/WeatherBridge/dist/WeatherBridge.notchbridge",
-          "sizeBytes": 3022032,
+          "sizeBytes": 3406176,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "WeatherBridge",
-          "binaryDigest": "9c32fc58d9fdcb8ffbd6ea657257c50bcf75ed0a3acc7a7bcce803149023e9ed",
+          "binaryDigest": "19a44dc010543e0a9e8af66f0316d9a603b8c8cd868caaf590fcc46bf6155fd3",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.year-progress",
+      "bridgeDirectory": "YearBridge",
+      "title": "Year Progress",
+      "tagline": "The year, the month and the week as a field of dots, with the days left at a glance",
+      "description": "Four progress widgets built from dots. The year grid shows every day of the year as a dot, with the elapsed days lit, today glowing and the rest dim, plus the percent of the year done and the date. The month grid does the same for the days of the current month. Days Left counts down the remaining days of the year in a large numeral with a progress bar. Year Weeks lays out the fifty-two or fifty-three weeks of the year, with the current week lit. Every widget follows the system time zone, updates at midnight and uses no network calls or accounts.",
+      "icon": "year",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.year-progress.1",
+          "title": "Shows every day of the year as a dot, with today glowing",
+          "explanation": "Shows every day of the year as a dot, with today glowing",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.year-progress.2",
+          "title": "Shows the days of the current month as dots, with the days left",
+          "explanation": "Shows the days of the current month as dots, with the days left",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.year-progress.3",
+          "title": "Counts down the days left in the year with a progress bar",
+          "explanation": "Counts down the days left in the year with a progress bar",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.year-progress.4",
+          "title": "Shows the weeks of the year as dots, with the current week lit",
+          "explanation": "Shows the weeks of the year as dots, with the current week lit",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.year-progress.5",
+          "title": "Shows the percent of the year done and the current date",
+          "explanation": "Shows the percent of the year done and the current date",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.year-progress.6",
+          "title": "Uses the system clock and time-zone data, with no network…",
+          "explanation": "Uses the system clock and time-zone data, with no network calls or accounts",
+          "risk": "medium",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "year",
+        "progress",
+        "days left",
+        "calendar",
+        "dots",
+        "month",
+        "week",
+        "countdown",
+        "year progress",
+        "days remaining",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.year.year-dots",
+          "title": "Year Dots",
+          "sizes": [
+            "large",
+            "grand"
+          ],
+          "style": "a dot for each day of the year in a grid, with the elapsed days bright, today glowing and the future days dim, the year and percent on top and the date at the bottom"
+        },
+        {
+          "id": "com.toshcompany.year.month-dots",
+          "title": "Month Dots",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "a dot for each day of the current month, with the elapsed days bright and the future days dim; the large card adds a week grid and the days left"
+        },
+        {
+          "id": "com.toshcompany.year.days-left",
+          "title": "Days Left",
+          "sizes": [
+            "half",
+            "compact",
+            "large"
+          ],
+          "style": "a big numeral with the days left in the year, with a progress bar on the large card"
+        },
+        {
+          "id": "com.toshcompany.year.year-weeks",
+          "title": "Year Weeks",
+          "sizes": [
+            "wide",
+            "large"
+          ],
+          "style": "a dot for each week of the year, with the current week glowing and the week number on top"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.year-progress/shot-1.png",
+          "source": "com.toshcompany.year.year-dots-sheet.png",
+          "width": 1348,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.year-progress/shot-2.png",
+          "source": "com.toshcompany.year.month-dots-sheet.png",
+          "width": 940,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.year-progress/shot-3.png",
+          "source": "com.toshcompany.year.days-left-sheet.png",
+          "width": 1172,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.year-progress/shot-4.png",
+          "source": "com.toshcompany.year.year-weeks-sheet.png",
+          "width": 1348,
+          "height": 504,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.year-progress",
+        "bridgeID": "tosh.year-progress"
+      },
+      "release": {
+        "id": "release.tosh-company.year-progress.1",
+        "version": "1.0.0",
+        "releaseNotes": "The year, the month and the week as a field of dots, with the days left at a glance",
+        "artifact": {
+          "digest": "3f34920f511e0c0678fda32a414cfa089bc3b2872e744f1ce6346d1d0d16e3d5",
+          "objectKey": "widgets/YearBridge/dist/YearBridge.notchbridge",
+          "sizeBytes": 2360733,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "YearBridge",
+          "binaryDigest": "bdf1bd94d70d81d29f5f79511216be13ec28cdf7e4ae3b7c7a967741febc71c0",
           "immutable": true
         }
       }
