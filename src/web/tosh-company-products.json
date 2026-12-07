@@ -165,13 +165,13 @@
         "version": "1.0.0",
         "releaseNotes": "A calculator for the notch and your desktop, with history and a scientific keypad",
         "artifact": {
-          "digest": "afdd47024a588739c9fb7234145447907834079f88445938af5667813e581adc",
+          "digest": "28fd25ee445d6342492b54a0af6de41f2df678898f065c04945869ece52245b3",
           "objectKey": "widgets/CalculatorBridge/dist/CalculatorBridge.notchbridge",
-          "sizeBytes": 2230437,
+          "sizeBytes": 2262439,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "CalculatorBridge",
-          "binaryDigest": "52719441a24cbac07ac23be4ebceb8b36d1a887605350b0b0aaa2d320c11e213",
+          "binaryDigest": "132f0a35ba8d75f33bd1a3b815fd5d43369752b3c764feeed33131516e84141b",
           "immutable": true
         }
       }
@@ -387,13 +387,13 @@
         "version": "1.0.0",
         "releaseNotes": "Your next event, your day and your month, in the notch",
         "artifact": {
-          "digest": "0648a60479dce69899ffffef16927bca95e10d78eb3252db0509a3dbcd356539",
+          "digest": "380d4a9ca1bbdf470de6914e0e8f0da8acba4a8009964d69bdf9f323e910cbaa",
           "objectKey": "widgets/CalendarBridge/dist/CalendarBridge.notchbridge",
-          "sizeBytes": 2392892,
+          "sizeBytes": 2413942,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "CalendarBridge",
-          "binaryDigest": "80941646319448313223743d7fdf12d8520972fa876e42c44c18dc07d3c77299",
+          "binaryDigest": "15fde4b52f80b555805cb53267e067d7553f4c7551b3a251e14d2b6563b7f1c5",
           "immutable": true
         }
       }
@@ -608,13 +608,207 @@
         "version": "1.0.0",
         "releaseNotes": "Claude Code usage, cost and live sessions in the notch",
         "artifact": {
-          "digest": "ed5262e3e801b29f5bed7cb7507e04fefaaca7067b3ac73b2034519fac0caead",
+          "digest": "6dfb22f09fc679131b00982548360e66421a058622cdc517ca28f5f9ab017988",
           "objectKey": "widgets/ClaudeCodeBridge/dist/ClaudeCodeBridge.notchbridge",
-          "sizeBytes": 2473774,
+          "sizeBytes": 2475742,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "ClaudeCodeBridge",
-          "binaryDigest": "e96a0aafb9b2cfc058365ed8c40493bfc5a21f7c51c50b73472fbb21aa36f188",
+          "binaryDigest": "a73f0a8c78fb4ca66953b285275cdd385e431ca42d1db70671135be935d742ae",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.coffeetosh",
+      "bridgeDirectory": "CoffeeToshBridge",
+      "title": "CoffeeTosh",
+      "tagline": "Start, watch and stop your CoffeeTosh sessions from the notch, with a live countdown ring",
+      "description": "Four widgets and a live activity that follow the CoffeeTosh menu bar app on your Mac. Quick Start begins a Keep Awake or Lid Closed session with one tap; Session shows the running one with a progress ring around the CoffeeTosh logo, a live countdown, add 30 minutes and stop; Today adds up how long your Mac stayed awake and in which mode; Mac Status shows the lid, the power source and the battery. While a session runs, a live activity in the notch shows the ring with the logo, the time left and buttons to add time or stop, and a short note appears when a session finishes. The widgets talk to CoffeeTosh over a local Unix socket in your ~/.coffeetosh folder, so every start, stop, added time and expiry done anywhere (the CoffeeTosh window, the menu bar, the command line, a preset) shows up within about a second, and every button here runs through CoffeeTosh's own engine. Nothing leaves your Mac and no account is needed. It needs a CoffeeTosh version that includes the NotchinTosh link (Settings, Share with NotchinTosh, on by default); with an older build or with CoffeeTosh closed the widgets show the last status read from CoffeeTosh's files and offer to open the app, without controls. Lid Closed needs your administrator password the first time, which CoffeeTosh asks for in its own prompt; Keep Awake never does. The Open buttons use the Host services permission. Each widget has a Coffee background switch that turns the soft espresso brown behind it off. Mac temperature is not shown because macOS only gives it to administrators.",
+      "icon": "coffeetosh",
+      "category": "productivity",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.coffeetosh.1",
+          "title": "Starts a Keep Awake or Lid Closed session from 30 minutes up…",
+          "explanation": "Starts a Keep Awake or Lid Closed session from 30 minutes up to 8 hours, or without a limit, with one tap",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.coffeetosh.2",
+          "title": "Shows the running session with a progress ring around the…",
+          "explanation": "Shows the running session with a progress ring around the CoffeeTosh logo, a live countdown and the end time",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.coffeetosh.3",
+          "title": "Adds 30 minutes or stops the session from the widget or the…",
+          "explanation": "Adds 30 minutes or stops the session from the widget or the notch live activity",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.coffeetosh.4",
+          "title": "Shows a live activity in the notch with the ring and logo, the…",
+          "explanation": "Shows a live activity in the notch with the ring and logo, the time left (a live countdown in the last five minutes, an infinity sign without a limit) and add and stop buttons",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.coffeetosh.5",
+          "title": "Shows a short Session finished activity when a session ends by…",
+          "explanation": "Shows a short Session finished activity when a session ends by itself",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.coffeetosh.6",
+          "title": "Follows sessions started or ended anywhere in CoffeeTosh…",
+          "explanation": "Follows sessions started or ended anywhere in CoffeeTosh within about a second, including expiry while the CoffeeTosh window is closed",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.coffeetosh.7",
+          "title": "Adds up today's awake time and session count, split between…",
+          "explanation": "Adds up today's awake time and session count, split between Keep Awake and Lid Closed",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.coffeetosh.8",
+          "title": "Shows the lid state, power source and battery of the Mac",
+          "explanation": "Shows the lid state, power source and battery of the Mac",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.coffeetosh.9",
+          "title": "Says clearly when CoffeeTosh is not installed, not running,…",
+          "explanation": "Says clearly when CoffeeTosh is not installed, not running, needs a restart after an update, has sharing turned off or asks for your password",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.coffeetosh.10",
+          "title": "Lets you switch the espresso brown background off on every…",
+          "explanation": "Lets you switch the espresso brown background off on every widget",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "coffeetosh",
+        "caffeinate",
+        "keep awake",
+        "sleep",
+        "lid",
+        "timer",
+        "session",
+        "battery",
+        "notch",
+        "live activity",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.coffeetosh.quick-start",
+          "title": "Quick Start",
+          "sizes": [
+            "half",
+            "compact",
+            "wide",
+            "large",
+            "extended"
+          ],
+          "style": "espresso brown card with amber length buttons (30 minutes to 8 hours and no limit) and a Keep Awake or Lid Closed switch; turns into the running session view while a session runs"
+        },
+        {
+          "id": "com.toshcompany.coffeetosh.session",
+          "title": "Session",
+          "sizes": [
+            "half",
+            "compact",
+            "wide",
+            "tall",
+            "large",
+            "extended"
+          ],
+          "style": "amber progress ring around the CoffeeTosh logo with a live countdown, the mode, the end time and add 30 minutes and stop buttons; turns ember red in the last five minutes"
+        },
+        {
+          "id": "com.toshcompany.coffeetosh.today",
+          "title": "Today",
+          "sizes": [
+            "half",
+            "compact",
+            "wide",
+            "large"
+          ],
+          "style": "large cream numerals for today's awake time with the session count and a split bar between Keep Awake and Lid Closed"
+        },
+        {
+          "id": "com.toshcompany.coffeetosh.mac-status",
+          "title": "Mac Status",
+          "sizes": [
+            "half",
+            "compact",
+            "large"
+          ],
+          "style": "lid state, power source and a battery bar on espresso brown with amber icons"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.coffeetosh/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 3426,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.coffeetosh/shot-2.png",
+          "source": "com.toshcompany.coffeetosh.quick-start-sheet.png",
+          "width": 1580,
+          "height": 726,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.coffeetosh/shot-3.png",
+          "source": "com.toshcompany.coffeetosh.session-sheet.png",
+          "width": 1812,
+          "height": 874,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.coffeetosh/shot-4.png",
+          "source": "com.toshcompany.coffeetosh.today-sheet.png",
+          "width": 1580,
+          "height": 726,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.coffeetosh",
+        "bridgeID": "tosh.coffeetosh"
+      },
+      "release": {
+        "id": "release.tosh-company.coffeetosh.1",
+        "version": "1.0.0",
+        "releaseNotes": "Start, watch and stop your CoffeeTosh sessions from the notch, with a live countdown ring",
+        "artifact": {
+          "digest": "5564886dc5565a35151d1e4712864c5a6cb05e746f942a0de9d7922714589d25",
+          "objectKey": "widgets/CoffeeToshBridge/dist/CoffeeToshBridge.notchbridge",
+          "sizeBytes": 2814242,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 9,
+          "binaryName": "CoffeeToshBridge",
+          "binaryDigest": "e90db213da582cca9d8a578f836229887beb1082a84c43eda285e4dce2ff29b3",
           "immutable": true
         }
       }
@@ -918,13 +1112,13 @@
         "version": "1.0.0",
         "releaseNotes": "Control Center tiles for everyday Mac switches",
         "artifact": {
-          "digest": "15b25530d1c5d1737960963146fed064ce1183938025cd07a46c7321040d0386",
+          "digest": "798143ab7dca09f78d8664e07f66d850d80f6f626c713c10c78bbfd02a48e3fd",
           "objectKey": "widgets/CommandCenterBridge/dist/CommandCenterBridge.notchbridge",
-          "sizeBytes": 2243013,
+          "sizeBytes": 2247499,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "CommandCenterBridge",
-          "binaryDigest": "2f5be4839305c16f8a3487b18e4626e8047fb9e0bd418f03dec1e45626124794",
+          "binaryDigest": "b2e0f7982a696407c63dd371451e6cc7856e98f00d7b5ca1c8409093dcc97ed9",
           "immutable": true
         }
       }
@@ -1135,13 +1329,13 @@
         "version": "1.0.0",
         "releaseNotes": "Activity rings, steps, heart rate and workouts at a glance.",
         "artifact": {
-          "digest": "a1b19c97f02b6b3aa8d688e6b2db9a8e87afd8fae32d734cf2e3e63fe740a31c",
+          "digest": "99d26876ea554947a4241f692ad58413995f425acb2791b24250230a592f9ef4",
           "objectKey": "widgets/FitnessBridge/dist/FitnessBridge.notchbridge",
-          "sizeBytes": 2503548,
+          "sizeBytes": 2505516,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "FitnessBridge",
-          "binaryDigest": "268e6f477c714a01fca31ca9b5c3c30361694ad3b10d0dfbadc614b6a7918bc2",
+          "binaryDigest": "468361753d2c0aed9a402a5f9102de0d98069a3ee702244e3be8a53c2fe3d00d",
           "immutable": true
         }
       }
@@ -1375,13 +1569,13 @@
         "version": "1.0.0",
         "releaseNotes": "Recent chats, replies, photos and voice notes from Messages, right on the notch and desktop",
         "artifact": {
-          "digest": "d9ab08d78c3c5dc83f0a5c377f090556181cb75569b989f8e215030fc717d0a4",
+          "digest": "6cded7968a359eb1c14bcb3b6808e98a5ffe7e87aacbefadf683489cdb5deb8b",
           "objectKey": "widgets/MessagesBridge/dist/MessagesBridge.notchbridge",
-          "sizeBytes": 2527889,
+          "sizeBytes": 2546439,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "MessagesBridge",
-          "binaryDigest": "ec54f946cb1865b9289d1ab898e70918505150ba98507f91d8ad78be93c843e3",
+          "binaryDigest": "39df276aa0088a4cd5d62ed34f43fd83ab67d64f80ffe78f4a0c3fc5c2c7e68d",
           "immutable": true
         }
       }
@@ -1391,7 +1585,7 @@
       "bridgeDirectory": "MoonBridge",
       "title": "Moon",
       "tagline": "The moon's phase, rise and set, in the notch and on your desktop",
-      "description": "Eight moon widgets: a photographic moon with its phase and the next full and new moon, a lit-fraction dial, a month calendar with a moon on every day, moonrise and moonset with an altitude arc, a week of moons, a small moon, an age ring and the next four phases. Full moons get a Supermoon, Micro moon or Blue Moon label when they qualify. Phases are calculated on this Mac, so they work offline. Moonrise uses a latitude and longitude you set or your location. Phase alerts and an optional moonrise alert appear as live activities in the notch.",
+      "description": "Eight moon widgets built around a photographic moon with a soft terminator and a faint earthshine: the phase with its illumination, age and distance, a tick-scale dial, a month calendar with a moon on every day, moonrise and moonset on an altitude arc, a week of moons, a small moon, an age ring and the next four phases. Full moons get a Supermoon, Micro moon or Blue Moon label when they qualify. Phases are calculated on this Mac, so they work offline. Moonrise uses a latitude and longitude you set or your location. Phase alerts and an optional moonrise alert appear as live activities in the notch.",
       "icon": "moon",
       "category": "science",
       "marketplaceCategories": [
@@ -1401,22 +1595,22 @@
       "capabilities": [
         {
           "id": "capability.tosh-company.moon.1",
-          "title": "Calculates moon phase, illumination, age and the next full and…",
-          "explanation": "Calculates moon phase, illumination, age and the next full and new moon on this Mac, with no network needed",
+          "title": "Calculates moon phase, illumination, age, distance and the…",
+          "explanation": "Calculates moon phase, illumination, age, distance and the next new and full moon on this Mac, with no network needed",
           "risk": "medium",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.moon.2",
           "title": "Shows moonrise and moonset for a set latitude and longitude,…",
-          "explanation": "Shows moonrise and moonset for a set latitude and longitude, or for your location when you allow Location",
+          "explanation": "Shows moonrise and moonset for a set latitude and longitude, or for your location when you allow Location, with the compass direction of each and where the moon is now",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.moon.3",
           "title": "Sends live activities in the notch on full, new and quarter…",
-          "explanation": "Sends live activities in the notch on full, new and quarter moon days, and an optional moonrise alert before the moon rises",
+          "explanation": "Sends live activities in the notch on full, new and quarter moon days, and an optional moonrise alert with a live countdown",
           "risk": "low",
           "dataClasses": []
         },
@@ -1429,8 +1623,8 @@
         },
         {
           "id": "capability.tosh-company.moon.5",
-          "title": "Opens a details popover from the phase widget",
-          "explanation": "Opens a details popover from the phase widget",
+          "title": "Opens a details popover from the phase widget with age,…",
+          "explanation": "Opens a details popover from the phase widget with age, distance, the next phases and the traditional name of the next full moon",
           "risk": "low",
           "dataClasses": []
         },
@@ -1438,6 +1632,13 @@
           "id": "capability.tosh-company.moon.6",
           "title": "Labels full moons as Supermoon, Micro moon or Blue Moon,…",
           "explanation": "Labels full moons as Supermoon, Micro moon or Blue Moon, worked out on this Mac",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.moon.7",
+          "title": "Marks new, quarter and full moon days in the week of moons",
+          "explanation": "Marks new, quarter and full moon days in the week of moons",
           "risk": "low",
           "dataClasses": []
         }
@@ -1461,7 +1662,7 @@
             "large",
             "full"
           ],
-          "style": "photographic moon at full size, illumination, phase name or full-moon label, next full and new moon, details popover"
+          "style": "photographic moon with a soft terminator and earthshine, illumination, phase name or full-moon label, age, distance and the next new and full moon, details popover"
         },
         {
           "id": "com.toshcompany.moon.dial",
@@ -1470,7 +1671,7 @@
             "large",
             "grand"
           ],
-          "style": "dotted dial with a moon marker for the lit fraction, the percentage in the center and a full-moon label when one applies, one accent"
+          "style": "tick-scale dial that fills with the lit fraction, the moon in the centre and the illumination as the headline, one accent tick"
         },
         {
           "id": "com.toshcompany.moon.calendar",
@@ -1478,7 +1679,7 @@
           "sizes": [
             "grand"
           ],
-          "style": "month grid with the phase moon on every day, today highlighted in the accent"
+          "style": "month grid with the phase moon on every day, past days dimmed and today outlined in the accent"
         },
         {
           "id": "com.toshcompany.moon.rise",
@@ -1487,7 +1688,7 @@
             "compact",
             "extended"
           ],
-          "style": "moonrise and moonset times, with the moon on its altitude arc and current altitude"
+          "style": "moonrise and moonset times with compass directions, an altitude arc with a glowing moon at its current position, altitude and time to moonrise"
         },
         {
           "id": "com.toshcompany.moon.week",
@@ -1496,7 +1697,7 @@
             "wide",
             "full"
           ],
-          "style": "seven moons for the next seven days with their illumination"
+          "style": "seven moons with weekday labels and illumination, today emphasised and new, quarter and full moon days marked"
         },
         {
           "id": "com.toshcompany.moon.compact",
@@ -1504,7 +1705,7 @@
           "sizes": [
             "half"
           ],
-          "style": "small moon with its illumination percentage and phase name"
+          "style": "small moon with its illumination percentage and phase shape"
         },
         {
           "id": "com.toshcompany.moon.age",
@@ -1513,7 +1714,7 @@
             "large",
             "tall"
           ],
-          "style": "ring of the 29.5-day lunar cycle with the moon marking today"
+          "style": "thin ring of the 29.5-day cycle with an end-cap marker, the moon in the centre, the day number and the cycle length"
         },
         {
           "id": "com.toshcompany.moon.next",
@@ -1522,7 +1723,7 @@
             "large",
             "extended"
           ],
-          "style": "next four phases in order with their dates and times"
+          "style": "next four phases in order with a moon, name, date, time and days to go"
         }
       ],
       "screenshots": [
@@ -1530,7 +1731,7 @@
           "path": "/assets/tosh/tosh.moon/shot-1.png",
           "source": "live-activities.png",
           "width": 1072,
-          "height": 1240,
+          "height": 1196,
           "contentType": "image/png"
         },
         {
@@ -1564,13 +1765,13 @@
         "version": "1.0.0",
         "releaseNotes": "The moon's phase, rise and set, in the notch and on your desktop",
         "artifact": {
-          "digest": "c157027448e1dd94986f55e6962933dc8bccd4607dde8676fa51d6fb863ca43c",
+          "digest": "15b1481eba7858681f2db56c19a73a946f2f8c49543447998ccca675694316f2",
           "objectKey": "widgets/MoonBridge/dist/MoonBridge.notchbridge",
-          "sizeBytes": 2683459,
+          "sizeBytes": 2798121,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 6,
           "binaryName": "MoonBridge",
-          "binaryDigest": "e7fad68937a3a0413890e8b0c73f2fec49cdddf226c632274fef94ece5c8d628",
+          "binaryDigest": "4b9aeab576f2fe9a76fb7ff02b28e3ee1882c37fe94a91ace28a4b219b0a7eae",
           "immutable": true
         }
       }
@@ -1783,13 +1984,13 @@
         "version": "1.0.0",
         "releaseNotes": "Your Obsidian vault in the notch: notes, tasks and quick capture",
         "artifact": {
-          "digest": "dd2f7a66a06353b75feff6bd27fb7b5ea61a68954903aa6cccd6ea2a438b3a99",
+          "digest": "00f5fb5b3f9edaa26df4c4ad111c8fa2bc3541cdd2842c6f4762e63adca08f3c",
           "objectKey": "widgets/ObsidianBridge/dist/ObsidianBridge.notchbridge",
-          "sizeBytes": 2451896,
+          "sizeBytes": 2472990,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "ObsidianBridge",
-          "binaryDigest": "a3e739e62b22bafded84984fb7a9ba29acb1ddf99438c5ff1f4e96257f656d2a",
+          "binaryDigest": "0dfcbdcb264d8b872d1ce8798857c9496d1a9f5bd1e99c232df28aedda841af8",
           "immutable": true
         }
       }
@@ -1995,13 +2196,13 @@
         "version": "1.0.0",
         "releaseNotes": "Your best photos in the notch: frames, rotations, collages and memories",
         "artifact": {
-          "digest": "ac6436218b37c5d94e97ae6cd8d9f31ac1d7afe6beb32b6aa2df192f09bcb165",
+          "digest": "b932d892fb96ab4756161473c9ef03129be6e15d5da92bcb7e2730d91383f88f",
           "objectKey": "widgets/PhotosBridge/dist/PhotosBridge.notchbridge",
-          "sizeBytes": 2373541,
+          "sizeBytes": 2394549,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "PhotosBridge",
-          "binaryDigest": "10daea8d669de563088d92c69cce1712c166d287c2eaa2eb22b5319ef03c9c5d",
+          "binaryDigest": "2f9232354085461b46d78f9592f97b5a13fd55a613207c2514b0f0e27765d417",
           "immutable": true
         }
       }
@@ -2177,13 +2378,202 @@
         "version": "1.0.0",
         "releaseNotes": "Today's reminders, the next due item and a live due alert on the notch.",
         "artifact": {
-          "digest": "d6c4cfa76e6894f8c9b9c7c30f55671cc70baf98c48848e6dbb01145b254fa30",
+          "digest": "85a59747e21504bbc63c5e050fb42ad1605ec539974ee33ee8f72b61bac5a229",
           "objectKey": "widgets/RemindersBridge/dist/RemindersBridge.notchbridge",
-          "sizeBytes": 2399073,
+          "sizeBytes": 2420031,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "RemindersBridge",
-          "binaryDigest": "7d4108cff9afba7ac4c645dccdbfdb5d79bb3ab390a070369787b0bd8577d334",
+          "binaryDigest": "a27037fa2de85baa1d6a85e0ba977a75512254f6ce5c8319f7664b6dddc36aba",
+          "immutable": true
+        }
+      }
+    },
+    {
+      "productID": "tosh.sports",
+      "bridgeDirectory": "SportsBridge",
+      "title": "Sports",
+      "tagline": "Your teams, live: football, NFL, NBA, MLB and NHL scores in the notch and on your desktop",
+      "description": "Six sports widgets for the teams you follow in football (soccer), the NFL, NBA, MLB and NHL. A live match card shows both crests, the score, the match clock or period, the last goal or score and a progress bar with a marker for every goal or score. A next kickoff tile counts down to the start, the scoreboard lists today's games, a team card shows one team with its next fixture, the fixtures widget lists the next games and a small tile keeps the score. Live activities appear in the notch for a reminder before kickoff, the live match, every goal or score and the final result; the NBA does not send an alert for every basket. Scores, schedules, team search and crests come from ESPN's public site API, which is unofficial and needs no account or key. Without a network the last synced matches stay on screen and refresh when the network returns. This collection is not affiliated with ESPN, any league or any club. Its data layer is ported from Liquid Notch (MIT).",
+      "icon": "sports",
+      "category": "sports",
+      "marketplaceCategories": [
+        "work"
+      ],
+      "capabilities": [
+        {
+          "id": "capability.tosh-company.sports.1",
+          "title": "Follows up to eight teams across football (soccer), the NFL,…",
+          "explanation": "Follows up to eight teams across football (soccer), the NFL, NBA, MLB and NHL, found with a team search",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.sports.2",
+          "title": "Shows the live score, the match clock or period, the last goal…",
+          "explanation": "Shows the live score, the match clock or period, the last goal or score and a progress bar with a marker for every goal or score",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.sports.3",
+          "title": "Counts down to the next kickoff in your clock, set to the…",
+          "explanation": "Counts down to the next kickoff in your clock, set to the system, 12 hour or 24 hour",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.sports.4",
+          "title": "Posts live activities in the notch for a reminder before…",
+          "explanation": "Posts live activities in the notch for a reminder before kickoff (you choose how many minutes), the live match, each goal or score and the final result",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.sports.5",
+          "title": "Skips the per basket alert in the NBA on purpose and lets you…",
+          "explanation": "Skips the per basket alert in the NBA on purpose and lets you turn goal alerts and final score alerts off",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.sports.6",
+          "title": "Lets you switch each sport on or off for the whole collection",
+          "explanation": "Lets you switch each sport on or off for the whole collection",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.sports.7",
+          "title": "Keeps the last synced matches on screen when the network is…",
+          "explanation": "Keeps the last synced matches on screen when the network is gone and refreshes every minute while a followed match needs watching",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.sports.8",
+          "title": "Downloads crests from ESPN's CDN when they are needed and…",
+          "explanation": "Downloads crests from ESPN's CDN when they are needed and caches them on disk; none are bundled",
+          "risk": "low",
+          "dataClasses": []
+        }
+      ],
+      "tags": [
+        "sports",
+        "football",
+        "soccer",
+        "nfl",
+        "nba",
+        "mlb",
+        "nhl",
+        "scores",
+        "live",
+        "teams",
+        "notch",
+        "work"
+      ],
+      "widgets": [
+        {
+          "id": "com.toshcompany.sports.live",
+          "title": "Live Match",
+          "sizes": [
+            "wide",
+            "full"
+          ],
+          "style": "black card with both crests and names, a large score, a red LIVE and the match clock, the last event and a progress bar with a marker for every goal or score"
+        },
+        {
+          "id": "com.toshcompany.sports.next",
+          "title": "Next Kickoff",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "the next match with both crests, the kickoff time in your clock and a live countdown"
+        },
+        {
+          "id": "com.toshcompany.sports.scoreboard",
+          "title": "Scoreboard",
+          "sizes": [
+            "tall",
+            "large",
+            "extended"
+          ],
+          "style": "today's games for your teams with scores or kickoff times, live games first; larger sizes add the competition"
+        },
+        {
+          "id": "com.toshcompany.sports.team",
+          "title": "Team",
+          "sizes": [
+            "tall",
+            "large"
+          ],
+          "style": "one team with its crest, its next opponent, kickoff time and countdown"
+        },
+        {
+          "id": "com.toshcompany.sports.fixtures",
+          "title": "Fixtures",
+          "sizes": [
+            "extended",
+            "full"
+          ],
+          "style": "the next four or five fixtures with kickoff times; the full size adds crests"
+        },
+        {
+          "id": "com.toshcompany.sports.score",
+          "title": "Score",
+          "sizes": [
+            "half"
+          ],
+          "style": "the score of the live, latest or next match in the smallest tile"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/assets/tosh/tosh.sports/shot-1.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 2314,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.sports/shot-2.png",
+          "source": "com.toshcompany.sports.live-sheet.png",
+          "width": 1756,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.sports/shot-3.png",
+          "source": "com.toshcompany.sports.next-sheet.png",
+          "width": 940,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.sports/shot-4.png",
+          "source": "com.toshcompany.sports.scoreboard-sheet.png",
+          "width": 1376,
+          "height": 504,
+          "contentType": "image/png"
+        }
+      ],
+      "component": {
+        "id": "component.tosh-company.sports",
+        "bridgeID": "tosh.sports"
+      },
+      "release": {
+        "id": "release.tosh-company.sports.1",
+        "version": "1.0.0",
+        "releaseNotes": "Your teams, live: football, NFL, NBA, MLB and NHL scores in the notch and on your desktop",
+        "artifact": {
+          "digest": "2434da5d97ad17349ef8c33dbf23c80e7f12b920644c28901256f21c60d8fb33",
+          "objectKey": "widgets/SportsBridge/dist/SportsBridge.notchbridge",
+          "sizeBytes": 2535163,
+          "contentType": "application/vnd.tosh.notchbridge",
+          "fileCount": 3,
+          "binaryName": "SportsBridge",
+          "binaryDigest": "cf77843c0d07c38d0f12e238dc619e4aaa302b05ee47a3cfca7c440496a98852",
           "immutable": true
         }
       }
@@ -2372,13 +2762,13 @@
         "version": "1.0.0",
         "releaseNotes": "Live prices, market status, sparklines and sudden-move alerts in the notch",
         "artifact": {
-          "digest": "ba741f7b26ce2d81c1c4947a19e30c39c7540e511a74e10b385d2b7898038571",
+          "digest": "bedc426d98a6940555ff8c885c51f16973c9745ec20fa37ff7ef7000145c3324",
           "objectKey": "widgets/StocksBridge/dist/StocksBridge.notchbridge",
-          "sizeBytes": 2852643,
+          "sizeBytes": 2854595,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "StocksBridge",
-          "binaryDigest": "8c29ec1a72f7a464443ff97c990d76e20b73213da94ebf1d3e3a630fa293e7e0",
+          "binaryDigest": "818f42e97504f29c8726ba4f91ae96f3e8754ca87e8ecbadc4ba4feac43b0279",
           "immutable": true
         }
       }
@@ -2562,13 +2952,13 @@
         "version": "1.0.0",
         "releaseNotes": "Mirror your camera and work on images from the notch",
         "artifact": {
-          "digest": "905014700eb8ff1d6b3dad2bc7451d747c0d0197b316f183fb3a95bc202e8dcc",
+          "digest": "090b563caf2f1412329b869686a09d027199f17db2c11770b93526ab56fa363f",
           "objectKey": "widgets/StudioBridge/dist/StudioBridge.notchbridge",
-          "sizeBytes": 2522476,
+          "sizeBytes": 2524422,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "StudioBridge",
-          "binaryDigest": "1f1e675e45fbd0a2fe759be67828d91db6033792beeaeb9f8ab5bcd0f14b4a51",
+          "binaryDigest": "1ceb3f481f7a1c7b3d94b9fa394df1e35c42f6f1e9318abb9b3c563227b174bb",
           "immutable": true
         }
       }
@@ -2794,13 +3184,13 @@
         "version": "1.0.0",
         "releaseNotes": "Battery, CPU, memory, thermal and top-app widgets for your Mac",
         "artifact": {
-          "digest": "da07c7cce68efcbdaff9c0162449cab020906d070e37bdfddfd60031d4895912",
+          "digest": "752abd9b647e728f0c506afb6d0ebcaa564b2a30640061c5af6ebd48795d75e5",
           "objectKey": "widgets/SystemBridge/dist/SystemBridge.notchbridge",
-          "sizeBytes": 2497085,
+          "sizeBytes": 2497862,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "SystemBridge",
-          "binaryDigest": "fca4ac34bffdfa87e5f7f7995c07fe8f29b9c42473625af70a8b689fb639661b",
+          "binaryDigest": "e7cd9dee17755fc3669f6c7b8275bee2b359e7b0d843992d26ff37648724e72d",
           "immutable": true
         }
       }
@@ -2810,7 +3200,7 @@
       "bridgeDirectory": "TerminalBridge",
       "title": "Terminal",
       "tagline": "A real shell, one glance away.",
-      "description": "Run commands in a live shell right from the notch. Type into a compact prompt or open the full terminal, send arrows, Tab and Ctrl keys straight into the shell, keep several sessions, fire saved quick commands with one tap, read the last output at a glance, and get a notification when a long command finishes. Uses your own shell on macOS; zsh gets command-boundary markers for exit status and output capture. Nothing leaves your Mac.",
+      "description": "Run commands in a live shell right from the notch. Click the terminal and type with your keyboard, the way you would in any terminal window. Keep several sessions, fire saved quick commands with one tap, read the last output at a glance, and get a notification when a long command finishes. Uses your own shell on your Mac; zsh also reports exit status and output for the command widgets. Nothing leaves your Mac.",
       "icon": "terminal",
       "category": "productivity",
       "marketplaceCategories": [
@@ -2834,8 +3224,8 @@
         },
         {
           "id": "capability.tosh-company.terminal.3",
-          "title": "Keyboard input for arrows, Tab and Ctrl keys",
-          "explanation": "Keyboard input for arrows, Tab and Ctrl keys",
+          "title": "Type with your keyboard",
+          "explanation": "Type with your keyboard",
           "risk": "medium",
           "dataClasses": []
         },
@@ -2878,7 +3268,7 @@
             "full",
             "grand"
           ],
-          "style": "Glass terminal screen with input line and key row"
+          "style": "Dark glass terminal that fills the card, typed into directly"
         },
         {
           "id": "com.toshcompany.terminal.compact",
@@ -2886,7 +3276,7 @@
           "sizes": [
             "wide"
           ],
-          "style": "Latest shell line above a prompt input"
+          "style": "Dark glass terminal with a few rows"
         },
         {
           "id": "com.toshcompany.terminal.commands",
@@ -2963,13 +3353,13 @@
         "version": "1.0.0",
         "releaseNotes": "A real shell, one glance away.",
         "artifact": {
-          "digest": "f7762c809f31cb15c5cedf9c371e9dd40d075913a447fc998bb71e4a7ea96d8f",
+          "digest": "c915ff23a78c26a42c42b7b4cb41f0591adb5ca7273cb41c8e049c8f6d36c62c",
           "objectKey": "widgets/TerminalBridge/dist/TerminalBridge.notchbridge",
-          "sizeBytes": 8055852,
+          "sizeBytes": 2312740,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "TerminalBridge",
-          "binaryDigest": "9ad3ebe8cc494fa125a07e5032462a089ef9f54524ab867c266d24ee6308227d",
+          "binaryDigest": "2abbb98f52bad081c3869b1966a7c27806ba1db6ccee5912b16fe8ef6cfdb382",
           "immutable": true
         }
       }
@@ -2978,8 +3368,8 @@
       "productID": "tosh.time-clocks",
       "bridgeDirectory": "TimeClocksBridge",
       "title": "Time Clocks",
-      "tagline": "Analog, digital, word, date and world clocks for the notch",
-      "description": "Thirteen clock widgets: classic and minimal analog dials, a glass dial, big and tick digits, flip tiles, words, a date tile, dual and multi-zone clocks, a day, week, month or year progress ring, a sunrise clock and a countdown to a date or date and time. Each clock shows your Mac's time or one of up to four named time zones. Time comes from the system clock and time-zone data, with no accounts, keys or network calls.",
+      "tagline": "Analog, digital, word, date and world clocks, plus a collection of watches, for the notch",
+      "description": "Eighteen widgets: thirteen clocks and a Watches collection of five. The clocks are classic analog dials in several styles, a minimal dial, a glass dial, big and tick digits, flip tiles, a Words Clock that writes the time as a sentence in big type, a date tile, a World Clock with round dials for your place and up to three more cities, a time strip, a day, week, month or year progress ring, a sunrise clock and a countdown to a date or date and time. The Watches collection adds five Swiss-style dials with a fixed face each: a diver, a chronograph, a dress watch, a sport watch and an octagon watch. Zone 1 follows your location when you allow it, and other zones show named time zones. Time comes from the system clock, time-zone data and, when you allow it, your current location, with no accounts, keys or network calls.",
       "icon": "time",
       "category": "productivity",
       "marketplaceCategories": [
@@ -2988,34 +3378,55 @@
       "capabilities": [
         {
           "id": "capability.tosh-company.time-clocks.1",
-          "title": "Shows the local time or up to four named time zones",
-          "explanation": "Shows the local time or up to four named time zones",
+          "title": "Shows your place first when you allow location, or up to four…",
+          "explanation": "Shows your place first when you allow location, or up to four named time zones",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.time-clocks.2",
+          "title": "A Watches collection of five Swiss-style dials, each with a…",
+          "explanation": "A Watches collection of five Swiss-style dials, each with a zone code, a seconds hand and a date window",
+          "risk": "low",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.time-clocks.3",
+          "title": "Words Clock writes the time as a sentence in big type, with…",
+          "explanation": "Words Clock writes the time as a sentence in big type, with the part of the day, the city and the date",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.time-clocks.4",
+          "title": "World Clock shows round dials in several styles, each with a…",
+          "explanation": "World Clock shows round dials in several styles, each with a city code, and Chunky numbers in your choice of font and gradient",
+          "risk": "medium",
+          "dataClasses": []
+        },
+        {
+          "id": "capability.tosh-company.time-clocks.5",
           "title": "Uses system time-zone data, with no network calls or accounts",
           "explanation": "Uses system time-zone data, with no network calls or accounts",
           "risk": "medium",
           "dataClasses": []
         },
         {
-          "id": "capability.tosh-company.time-clocks.3",
+          "id": "capability.tosh-company.time-clocks.6",
           "title": "Calculates sunrise and sunset for a place you enter, or for…",
           "explanation": "Calculates sunrise and sunset for a place you enter, or for your current location when you choose it",
           "risk": "low",
           "dataClasses": []
         },
         {
-          "id": "capability.tosh-company.time-clocks.4",
+          "id": "capability.tosh-company.time-clocks.7",
           "title": "Progress rings for the day, week, month and year, with…",
           "explanation": "Progress rings for the day, week, month and year, with DST-aware day length",
           "risk": "low",
           "dataClasses": []
         },
         {
-          "id": "capability.tosh-company.time-clocks.5",
+          "id": "capability.tosh-company.time-clocks.8",
           "title": "Counts the days to a date you choose",
           "explanation": "Counts the days to a date you choose",
           "risk": "low",
@@ -3028,12 +3439,86 @@
         "world clock",
         "time zones",
         "analog clock",
+        "words clock",
         "sunrise",
         "countdown",
         "date",
+        "watch",
+        "watches",
+        "swiss",
+        "dial",
+        "chronograph",
+        "dive watch",
         "work"
       ],
       "widgets": [
+        {
+          "id": "com.toshcompany.time-clocks.watch-diver",
+          "title": "Diver Watch",
+          "sizes": [
+            "half",
+            "large",
+            "tall",
+            "grand"
+          ],
+          "style": "black dive watch dial with a rotating bezel, glowing hour markers, a date window and your zone code; the tall card adds the code and the date"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.words-clock",
+          "title": "Words Clock",
+          "sizes": [
+            "compact",
+            "wide",
+            "large",
+            "full",
+            "grand"
+          ],
+          "style": "the time as a sentence in big medium-weight type, key words bright and glue words dim, with the part of the day, the city of the zone and an optional date line"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.watch-chronograph",
+          "title": "Chronograph Watch",
+          "sizes": [
+            "half",
+            "large",
+            "tall",
+            "grand"
+          ],
+          "style": "black chronograph dial with three sub-dials, a tachymeter bezel and your zone code; the tall card adds the code and the date"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.watch-dress",
+          "title": "Dress Watch",
+          "sizes": [
+            "half",
+            "large",
+            "tall",
+            "grand"
+          ],
+          "style": "gold rectangular dress watch with a cream dial, Roman numerals and blued hands; the tall card adds the code and the date"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.watch-sport",
+          "title": "Sport Watch",
+          "sizes": [
+            "half",
+            "large",
+            "tall",
+            "grand"
+          ],
+          "style": "steel sport watch with a rounded case, a blue ribbed dial, luminous hands and a date window; the tall card adds the code and the date"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.watch-octagon",
+          "title": "Octagon Watch",
+          "sizes": [
+            "half",
+            "large",
+            "tall",
+            "grand"
+          ],
+          "style": "steel watch with an octagonal bezel, visible screws, a waffle dial and a date window; the tall card adds the code and the date"
+        },
         {
           "id": "com.toshcompany.time-clocks.analog-classic",
           "title": "Classic Clock",
@@ -3042,7 +3527,7 @@
             "large",
             "grand"
           ],
-          "style": "dark glass dial with numerals, a seconds hand and an optional date, or a chunky face"
+          "style": "dark dial with numerals, a seconds hand and an optional date, in several styles; the Chunky style has number font, gradient and direction choices"
         },
         {
           "id": "com.toshcompany.time-clocks.analog-minimal",
@@ -3091,15 +3576,6 @@
           "style": "split-flap tiles for hours and minutes"
         },
         {
-          "id": "com.toshcompany.time-clocks.words-clock",
-          "title": "Words Clock",
-          "sizes": [
-            "wide",
-            "full"
-          ],
-          "style": "the time spelled out in words, with zone code and date"
-        },
-        {
           "id": "com.toshcompany.time-clocks.date-tile",
           "title": "Date Tile",
           "sizes": [
@@ -3110,13 +3586,13 @@
         },
         {
           "id": "com.toshcompany.time-clocks.dual-time",
-          "title": "Dual Time",
+          "title": "World Clock",
           "sizes": [
             "large",
             "full",
             "grand"
           ],
-          "style": "two to four zone faces with codes and times"
+          "style": "round dials for your place and up to three more cities, in several styles; the Chunky style has number font, gradient and direction choices"
         },
         {
           "id": "com.toshcompany.time-clocks.time-strip",
@@ -3125,7 +3601,7 @@
             "wide",
             "large"
           ],
-          "style": "a row or column of zones, each with code and time"
+          "style": "a row or a list of zones, each with code and time"
         },
         {
           "id": "com.toshcompany.time-clocks.period-progress",
@@ -3160,30 +3636,30 @@
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.time-clocks/shot-1.png",
-          "source": "com.toshcompany.time-clocks.analog-classic-sheet.png",
-          "width": 1580,
-          "height": 800,
+          "source": "com.toshcompany.time-clocks.watch-diver-sheet.png",
+          "width": 1280,
+          "height": 565,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.time-clocks/shot-2.png",
-          "source": "com.toshcompany.time-clocks.analog-minimal-sheet.png",
-          "width": 752,
-          "height": 504,
+          "source": "com.toshcompany.time-clocks.words-clock-sheet.png",
+          "width": 1024,
+          "height": 671,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.time-clocks/shot-3.png",
-          "source": "com.toshcompany.time-clocks.liquid-glass-clock-sheet.png",
-          "width": 1348,
-          "height": 504,
+          "source": "com.toshcompany.time-clocks.watch-chronograph-sheet.png",
+          "width": 1280,
+          "height": 565,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.time-clocks/shot-4.png",
-          "source": "com.toshcompany.time-clocks.digital-big-sheet.png",
-          "width": 1756,
-          "height": 1170,
+          "source": "com.toshcompany.time-clocks.watch-dress-sheet.png",
+          "width": 1812,
+          "height": 800,
           "contentType": "image/png"
         }
       ],
@@ -3194,15 +3670,15 @@
       "release": {
         "id": "release.tosh-company.time-clocks.1",
         "version": "1.0.0",
-        "releaseNotes": "Analog, digital, word, date and world clocks for the notch",
+        "releaseNotes": "Analog, digital, word, date and world clocks, plus a collection of watches, for the notch",
         "artifact": {
-          "digest": "b07d1f0d485ee5a590dc5bba4389b6ded48ffce2e4a7707a4d7de6fa35138760",
+          "digest": "eb0d30b4da74d4be3531c92ae474695f0422105d508e7582d8cb63bc6d6e551f",
           "objectKey": "widgets/TimeClocksBridge/dist/TimeClocksBridge.notchbridge",
-          "sizeBytes": 2251918,
+          "sizeBytes": 2675302,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "TimeClocksBridge",
-          "binaryDigest": "e59c501e57827dcfde4be041b472be91d7001b031671bc63bb0334204b54e75a",
+          "binaryDigest": "46a380bfabffc049280490c4b8d6253d162c17b822a0c1e2130a1e717ce2038a",
           "immutable": true
         }
       }
@@ -3390,13 +3866,13 @@
         "version": "1.0.0",
         "releaseNotes": "World clocks, sun position and the day and night line for your notch and desktop",
         "artifact": {
-          "digest": "a04e4db137575274379831ee01b8422131a83fc4bb7074b52b2fb5731b231382",
+          "digest": "cdc02725cb701ef9a3e8f01c85621f90925a9e3c9b2039b82e30884b061fe506",
           "objectKey": "widgets/TimeWorldBridge/dist/TimeWorldBridge.notchbridge",
-          "sizeBytes": 2353789,
+          "sizeBytes": 2355769,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "TimeWorldBridge",
-          "binaryDigest": "dedc460c9b1611616b45e874efc74fa43ef5ba0f03197559b5765a51c628a0ba",
+          "binaryDigest": "e54221eb10e37dc66b59d78f2ca710d6ecc5f0fd4f808b537d974c7baa2ef21a",
           "immutable": true
         }
       }
@@ -3565,13 +4041,13 @@
         "version": "1.0.0",
         "releaseNotes": "Your tasks on the desktop, one tap away in the notch",
         "artifact": {
-          "digest": "8e4326a95769fb6052d8d772d30fe9b901b46418fbcfbbb17efecd3e21d45e65",
+          "digest": "192295f079399b634204d697aa6e911bcb363d5657fb31c2fa4b67476702507c",
           "objectKey": "widgets/TodoBridge/dist/TodoBridge.notchbridge",
-          "sizeBytes": 2298210,
+          "sizeBytes": 2354993,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "TodoBridge",
-          "binaryDigest": "3d777227543ba7ed033889e9942fefeb4f8ac60128a8e56a872e8d8dc96795ed",
+          "binaryDigest": "ca52d1fef5903acdab2e0f59b36e70f2165038d5bb3ce2dcd07f61369eb943c7",
           "immutable": true
         }
       }
@@ -3780,13 +4256,13 @@
         "version": "1.0.0",
         "releaseNotes": "Downloads, transfer speed, folder storage and AirDrop in the notch",
         "artifact": {
-          "digest": "30d927c5007a37dad63e692b05139e989830cd9565940bfeb919e1e3528e4026",
+          "digest": "cd6224dde328690ed14f91cf0537fe40ab0309d7ce229a4c13b0cda8b86e56ff",
           "objectKey": "widgets/TransfersBridge/dist/TransfersBridge.notchbridge",
-          "sizeBytes": 2554195,
+          "sizeBytes": 2575213,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "TransfersBridge",
-          "binaryDigest": "7f4b274fe4ff39a39048ca2ca1936f20b21feb8c1809e09319349d8380983c2c",
+          "binaryDigest": "45bf0b3117dbf671d74924573132dee3a68ac81be02ab5a1f4fa9ace42bbf78e",
           "immutable": true
         }
       }
@@ -3805,7 +4281,7 @@
       "capabilities": [
         {
           "id": "capability.tosh-company.weather.1",
-          "title": "Shows the current temperature, conditions, high and low on…",
+          "title": "Shows the current temperature, conditions, high and low on a…",
           "explanation": "Shows the current temperature, conditions, high and low on a scene that follows day and night",
           "risk": "low",
           "dataClasses": []
@@ -3819,63 +4295,63 @@
         },
         {
           "id": "capability.tosh-company.weather.3",
-          "title": "Tells the weather in short sentences of bright and dim word…",
+          "title": "Tells the weather in short sentences of bright and dim words:…",
           "explanation": "Tells the weather in short sentences of bright and dim words: the summary, the rain outlook, the temperature, wind and visibility",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.4",
-          "title": "Reads two hours of minutely rain with a bar for every quart…",
+          "title": "Reads two hours of minutely rain with a bar for every quarter…",
           "explanation": "Reads two hours of minutely rain with a bar for every quarter hour",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.5",
-          "title": "Reads wind with direction and gusts, pressure with its tren…",
+          "title": "Reads wind with direction and gusts, pressure with its trend,…",
           "explanation": "Reads wind with direction and gusts, pressure with its trend, visibility, UV index and air quality with its pollutants",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.6",
-          "title": "Draws the sun's path from sunrise to sunset with the curren…",
+          "title": "Draws the sun's path from sunrise to sunset with the current…",
           "explanation": "Draws the sun's path from sunrise to sunset with the current position and a daylight bar",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.7",
-          "title": "Searches any city worldwide, or uses the current location,…",
+          "title": "Searches any city worldwide, or uses the current location, and…",
           "explanation": "Searches any city worldwide, or uses the current location, and keeps up to three cities in a Cities widget",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.8",
-          "title": "Posts a morning live activity on the first wake or unlock o…",
+          "title": "Posts a morning live activity on the first wake or unlock of…",
           "explanation": "Posts a morning live activity on the first wake or unlock of each day on macOS",
           "risk": "medium",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.9",
-          "title": "Posts weather-change live activities for rain within 30 min…",
+          "title": "Posts weather-change live activities for rain within 30…",
           "explanation": "Posts weather-change live activities for rain within 30 minutes, temperature swings, storms and snow",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.10",
-          "title": "Respects quiet hours, sends at most one weather alert per h…",
+          "title": "Respects quiet hours, sends at most one weather alert per hour…",
           "explanation": "Respects quiet hours, sends at most one weather alert per hour and keeps a cooldown per alert kind",
           "risk": "low",
           "dataClasses": []
         },
         {
           "id": "capability.tosh-company.weather.11",
-          "title": "Uses Open-Meteo forecast, air quality and geocoding data, f…",
+          "title": "Uses Open-Meteo forecast, air quality and geocoding data, free…",
           "explanation": "Uses Open-Meteo forecast, air quality and geocoding data, free without an account, password or key",
           "risk": "low",
           "dataClasses": []
@@ -4032,8 +4508,8 @@
         {
           "path": "/assets/tosh/tosh.weather/shot-2.png",
           "source": "com.toshcompany.weather.current-sheet.png",
-          "width": 1348,
-          "height": 504,
+          "width": 1078,
+          "height": 403,
           "contentType": "image/png"
         },
         {
@@ -4060,13 +4536,13 @@
         "version": "1.0.0",
         "releaseNotes": "Live weather for the notch and your desktop: conditions, forecasts, air quality, sun path and rain alerts",
         "artifact": {
-          "digest": "bb575f3dc01f6faef1cc307c9143a70a59e14ebd3d295ff99809e70c97519d1b",
+          "digest": "627698ec19466aa7761f2a03dfdeb77be685b1d867639a17f703509a0c88b58b",
           "objectKey": "widgets/WeatherBridge/dist/WeatherBridge.notchbridge",
-          "sizeBytes": 2908132,
+          "sizeBytes": 3022032,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "WeatherBridge",
-          "binaryDigest": "07e0907acde9a1e7f1caabcb52f12f276650a1d3fcd5208b3ed86faf781da66f",
+          "binaryDigest": "9c32fc58d9fdcb8ffbd6ea657257c50bcf75ed0a3acc7a7bcce803149023e9ed",
           "immutable": true
         }
       }
