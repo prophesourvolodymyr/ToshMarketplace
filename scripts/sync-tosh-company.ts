@@ -260,12 +260,17 @@ async function previewCandidates(directory: string, widgets: readonly Normalized
     return [];
   }
   const byLower = new Map(names.map((name) => [name.toLowerCase(), name]));
-  const ordered: string[] = [];
+  const primary: string[] = [];
+  for (const widget of widgets) {
+    const id = widget.id.toLowerCase();
+    const match = byLower.get(`${id}-sheet.png`) ?? byLower.get(`${id}.png`);
+    if (match && !primary.includes(match)) primary.push(match);
+  }
+  const ordered: string[] = primary.slice(0, 2);
   const live = byLower.get("live-activities.png");
   if (live) ordered.push(live);
-  for (const widget of widgets) {
-    const match = byLower.get(`${widget.id.toLowerCase()}-sheet.png`);
-    if (match && !ordered.includes(match)) ordered.push(match);
+  for (const name of primary.slice(2)) {
+    if (!ordered.includes(name)) ordered.push(name);
   }
   for (const name of [...names].sort((left, right) => left.localeCompare(right))) {
     if (!ordered.includes(name)) ordered.push(name);

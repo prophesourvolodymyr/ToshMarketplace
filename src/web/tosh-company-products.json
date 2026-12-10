@@ -86,28 +86,12 @@
           "style": "four-function keypad with the display above it, one accent on the operators"
         },
         {
-          "id": "com.toshcompany.calculator.compact",
-          "title": "Compact",
+          "id": "com.toshcompany.calculator.scientific",
+          "title": "Scientific",
           "sizes": [
-            "compact"
+            "grand"
           ],
-          "style": "one row of keys under the display for quick sums"
-        },
-        {
-          "id": "com.toshcompany.calculator.display",
-          "title": "Display",
-          "sizes": [
-            "half"
-          ],
-          "style": "latest result or the pinned value, tap to copy the result"
-        },
-        {
-          "id": "com.toshcompany.calculator.history",
-          "title": "History",
-          "sizes": [
-            "tall"
-          ],
-          "style": "recent calculations newest first, tap one to copy its result"
+          "style": "scientific keypad with a basic and scientific switch, history, pin and copy icons, a DEG or RAD badge, a large result, trig, logs, roots, memory and constants"
         },
         {
           "id": "com.toshcompany.calculator.wide",
@@ -118,12 +102,28 @@
           "style": "keypad beside the recent calculations, tap one to reuse it"
         },
         {
-          "id": "com.toshcompany.calculator.scientific",
-          "title": "Scientific",
+          "id": "com.toshcompany.calculator.compact",
+          "title": "Compact",
           "sizes": [
-            "grand"
+            "compact"
           ],
-          "style": "scientific keypad with a basic and scientific switch, history, pin and copy icons, a DEG or RAD badge, a large result, trig, logs, roots, memory and constants"
+          "style": "one row of keys under the display for quick sums"
+        },
+        {
+          "id": "com.toshcompany.calculator.history",
+          "title": "History",
+          "sizes": [
+            "tall"
+          ],
+          "style": "recent calculations newest first, tap one to copy its result"
+        },
+        {
+          "id": "com.toshcompany.calculator.display",
+          "title": "Display",
+          "sizes": [
+            "half"
+          ],
+          "style": "latest result or the pinned value, tap to copy the result"
         }
       ],
       "screenshots": [
@@ -136,23 +136,23 @@
         },
         {
           "path": "/assets/tosh/tosh.calculator/shot-2.png",
-          "source": "com.toshcompany.calculator.compact-sheet.png",
-          "width": 752,
-          "height": 356,
+          "source": "com.toshcompany.calculator.scientific-sheet.png",
+          "width": 912,
+          "height": 800,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.calculator/shot-3.png",
-          "source": "com.toshcompany.calculator.display-sheet.png",
-          "width": 752,
-          "height": 356,
+          "source": "com.toshcompany.calculator.wide-sheet.png",
+          "width": 912,
+          "height": 504,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.calculator/shot-4.png",
-          "source": "com.toshcompany.calculator.history-sheet.png",
+          "source": "com.toshcompany.calculator.compact-sheet.png",
           "width": 752,
-          "height": 504,
+          "height": 356,
           "contentType": "image/png"
         }
       ],
@@ -165,7 +165,7 @@
         "version": "1.0.0",
         "releaseNotes": "A calculator for the notch and your desktop, with history and a scientific keypad",
         "artifact": {
-          "digest": "6ee819ad178892513462d016f0fe0d8b5017b183ed9860d8e01faa80eb7684e7",
+          "digest": "8c3d2fd121b1c5a3862ba1d5b63face2f3834b8d7a8cdb9476b8dd99fc392622",
           "objectKey": "widgets/CalculatorBridge/dist/CalculatorBridge.notchbridge",
           "sizeBytes": 2590367,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -250,49 +250,13 @@
       ],
       "widgets": [
         {
-          "id": "com.toshcompany.calendar.big-date",
-          "title": "Big Date",
-          "sizes": [
-            "half",
-            "large"
-          ],
-          "style": "red accent, oversized day number over weekday and month"
-        },
-        {
-          "id": "com.toshcompany.calendar.month-year",
-          "title": "Month Name",
-          "sizes": [
-            "half",
-            "compact"
-          ],
-          "style": "red accent, month and year with the week number"
-        },
-        {
-          "id": "com.toshcompany.calendar.event-countdown",
-          "title": "Countdown",
-          "sizes": [
-            "half",
-            "large"
-          ],
-          "style": "large countdown digits to the next event"
-        },
-        {
-          "id": "com.toshcompany.calendar.up-next-pill",
-          "title": "Up Next",
-          "sizes": [
-            "half",
-            "compact"
-          ],
-          "style": "compact pill with the next event and its start time"
-        },
-        {
           "id": "com.toshcompany.calendar.next-event",
           "title": "Next Event",
           "sizes": [
             "compact",
             "large"
           ],
-          "style": "next event card, live countdown in the notch before it starts"
+          "style": "next event card washed in the calendar color with a countdown capsule and the place or a Join button, live countdown in the notch before it starts"
         },
         {
           "id": "com.toshcompany.calendar.agenda",
@@ -301,7 +265,43 @@
             "large",
             "grand"
           ],
-          "style": "day agenda rows with calendar color bars and the month beside"
+          "style": "today's events as calendar-tinted cards with color bars, the date and an add button in the header"
+        },
+        {
+          "id": "com.toshcompany.calendar.month-grid",
+          "title": "Month",
+          "sizes": [
+            "large",
+            "grand"
+          ],
+          "style": "month name in accent caps with navigation, dimmed weekends and a filled today circle"
+        },
+        {
+          "id": "com.toshcompany.calendar.agenda-month",
+          "title": "Agenda Month",
+          "sizes": [
+            "extended",
+            "full"
+          ],
+          "style": "day agenda rows beside a month grid, with an add button and an expand button in the header"
+        },
+        {
+          "id": "com.toshcompany.calendar.event-countdown",
+          "title": "Countdown",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "a ring in the event's color with the time left to the next event, its title and start time"
+        },
+        {
+          "id": "com.toshcompany.calendar.big-date",
+          "title": "Big Date",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "red accent, oversized day number over weekday and month"
         },
         {
           "id": "com.toshcompany.calendar.day-timeline",
@@ -330,22 +330,13 @@
           "style": "two weeks of day cells with event previews"
         },
         {
-          "id": "com.toshcompany.calendar.month-grid",
-          "title": "Month",
+          "id": "com.toshcompany.calendar.up-next-pill",
+          "title": "Up Next",
           "sizes": [
-            "large",
-            "grand"
+            "half",
+            "compact"
           ],
-          "style": "month name in accent caps with navigation, dimmed weekends and a filled today circle"
-        },
-        {
-          "id": "com.toshcompany.calendar.agenda-month",
-          "title": "Agenda Month",
-          "sizes": [
-            "extended",
-            "full"
-          ],
-          "style": "day agenda rows beside a month grid, with an add button and an expand button in the header"
+          "style": "compact pill with the next event and its start time"
         },
         {
           "id": "com.toshcompany.calendar.date-counter",
@@ -355,35 +346,44 @@
             "compact"
           ],
           "style": "today's day number as a small tappable counter"
+        },
+        {
+          "id": "com.toshcompany.calendar.month-year",
+          "title": "Month Name",
+          "sizes": [
+            "half",
+            "compact"
+          ],
+          "style": "red accent, month and year with the week number"
         }
       ],
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.calendar/shot-1.png",
+          "source": "com.toshcompany.calendar.next-event-sheet.png",
+          "width": 940,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.calendar/shot-2.png",
+          "source": "com.toshcompany.calendar.agenda-sheet.png",
+          "width": 1348,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.calendar/shot-3.png",
           "source": "live-activities.png",
           "width": 1072,
           "height": 648,
           "contentType": "image/png"
         },
         {
-          "path": "/assets/tosh/tosh.calendar/shot-2.png",
-          "source": "com.toshcompany.calendar.big-date-sheet.png",
-          "width": 752,
-          "height": 504,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.calendar/shot-3.png",
-          "source": "com.toshcompany.calendar.month-year-sheet.png",
-          "width": 752,
-          "height": 356,
-          "contentType": "image/png"
-        },
-        {
           "path": "/assets/tosh/tosh.calendar/shot-4.png",
-          "source": "com.toshcompany.calendar.event-countdown-sheet.png",
-          "width": 752,
-          "height": 504,
+          "source": "com.toshcompany.calendar.month-grid-sheet.png",
+          "width": 1348,
+          "height": 800,
           "contentType": "image/png"
         }
       ],
@@ -396,13 +396,13 @@
         "version": "1.0.0",
         "releaseNotes": "Your next event, your day and your month, in the notch",
         "artifact": {
-          "digest": "1257faa1ffcff3c7dae0880cba9b415b376b1146b9ea24ff2a53b3dc68d8ddf7",
+          "digest": "74d20f5f213bc10955ed6a1390cfaa5d453f6febb5954d2cabb891a61ecafe7f",
           "objectKey": "widgets/CalendarBridge/dist/CalendarBridge.notchbridge",
-          "sizeBytes": 2798882,
+          "sizeBytes": 2846224,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "CalendarBridge",
-          "binaryDigest": "748eac402e6d094fb1203ea26ef0e3aa9f287dd8fdce6837689efab516be66db",
+          "binaryDigest": "0bab723874ff54800ce530e395e2d4ca036e609ccae5e17f605382477f854e0c",
           "immutable": true
         }
       }
@@ -498,14 +498,6 @@
       ],
       "widgets": [
         {
-          "id": "com.toshcompany.claude-code.indicator",
-          "title": "Claude",
-          "sizes": [
-            "half"
-          ],
-          "style": "pulsing accent dot while Claude Code works"
-        },
-        {
           "id": "com.toshcompany.claude-code.usage-ring",
           "title": "5-Hour Usage",
           "sizes": [
@@ -513,14 +505,6 @@
             "large"
           ],
           "style": "accent progress ring with the budget percentage and reset time"
-        },
-        {
-          "id": "com.toshcompany.claude-code.status-strip",
-          "title": "Usage Strip",
-          "sizes": [
-            "wide"
-          ],
-          "style": "accent budget bar with the percentage and reset time"
         },
         {
           "id": "com.toshcompany.claude-code.token-sparkline",
@@ -532,15 +516,6 @@
           "style": "accent sparkline of tokens per hour over the last day"
         },
         {
-          "id": "com.toshcompany.claude-code.cost-today",
-          "title": "Cost Today",
-          "sizes": [
-            "half",
-            "compact"
-          ],
-          "style": "large estimated dollar cost with today's token count"
-        },
-        {
           "id": "com.toshcompany.claude-code.weekly-usage",
           "title": "This Week",
           "sizes": [
@@ -548,16 +523,6 @@
             "large"
           ],
           "style": "seven daily token bars with the weekly total"
-        },
-        {
-          "id": "com.toshcompany.claude-code.session-card",
-          "title": "Session",
-          "sizes": [
-            "large",
-            "extended",
-            "full"
-          ],
-          "style": "most active session with live phase, turn timing and context"
         },
         {
           "id": "com.toshcompany.claude-code.active-sessions",
@@ -570,41 +535,76 @@
           "style": "rows of working and just-finished sessions with a refresh button"
         },
         {
+          "id": "com.toshcompany.claude-code.session-card",
+          "title": "Session",
+          "sizes": [
+            "large",
+            "extended",
+            "full"
+          ],
+          "style": "most active session with live phase, turn timing and context"
+        },
+        {
+          "id": "com.toshcompany.claude-code.status-strip",
+          "title": "Usage Strip",
+          "sizes": [
+            "wide"
+          ],
+          "style": "accent budget bar with the percentage and reset time"
+        },
+        {
+          "id": "com.toshcompany.claude-code.cost-today",
+          "title": "Cost Today",
+          "sizes": [
+            "half",
+            "compact"
+          ],
+          "style": "large estimated dollar cost with today's token count"
+        },
+        {
           "id": "com.toshcompany.claude-code.context-gauge",
           "title": "Context",
           "sizes": [
             "half"
           ],
           "style": "gauge of the latest session's context window fill"
+        },
+        {
+          "id": "com.toshcompany.claude-code.indicator",
+          "title": "Claude",
+          "sizes": [
+            "half"
+          ],
+          "style": "pulsing accent dot while Claude Code works"
         }
       ],
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.claude-code/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 1834,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.claude-code/shot-2.png",
-          "source": "com.toshcompany.claude-code.indicator-sheet.png",
-          "width": 752,
-          "height": 356,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.claude-code/shot-3.png",
           "source": "com.toshcompany.claude-code.usage-ring-sheet.png",
           "width": 752,
           "height": 504,
           "contentType": "image/png"
         },
         {
+          "path": "/assets/tosh/tosh.claude-code/shot-2.png",
+          "source": "com.toshcompany.claude-code.token-sparkline-sheet.png",
+          "width": 940,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.claude-code/shot-3.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 1834,
+          "contentType": "image/png"
+        },
+        {
           "path": "/assets/tosh/tosh.claude-code/shot-4.png",
-          "source": "com.toshcompany.claude-code.status-strip-sheet.png",
-          "width": 912,
-          "height": 356,
+          "source": "com.toshcompany.claude-code.weekly-usage-sheet.png",
+          "width": 940,
+          "height": 504,
           "contentType": "image/png"
         }
       ],
@@ -617,7 +617,7 @@
         "version": "1.0.0",
         "releaseNotes": "Claude Code usage, cost and live sessions in the notch",
         "artifact": {
-          "digest": "6dfb22f09fc679131b00982548360e66421a058622cdc517ca28f5f9ab017988",
+          "digest": "cf0fc67cc05d89604dcd8059552ffee52967933fa5f3e6cb7daf975992fcdbce",
           "objectKey": "widgets/ClaudeCodeBridge/dist/ClaudeCodeBridge.notchbridge",
           "sizeBytes": 2475742,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -726,18 +726,6 @@
       ],
       "widgets": [
         {
-          "id": "com.toshcompany.coffeetosh.quick-start",
-          "title": "Quick Start",
-          "sizes": [
-            "half",
-            "compact",
-            "wide",
-            "large",
-            "extended"
-          ],
-          "style": "espresso brown card with amber length buttons (30 minutes to 8 hours and no limit) and a Keep Awake or Lid Closed switch; turns into the running session view while a session runs"
-        },
-        {
           "id": "com.toshcompany.coffeetosh.session",
           "title": "Session",
           "sizes": [
@@ -749,6 +737,18 @@
             "extended"
           ],
           "style": "amber progress ring around the CoffeeTosh logo with a live countdown, the mode, the end time and add 30 minutes and stop buttons; turns ember red in the last five minutes"
+        },
+        {
+          "id": "com.toshcompany.coffeetosh.quick-start",
+          "title": "Quick Start",
+          "sizes": [
+            "half",
+            "compact",
+            "wide",
+            "large",
+            "extended"
+          ],
+          "style": "espresso brown card with amber length buttons (30 minutes to 8 hours and no limit) and a Keep Awake or Lid Closed switch; turns into the running session view while a session runs"
         },
         {
           "id": "com.toshcompany.coffeetosh.today",
@@ -775,9 +775,9 @@
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.coffeetosh/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 3426,
+          "source": "com.toshcompany.coffeetosh.session-sheet.png",
+          "width": 1812,
+          "height": 874,
           "contentType": "image/png"
         },
         {
@@ -789,9 +789,9 @@
         },
         {
           "path": "/assets/tosh/tosh.coffeetosh/shot-3.png",
-          "source": "com.toshcompany.coffeetosh.session-sheet.png",
-          "width": 1812,
-          "height": 874,
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 3426,
           "contentType": "image/png"
         },
         {
@@ -811,7 +811,7 @@
         "version": "1.0.0",
         "releaseNotes": "Start, watch and stop your CoffeeTosh sessions from the notch, with a live countdown ring",
         "artifact": {
-          "digest": "90475c54a57ed48dd9807d725b58f62fb71abb22b281ee3df024a85e779f5b9e",
+          "digest": "a0b6e35e5ee12e289a86843fa59220761368d2e4d5cffa67ff17a4298240e372",
           "objectKey": "widgets/CoffeeToshBridge/dist/CoffeeToshBridge.notchbridge",
           "sizeBytes": 3138922,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -827,7 +827,7 @@
       "bridgeDirectory": "CommandCenterBridge",
       "title": "Command Center",
       "tagline": "Quick tiles, media keys and a keyboard timer for everyday switches",
-      "description": "Quick tiles for Dark Mode, Caffeinate, Mute, Hidden Files, Show Desktop, volume and screenshots, a control panel with media keys, a Favorites strip of four tiles, and a keyboard timer that locks the keyboard and blacks out the display for 5 to 25 minutes.",
+      "description": "Quick tiles for Dark Mode, Mute, Hidden Files, Show Desktop, volume and screenshots, a control panel with media keys, a Favorites strip of four tiles, and a keyboard timer that locks the keyboard and blacks out the display for 5 to 25 minutes.",
       "icon": "command",
       "category": "productivity",
       "marketplaceCategories": [
@@ -843,41 +843,34 @@
         },
         {
           "id": "capability.tosh-company.command-center.2",
-          "title": "Keeps the computer awake with Caffeinate while its tile is on",
-          "explanation": "Keeps the computer awake with Caffeinate while its tile is on",
-          "risk": "low",
-          "dataClasses": []
-        },
-        {
-          "id": "capability.tosh-company.command-center.3",
           "title": "Shows Focus state on its tile and keeps it in sync",
           "explanation": "Shows Focus state on its tile and keeps it in sync",
           "risk": "low",
           "dataClasses": []
         },
         {
-          "id": "capability.tosh-company.command-center.4",
+          "id": "capability.tosh-company.command-center.3",
           "title": "Locks the keyboard and blacks out the display for 5 to 25…",
           "explanation": "Locks the keyboard and blacks out the display for 5 to 25 minutes",
           "risk": "medium",
           "dataClasses": []
         },
         {
-          "id": "capability.tosh-company.command-center.5",
+          "id": "capability.tosh-company.command-center.4",
           "title": "Shows a live Keyboard Clean activity in the notch",
           "explanation": "Shows a live Keyboard Clean activity in the notch",
           "risk": "medium",
           "dataClasses": []
         },
         {
-          "id": "capability.tosh-company.command-center.6",
+          "id": "capability.tosh-company.command-center.5",
           "title": "Opens apps and runs Shortcuts you name",
           "explanation": "Opens apps and runs Shortcuts you name",
           "risk": "medium",
           "dataClasses": []
         },
         {
-          "id": "capability.tosh-company.command-center.7",
+          "id": "capability.tosh-company.command-center.6",
           "title": "Plays, pauses and skips in the built-in music app while it is…",
           "explanation": "Plays, pauses and skips in the built-in music app while it is running",
           "risk": "low",
@@ -895,6 +888,32 @@
       ],
       "widgets": [
         {
+          "id": "com.toshcompany.command-center.control-panel",
+          "title": "Control Panel",
+          "sizes": [
+            "full",
+            "grand"
+          ],
+          "style": "black panel with media keys and a grid of glass tiles"
+        },
+        {
+          "id": "com.toshcompany.command-center.favorites",
+          "title": "Favorites",
+          "sizes": [
+            "wide"
+          ],
+          "style": "four glass tiles, each one tap, chosen in settings"
+        },
+        {
+          "id": "com.toshcompany.command-center.clean-keyboard-timer",
+          "title": "Keyboard Timer",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "dark timer with a 5 to 25 minute ruler"
+        },
+        {
           "id": "com.toshcompany.command-center.dark-mode",
           "title": "Dark Mode",
           "sizes": [
@@ -904,13 +923,31 @@
           "style": "glass tile, orange accent when on"
         },
         {
-          "id": "com.toshcompany.command-center.caffeinate",
-          "title": "Caffeinate",
+          "id": "com.toshcompany.command-center.lock",
+          "title": "Lock Screen",
           "sizes": [
             "half",
             "tall"
           ],
-          "style": "glass tile, orange accent when on"
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.screenshot",
+          "title": "Screenshot",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.screen-recording",
+          "title": "Record Screen",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
         },
         {
           "id": "com.toshcompany.command-center.mute",
@@ -922,6 +959,33 @@
           "style": "glass tile, orange accent when on"
         },
         {
+          "id": "com.toshcompany.command-center.do-not-disturb",
+          "title": "Focus",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile, orange accent when Focus is on"
+        },
+        {
+          "id": "com.toshcompany.command-center.activity-monitor",
+          "title": "Activity",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.show-desktop",
+          "title": "Show Desktop",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
           "id": "com.toshcompany.command-center.hidden-files",
           "title": "Hidden Files",
           "sizes": [
@@ -929,6 +993,41 @@
             "tall"
           ],
           "style": "glass tile, orange accent when on"
+        },
+        {
+          "id": "com.toshcompany.command-center.sleep-display",
+          "title": "Sleep Display",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.clean-keyboard",
+          "title": "Clean Keyboard",
+          "sizes": [
+            "half"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.volume-up",
+          "title": "Volume Up",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
+        },
+        {
+          "id": "com.toshcompany.command-center.volume-down",
+          "title": "Volume Down",
+          "sizes": [
+            "half",
+            "tall"
+          ],
+          "style": "glass tile"
         },
         {
           "id": "com.toshcompany.command-center.empty-trash",
@@ -967,87 +1066,6 @@
           "style": "glass tile"
         },
         {
-          "id": "com.toshcompany.command-center.lock",
-          "title": "Lock Screen",
-          "sizes": [
-            "half",
-            "tall"
-          ],
-          "style": "glass tile"
-        },
-        {
-          "id": "com.toshcompany.command-center.sleep-display",
-          "title": "Sleep Display",
-          "sizes": [
-            "half",
-            "tall"
-          ],
-          "style": "glass tile"
-        },
-        {
-          "id": "com.toshcompany.command-center.screenshot",
-          "title": "Screenshot",
-          "sizes": [
-            "half",
-            "tall"
-          ],
-          "style": "glass tile"
-        },
-        {
-          "id": "com.toshcompany.command-center.screen-recording",
-          "title": "Record Screen",
-          "sizes": [
-            "half",
-            "tall"
-          ],
-          "style": "glass tile"
-        },
-        {
-          "id": "com.toshcompany.command-center.activity-monitor",
-          "title": "Activity",
-          "sizes": [
-            "half",
-            "tall"
-          ],
-          "style": "glass tile"
-        },
-        {
-          "id": "com.toshcompany.command-center.show-desktop",
-          "title": "Show Desktop",
-          "sizes": [
-            "half",
-            "tall"
-          ],
-          "style": "glass tile"
-        },
-        {
-          "id": "com.toshcompany.command-center.volume-up",
-          "title": "Volume Up",
-          "sizes": [
-            "half",
-            "tall"
-          ],
-          "style": "glass tile"
-        },
-        {
-          "id": "com.toshcompany.command-center.volume-down",
-          "title": "Volume Down",
-          "sizes": [
-            "half",
-            "tall"
-          ],
-          "style": "glass tile"
-        },
-        {
-          "id": "com.toshcompany.command-center.do-not-disturb",
-          "title": "Focus",
-          "sizes": [
-            "half",
-            "tall"
-          ],
-          "style": "glass tile, orange accent when Focus is on"
-        },
-        {
           "id": "com.toshcompany.command-center.run-shortcut",
           "title": "Run Shortcut",
           "sizes": [
@@ -1064,68 +1082,34 @@
             "tall"
           ],
           "style": "configurable glass tile"
-        },
-        {
-          "id": "com.toshcompany.command-center.clean-keyboard",
-          "title": "Clean Keyboard",
-          "sizes": [
-            "half"
-          ],
-          "style": "glass tile"
-        },
-        {
-          "id": "com.toshcompany.command-center.clean-keyboard-timer",
-          "title": "Keyboard Timer",
-          "sizes": [
-            "large",
-            "full"
-          ],
-          "style": "dark timer with a 5 to 25 minute ruler"
-        },
-        {
-          "id": "com.toshcompany.command-center.favorites",
-          "title": "Favorites",
-          "sizes": [
-            "wide"
-          ],
-          "style": "four glass tiles, each one tap, chosen in settings"
-        },
-        {
-          "id": "com.toshcompany.command-center.control-panel",
-          "title": "Control Panel",
-          "sizes": [
-            "full",
-            "grand"
-          ],
-          "style": "black panel with media keys and a grid of glass tiles"
         }
       ],
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.command-center/shot-1.png",
+          "source": "com.toshcompany.command-center.control-panel-sheet.png",
+          "width": 1756,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.command-center/shot-2.png",
+          "source": "com.toshcompany.command-center.favorites-sheet.png",
+          "width": 912,
+          "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.command-center/shot-3.png",
           "source": "live-activities.png",
           "width": 1072,
           "height": 706,
           "contentType": "image/png"
         },
         {
-          "path": "/assets/tosh/tosh.command-center/shot-2.png",
-          "source": "com.toshcompany.command-center.dark-mode-sheet.png",
-          "width": 752,
-          "height": 504,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.command-center/shot-3.png",
-          "source": "com.toshcompany.command-center.caffeinate-sheet.png",
-          "width": 752,
-          "height": 504,
-          "contentType": "image/png"
-        },
-        {
           "path": "/assets/tosh/tosh.command-center/shot-4.png",
-          "source": "com.toshcompany.command-center.mute-sheet.png",
-          "width": 752,
+          "source": "com.toshcompany.command-center.clean-keyboard-timer-sheet.png",
+          "width": 1348,
           "height": 504,
           "contentType": "image/png"
         }
@@ -1139,13 +1123,13 @@
         "version": "1.0.0",
         "releaseNotes": "Quick tiles, media keys and a keyboard timer for everyday switches",
         "artifact": {
-          "digest": "140cb5b6f0cd0124ec0d39a96136966307976c6a3095ef289fcc682a9c62849b",
+          "digest": "04c372a0aa01782000847945eaa4e3fef13c08378da8460232808abc2257b303",
           "objectKey": "widgets/CommandCenterBridge/dist/CommandCenterBridge.notchbridge",
-          "sizeBytes": 2619498,
+          "sizeBytes": 2654215,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "CommandCenterBridge",
-          "binaryDigest": "74674a7d501e1c4ebbe9dbf1e0ac594a091f229957834596afdcb22e6d672a55",
+          "binaryDigest": "9bebf3bcccaa255b09d012f449cf44b5f5d04492930559226df98196ffefe97f",
           "immutable": true
         }
       }
@@ -1220,6 +1204,23 @@
           "style": "Bold activity rings on dark glass"
         },
         {
+          "id": "com.toshcompany.fitness.today",
+          "title": "Today",
+          "sizes": [
+            "full",
+            "grand"
+          ],
+          "style": "Full-day rings and stats"
+        },
+        {
+          "id": "com.toshcompany.fitness.month",
+          "title": "Month",
+          "sizes": [
+            "grand"
+          ],
+          "style": "Closed-day calendar grid"
+        },
+        {
           "id": "com.toshcompany.fitness.steps",
           "title": "Steps",
           "sizes": [
@@ -1247,12 +1248,22 @@
           "style": "Seven-day bars on dark glass"
         },
         {
-          "id": "com.toshcompany.fitness.month",
-          "title": "Month",
+          "id": "com.toshcompany.fitness.streak",
+          "title": "Streak",
           "sizes": [
-            "grand"
+            "tall",
+            "large"
           ],
-          "style": "Closed-day calendar grid"
+          "style": "Big day count on dark glass"
+        },
+        {
+          "id": "com.toshcompany.fitness.trend",
+          "title": "Trend",
+          "sizes": [
+            "compact",
+            "full"
+          ],
+          "style": "Selectable metric sparkline"
         },
         {
           "id": "com.toshcompany.fitness.distance",
@@ -1273,15 +1284,6 @@
           "style": "Workout card with live elapsed timer"
         },
         {
-          "id": "com.toshcompany.fitness.streak",
-          "title": "Streak",
-          "sizes": [
-            "tall",
-            "large"
-          ],
-          "style": "Big day count on dark glass"
-        },
-        {
           "id": "com.toshcompany.fitness.sleep",
           "title": "Sleep",
           "sizes": [
@@ -1297,53 +1299,35 @@
             "wide"
           ],
           "style": "Goal progress strip on dark glass"
-        },
-        {
-          "id": "com.toshcompany.fitness.trend",
-          "title": "Trend",
-          "sizes": [
-            "compact",
-            "full"
-          ],
-          "style": "Selectable metric sparkline"
-        },
-        {
-          "id": "com.toshcompany.fitness.today",
-          "title": "Today",
-          "sizes": [
-            "full",
-            "grand"
-          ],
-          "style": "Full-day rings and stats"
         }
       ],
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.fitness/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 648,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.fitness/shot-2.png",
           "source": "com.toshcompany.fitness.rings-sheet.png",
           "width": 752,
           "height": 504,
           "contentType": "image/png"
         },
         {
+          "path": "/assets/tosh/tosh.fitness/shot-2.png",
+          "source": "com.toshcompany.fitness.today-sheet.png",
+          "width": 1756,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
           "path": "/assets/tosh/tosh.fitness/shot-3.png",
-          "source": "com.toshcompany.fitness.steps-sheet.png",
-          "width": 1144,
-          "height": 504,
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 648,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.fitness/shot-4.png",
-          "source": "com.toshcompany.fitness.heart-sheet.png",
-          "width": 1144,
-          "height": 504,
+          "source": "com.toshcompany.fitness.month-sheet.png",
+          "width": 912,
+          "height": 800,
           "contentType": "image/png"
         }
       ],
@@ -1356,7 +1340,7 @@
         "version": "1.0.0",
         "releaseNotes": "Activity rings, steps, heart rate and workouts at a glance.",
         "artifact": {
-          "digest": "99d26876ea554947a4241f692ad58413995f425acb2791b24250230a592f9ef4",
+          "digest": "8945047de6ed9cfaa9bdc6c775eef1194ab8fdb35b6244c0cc03824243e29153",
           "objectKey": "widgets/FitnessBridge/dist/FitnessBridge.notchbridge",
           "sizeBytes": 2505516,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -1423,8 +1407,8 @@
         },
         {
           "id": "capability.tosh-company.islamic.7",
-          "title": "Two analog clocks, one in a twelve-lobed rosette and one…",
-          "explanation": "Two analog clocks, one in a twelve-lobed rosette and one filled with a verse of the Quran",
+          "title": "Two analog clocks, one in a twelve-petal rosette and one…",
+          "explanation": "Two analog clocks, one in a twelve-petal rosette and one ringed by a verse of the Quran",
           "risk": "medium",
           "dataClasses": []
         },
@@ -1459,36 +1443,45 @@
       ],
       "widgets": [
         {
-          "id": "com.toshcompany.islamic.next-prayer",
-          "title": "Next Prayer",
+          "id": "com.toshcompany.islamic.clock-aya",
+          "title": "Aya Clock",
           "sizes": [
-            "compact",
+            "half",
             "large",
-            "extended",
-            "full"
-          ],
-          "style": "the next prayer in big type with its time and a live countdown, beside the day's six times with the next one bold; the compact card keeps the name, time and countdown"
-        },
-        {
-          "id": "com.toshcompany.islamic.prayer-table",
-          "title": "Prayer Table",
-          "sizes": [
-            "tall",
-            "large",
-            "extended",
             "grand"
           ],
-          "style": "all six prayer times as a list with the next one on a lighter row and the countdown in the header; the three column grid for the extended card"
+          "style": "an analog clock ringed by a verse of the Quran in white calligraphy around a clear centre, with short slim hands, hour dots and a red seconds hand"
         },
         {
-          "id": "com.toshcompany.islamic.prayer-tile",
-          "title": "Prayer Tile",
+          "id": "com.toshcompany.islamic.clock-arabesque",
+          "title": "Arabesque Clock",
+          "sizes": [
+            "half",
+            "large",
+            "grand"
+          ],
+          "style": "an analog clock set in a rosette of twelve flat grey petals with thin numerals, skeleton white hands and a thin red seconds hand"
+        },
+        {
+          "id": "com.toshcompany.islamic.ramadan",
+          "title": "Ramadan",
           "sizes": [
             "half",
             "compact",
-            "wide"
+            "large"
           ],
-          "style": "the next prayer and its time in a tile, with the countdown on the compact card and a strip of all six times on the wide card"
+          "style": "the day of Ramadan or the days left until it starts as a large faded numeral behind tracked display capitals, with the last ten nights marked and an Eid Mubarak greeting"
+        },
+        {
+          "id": "com.toshcompany.islamic.arabic-date",
+          "title": "Arabic Date",
+          "sizes": [
+            "half",
+            "compact",
+            "wide",
+            "large"
+          ],
+          "style": "the month, the weekday or the date in Arabic calligraphy with the day in Arabic numerals, or a metallic tile with the weekday, day and month"
         },
         {
           "id": "com.toshcompany.islamic.qibla",
@@ -1512,74 +1505,65 @@
           "style": "the Hijri month in tracked capitals over a large faded day numeral, with the Hijri year and the full date on the large card"
         },
         {
-          "id": "com.toshcompany.islamic.arabic-date",
-          "title": "Arabic Date",
+          "id": "com.toshcompany.islamic.next-prayer",
+          "title": "Next Prayer",
+          "sizes": [
+            "compact",
+            "large",
+            "extended",
+            "full"
+          ],
+          "style": "the next prayer in big type with its time and a live countdown, beside the day's six times with the next one bold; the compact card keeps the name, time and countdown"
+        },
+        {
+          "id": "com.toshcompany.islamic.prayer-tile",
+          "title": "Prayer Tile",
           "sizes": [
             "half",
             "compact",
-            "wide",
-            "large"
+            "wide"
           ],
-          "style": "the month, the weekday or the date in Arabic calligraphy with the day in Arabic numerals, or a metallic tile with the weekday, day and month"
+          "style": "the next prayer and its time in a tile, with the countdown on the compact card and a strip of all six times on the wide card"
         },
         {
-          "id": "com.toshcompany.islamic.ramadan",
-          "title": "Ramadan",
+          "id": "com.toshcompany.islamic.prayer-table",
+          "title": "Prayer Table",
           "sizes": [
-            "half",
-            "compact",
-            "large"
-          ],
-          "style": "the day of Ramadan in a large faded numeral under tracked capitals, the days left until it starts, and a greeting for Eid"
-        },
-        {
-          "id": "com.toshcompany.islamic.clock-arabesque",
-          "title": "Arabesque Clock",
-          "sizes": [
-            "half",
+            "tall",
             "large",
+            "extended",
             "grand"
           ],
-          "style": "an analog clock set in a twelve-lobed rosette with numerals, thick white hands and a red seconds hand"
-        },
-        {
-          "id": "com.toshcompany.islamic.clock-aya",
-          "title": "Aya Clock",
-          "sizes": [
-            "half",
-            "large",
-            "grand"
-          ],
-          "style": "an analog clock whose dial is filled with a verse of the Quran in white calligraphy, with thin white hands and a red seconds hand"
+          "style": "all six prayer times as a list with the next one on a lighter row and the countdown in the header; the three column grid for the extended card"
         }
       ],
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.islamic/shot-1.png",
-          "source": "com.toshcompany.islamic.next-prayer-sheet.png",
+          "source": "com.toshcompany.islamic.clock-aya-sheet.png",
           "width": 1580,
-          "height": 874,
+          "height": 800,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.islamic/shot-2.png",
-          "source": "com.toshcompany.islamic.prayer-table-sheet.png",
-          "width": 1376,
-          "height": 1170,
+          "source": "com.toshcompany.islamic.clock-arabesque-sheet.png",
+          "width": 1580,
+          "height": 800,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.islamic/shot-3.png",
-          "source": "com.toshcompany.islamic.prayer-tile-sheet.png",
-          "width": 1580,
-          "height": 356,
+          "source": "com.toshcompany.islamic.ramadan-sheet.png",
+          "width": 1172,
+          "height": 504,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.islamic/shot-4.png",
-          "source": "com.toshcompany.islamic.qibla-sheet.png",
-          "width": 1172,
-          "height": 504,
+          "source": "com.toshcompany.islamic.arabic-date-sheet.png",
+          "width": 1580,
+          "height": 726,
           "contentType": "image/png"
         }
       ],
@@ -1592,13 +1576,13 @@
         "version": "1.0.0",
         "releaseNotes": "Prayer times, the Qibla, the Hijri date and calligraphy clocks for the notch",
         "artifact": {
-          "digest": "6b343cddcf7b8141ece52c501db3655859019eac5abd0d00cbb84e71792967e8",
+          "digest": "2890d0389997905fcc37583ae53f5c88c86bc029383eaa528ebbe66645b48adc",
           "objectKey": "widgets/IslamicBridge/dist/IslamicBridge.notchbridge",
-          "sizeBytes": 2614696,
+          "sizeBytes": 2652691,
           "contentType": "application/vnd.tosh.notchbridge",
           "fileCount": 3,
           "binaryName": "IslamicBridge",
-          "binaryDigest": "161ed8f882c9b911f1c905f9b328d726671daaa5aec1e803491a429bc5bb4a08",
+          "binaryDigest": "ea886197cd195b67996492e6cc0b2534e0102544f8909963cdc1287fbe3032ab",
           "immutable": true
         }
       }
@@ -1724,12 +1708,13 @@
           "style": "list of up to eight recent chats with avatars, previews and unread badges, tap a row to open its chat popover"
         },
         {
-          "id": "com.toshcompany.messages.unread",
-          "title": "Unread Badge",
+          "id": "com.toshcompany.messages.thread",
+          "title": "Thread",
           "sizes": [
-            "half"
+            "large",
+            "grand"
           ],
-          "style": "count of unread messages, leaving out muted chats"
+          "style": "chat bubbles with mine in the accent color, up to three or eight bubbles, tap to open its chat popover"
         },
         {
           "id": "com.toshcompany.messages.pinned",
@@ -1738,14 +1723,6 @@
             "wide"
           ],
           "style": "four pinned contacts as avatars with first name and unread badge, tap one to open its chat popover"
-        },
-        {
-          "id": "com.toshcompany.messages.strip",
-          "title": "Message Strip",
-          "sizes": [
-            "wide"
-          ],
-          "style": "the latest incoming message in one line, tap to open its chat popover"
         },
         {
           "id": "com.toshcompany.messages.contact",
@@ -1757,15 +1734,6 @@
           "style": "one contact's last message, with quick reply chips and a reply field at large size"
         },
         {
-          "id": "com.toshcompany.messages.thread",
-          "title": "Thread",
-          "sizes": [
-            "large",
-            "grand"
-          ],
-          "style": "chat bubbles with mine in the accent color, up to three or eight bubbles, tap to open its chat popover"
-        },
-        {
           "id": "com.toshcompany.messages.photo",
           "title": "Photo Message",
           "sizes": [
@@ -1773,6 +1741,22 @@
             "large"
           ],
           "style": "latest photo from a chat as a thumbnail, tap to expand it"
+        },
+        {
+          "id": "com.toshcompany.messages.unread",
+          "title": "Unread Badge",
+          "sizes": [
+            "half"
+          ],
+          "style": "count of unread messages, leaving out muted chats"
+        },
+        {
+          "id": "com.toshcompany.messages.strip",
+          "title": "Message Strip",
+          "sizes": [
+            "wide"
+          ],
+          "style": "the latest incoming message in one line, tap to open its chat popover"
         },
         {
           "id": "com.toshcompany.messages.quickreply",
@@ -1796,23 +1780,23 @@
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.messages/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 786,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.messages/shot-2.png",
           "source": "com.toshcompany.messages.conversations-sheet.png",
           "width": 1756,
           "height": 800,
           "contentType": "image/png"
         },
         {
+          "path": "/assets/tosh/tosh.messages/shot-2.png",
+          "source": "com.toshcompany.messages.thread-sheet.png",
+          "width": 1348,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
           "path": "/assets/tosh/tosh.messages/shot-3.png",
-          "source": "com.toshcompany.messages.unread-sheet.png",
-          "width": 752,
-          "height": 356,
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 786,
           "contentType": "image/png"
         },
         {
@@ -1832,7 +1816,7 @@
         "version": "1.0.0",
         "releaseNotes": "Recent chats, replies, photos and voice notes from Messages, right on the notch and desktop",
         "artifact": {
-          "digest": "f3fcab35c123ce3c8f8537ee8be4afeff00b62d1d4d1d8eeb29762fae53713da",
+          "digest": "b9c4ca7235da587a1933f1419d5b3867002e067fdf32945c355ee85750fea383",
           "objectKey": "widgets/MessagesBridge/dist/MessagesBridge.notchbridge",
           "sizeBytes": 2862910,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -1919,15 +1903,6 @@
       ],
       "widgets": [
         {
-          "id": "com.toshcompany.moon.phase",
-          "title": "Moon Phase",
-          "sizes": [
-            "large",
-            "full"
-          ],
-          "style": "photographic moon with a soft terminator and earthshine, illumination, phase name or full-moon label, age, distance and the next new and full moon, details popover"
-        },
-        {
           "id": "com.toshcompany.moon.dial",
           "title": "Moon Dial",
           "sizes": [
@@ -1945,30 +1920,22 @@
           "style": "month grid with the phase moon on every day, past days dimmed and today outlined in the accent"
         },
         {
-          "id": "com.toshcompany.moon.rise",
-          "title": "Moonrise & Set",
+          "id": "com.toshcompany.moon.phase",
+          "title": "Moon Phase",
           "sizes": [
-            "compact",
-            "extended"
-          ],
-          "style": "moonrise and moonset times with compass directions, an altitude arc with a glowing moon at its current position, altitude and time to moonrise"
-        },
-        {
-          "id": "com.toshcompany.moon.week",
-          "title": "Week of Moons",
-          "sizes": [
-            "wide",
+            "large",
             "full"
           ],
-          "style": "seven moons with weekday labels and illumination, today emphasised and new, quarter and full moon days marked"
+          "style": "photographic moon with a soft terminator and earthshine, illumination, phase name or full-moon label, age, distance and the next new and full moon, details popover"
         },
         {
-          "id": "com.toshcompany.moon.compact",
-          "title": "Moon",
+          "id": "com.toshcompany.moon.next",
+          "title": "Next Phases",
           "sizes": [
-            "half"
+            "large",
+            "extended"
           ],
-          "style": "small moon with its illumination percentage and phase shape"
+          "style": "next four phases in order with a moon, name, date, time and days to go"
         },
         {
           "id": "com.toshcompany.moon.age",
@@ -1980,42 +1947,59 @@
           "style": "thin ring of the 29.5-day cycle with an end-cap marker, the moon in the centre, the day number and the cycle length"
         },
         {
-          "id": "com.toshcompany.moon.next",
-          "title": "Next Phases",
+          "id": "com.toshcompany.moon.week",
+          "title": "Week of Moons",
           "sizes": [
-            "large",
+            "wide",
+            "full"
+          ],
+          "style": "seven moons with weekday labels and illumination, today emphasised and new, quarter and full moon days marked"
+        },
+        {
+          "id": "com.toshcompany.moon.rise",
+          "title": "Moonrise & Set",
+          "sizes": [
+            "compact",
             "extended"
           ],
-          "style": "next four phases in order with a moon, name, date, time and days to go"
+          "style": "moonrise and moonset times with compass directions, an altitude arc with a glowing moon at its current position, altitude and time to moonrise"
+        },
+        {
+          "id": "com.toshcompany.moon.compact",
+          "title": "Moon",
+          "sizes": [
+            "half"
+          ],
+          "style": "small moon with its illumination percentage and phase shape"
         }
       ],
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.moon/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 1196,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.moon/shot-2.png",
-          "source": "com.toshcompany.moon.phase-sheet.png",
-          "width": 1348,
-          "height": 504,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.moon/shot-3.png",
           "source": "com.toshcompany.moon.dial-sheet.png",
           "width": 1348,
           "height": 800,
           "contentType": "image/png"
         },
         {
-          "path": "/assets/tosh/tosh.moon/shot-4.png",
+          "path": "/assets/tosh/tosh.moon/shot-2.png",
           "source": "com.toshcompany.moon.calendar-sheet.png",
           "width": 912,
           "height": 800,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.moon/shot-3.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 1196,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.moon/shot-4.png",
+          "source": "com.toshcompany.moon.phase-sheet.png",
+          "width": 1348,
+          "height": 504,
           "contentType": "image/png"
         }
       ],
@@ -2028,7 +2012,7 @@
         "version": "1.0.0",
         "releaseNotes": "The moon's phase, rise and set, in the notch and on your desktop",
         "artifact": {
-          "digest": "15b1481eba7858681f2db56c19a73a946f2f8c49543447998ccca675694316f2",
+          "digest": "5d14da6b104bc2323f5cf61cf32932eadfe7d333c58d2c6c2f56e6e4490930dc",
           "objectKey": "widgets/MoonBridge/dist/MoonBridge.notchbridge",
           "sizeBytes": 2798121,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -2125,6 +2109,16 @@
           "style": "search, open and compose buttons above dark rows with a bold title, clock time or Yesterday, and the first line of the note"
         },
         {
+          "id": "com.toshcompany.obsidian.tasks",
+          "title": "Tasks",
+          "sizes": [
+            "compact",
+            "large",
+            "grand"
+          ],
+          "style": "open count header and round checkmark rows with the note name under each task, ellipsis menu per row"
+        },
+        {
           "id": "com.toshcompany.obsidian.daily-note",
           "title": "Daily Note",
           "sizes": [
@@ -2133,24 +2127,6 @@
             "full"
           ],
           "style": "date header with an edit button, round checkmark rows for today's open tasks, compact shows the first task"
-        },
-        {
-          "id": "com.toshcompany.obsidian.open-today",
-          "title": "Open Today",
-          "sizes": [
-            "half"
-          ],
-          "style": "calendar icon with the Today label and date in one tile, tap to open the daily note"
-        },
-        {
-          "id": "com.toshcompany.obsidian.quick-capture",
-          "title": "Quick Capture",
-          "sizes": [
-            "compact",
-            "wide",
-            "large"
-          ],
-          "style": "field with an up-arrow send button in the compact tile, one-line editor in the strip, multi-line editor in the square"
         },
         {
           "id": "com.toshcompany.obsidian.note-card",
@@ -2162,25 +2138,6 @@
           "style": "note title with an excerpt, wiki-links shown as plain text, open and change buttons along the bottom"
         },
         {
-          "id": "com.toshcompany.obsidian.tasks",
-          "title": "Tasks",
-          "sizes": [
-            "compact",
-            "large",
-            "grand"
-          ],
-          "style": "open count header and round checkmark rows with the note name under each task, ellipsis menu per row"
-        },
-        {
-          "id": "com.toshcompany.obsidian.search",
-          "title": "Search",
-          "sizes": [
-            "full",
-            "grand"
-          ],
-          "style": "search field at the top with ranked matches below, a prompt until the first query"
-        },
-        {
           "id": "com.toshcompany.obsidian.random-note",
           "title": "Random Note",
           "sizes": [
@@ -2188,6 +2145,14 @@
             "large"
           ],
           "style": "random note title with a shuffle button in the compact tile, excerpt with open and shuffle buttons in the square"
+        },
+        {
+          "id": "com.toshcompany.obsidian.pinned-strip",
+          "title": "Pinned Notes",
+          "sizes": [
+            "wide"
+          ],
+          "style": "pinned note chips with a pin icon in one row, pin button at the right"
         },
         {
           "id": "com.toshcompany.obsidian.vault-stats",
@@ -2200,41 +2165,60 @@
           "style": "large counts with small labels, one accent header in the square"
         },
         {
-          "id": "com.toshcompany.obsidian.pinned-strip",
-          "title": "Pinned Notes",
+          "id": "com.toshcompany.obsidian.quick-capture",
+          "title": "Quick Capture",
           "sizes": [
-            "wide"
+            "compact",
+            "wide",
+            "large"
           ],
-          "style": "pinned note chips with a pin icon in one row, pin button at the right"
+          "style": "field with an up-arrow send button in the compact tile, one-line editor in the strip, multi-line editor in the square"
+        },
+        {
+          "id": "com.toshcompany.obsidian.search",
+          "title": "Search",
+          "sizes": [
+            "full",
+            "grand"
+          ],
+          "style": "search field at the top with ranked matches below, a prompt until the first query"
+        },
+        {
+          "id": "com.toshcompany.obsidian.open-today",
+          "title": "Open Today",
+          "sizes": [
+            "half"
+          ],
+          "style": "calendar icon with the Today label and date in one tile, tap to open the daily note"
         }
       ],
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.obsidian/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 648,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.obsidian/shot-2.png",
           "source": "com.toshcompany.obsidian.recent-notes-sheet.png",
           "width": 1784,
           "height": 800,
           "contentType": "image/png"
         },
         {
-          "path": "/assets/tosh/tosh.obsidian/shot-3.png",
-          "source": "com.toshcompany.obsidian.daily-note-sheet.png",
+          "path": "/assets/tosh/tosh.obsidian/shot-2.png",
+          "source": "com.toshcompany.obsidian.tasks-sheet.png",
           "width": 1784,
-          "height": 504,
+          "height": 800,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.obsidian/shot-3.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 648,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.obsidian/shot-4.png",
-          "source": "com.toshcompany.obsidian.open-today-sheet.png",
-          "width": 752,
-          "height": 356,
+          "source": "com.toshcompany.obsidian.daily-note-sheet.png",
+          "width": 1784,
+          "height": 504,
           "contentType": "image/png"
         }
       ],
@@ -2247,7 +2231,7 @@
         "version": "1.0.0",
         "releaseNotes": "Your Obsidian vault in the notch: notes, tasks and quick capture",
         "artifact": {
-          "digest": "85d6ff4a598c08a4e51557851e7a2051a90dfad7ea8faa6411373a733bdda5e6",
+          "digest": "16f4bd6feb53ee4dae20fe7414e40a0fda586d53d627fa2a493017230e328bb0",
           "objectKey": "widgets/ObsidianBridge/dist/ObsidianBridge.notchbridge",
           "sizeBytes": 2810650,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -2332,45 +2316,13 @@
       ],
       "widgets": [
         {
-          "id": "com.toshcompany.photos.photoframe",
-          "title": "Photo Frame",
+          "id": "com.toshcompany.photos.polaroidstack",
+          "title": "Polaroid Stack",
           "sizes": [
-            "half",
-            "compact",
-            "large",
-            "grand"
-          ],
-          "style": "dark glass frame, edge-to-edge rounded photo, soft date caption on larger sizes"
-        },
-        {
-          "id": "com.toshcompany.photos.shuffleframe",
-          "title": "Shuffle Frame",
-          "sizes": [
-            "half",
-            "large",
-            "full"
-          ],
-          "style": "dark glass frame, edge-to-edge rounded photo with a date caption; tap for the next photo"
-        },
-        {
-          "id": "com.toshcompany.photos.dailyphoto",
-          "title": "Daily Photo",
-          "sizes": [
-            "large",
-            "extended",
-            "grand"
-          ],
-          "style": "dark glass card with one photo for the whole day; the extended size adds a thumbnail and a Photo of the day label"
-        },
-        {
-          "id": "com.toshcompany.photos.albumcover",
-          "title": "Album Cover",
-          "sizes": [
-            "half",
             "large",
             "extended"
           ],
-          "style": "photo cover with a bottom scrim, album title and photo count; the extended size adds a thumbnail and a date"
+          "style": "three fanned white-bordered prints with a date on the front print, on dark glass"
         },
         {
           "id": "com.toshcompany.photos.collage",
@@ -2383,13 +2335,45 @@
           "style": "dark glass card with a grid of rounded photo tiles and small gaps"
         },
         {
-          "id": "com.toshcompany.photos.polaroidstack",
-          "title": "Polaroid Stack",
+          "id": "com.toshcompany.photos.photoframe",
+          "title": "Photo Frame",
           "sizes": [
+            "half",
+            "compact",
+            "large",
+            "grand"
+          ],
+          "style": "dark glass frame, edge-to-edge rounded photo, soft date caption on larger sizes"
+        },
+        {
+          "id": "com.toshcompany.photos.albumcover",
+          "title": "Album Cover",
+          "sizes": [
+            "half",
             "large",
             "extended"
           ],
-          "style": "three fanned white-bordered prints with a date on the front print, on dark glass"
+          "style": "photo cover with a bottom scrim, album title and photo count; the extended size adds a thumbnail and a date"
+        },
+        {
+          "id": "com.toshcompany.photos.onthisday",
+          "title": "On This Day",
+          "sizes": [
+            "compact",
+            "large",
+            "full"
+          ],
+          "style": "dark glass card with a rounded thumbnail and a years-ago line; the full size adds a row of photos from past years that fills the width"
+        },
+        {
+          "id": "com.toshcompany.photos.dailyphoto",
+          "title": "Daily Photo",
+          "sizes": [
+            "large",
+            "extended",
+            "grand"
+          ],
+          "style": "dark glass card with one photo for the whole day; the extended size adds a thumbnail and a Photo of the day label"
         },
         {
           "id": "com.toshcompany.photos.photostrip",
@@ -2401,14 +2385,14 @@
           "style": "horizontal strip of whole rounded photo tiles that fills the width, on dark glass; the full size adds date captions"
         },
         {
-          "id": "com.toshcompany.photos.onthisday",
-          "title": "On This Day",
+          "id": "com.toshcompany.photos.shuffleframe",
+          "title": "Shuffle Frame",
           "sizes": [
-            "compact",
+            "half",
             "large",
             "full"
           ],
-          "style": "dark glass card with a rounded thumbnail and a years-ago line; the full size adds a row of photos from past years that fills the width"
+          "style": "dark glass frame, edge-to-edge rounded photo with a date caption; tap for the next photo"
         },
         {
           "id": "com.toshcompany.photos.uploaddrop",
@@ -2423,23 +2407,23 @@
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.photos/shot-1.png",
-          "source": "com.toshcompany.photos.photoframe-sheet.png",
-          "width": 750,
-          "height": 748,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.photos/shot-2.png",
-          "source": "com.toshcompany.photos.shuffleframe-sheet.png",
-          "width": 1580,
+          "source": "com.toshcompany.photos.polaroidstack-sheet.png",
+          "width": 1144,
           "height": 504,
           "contentType": "image/png"
         },
         {
+          "path": "/assets/tosh/tosh.photos/shot-2.png",
+          "source": "com.toshcompany.photos.collage-sheet.png",
+          "width": 862,
+          "height": 748,
+          "contentType": "image/png"
+        },
+        {
           "path": "/assets/tosh/tosh.photos/shot-3.png",
-          "source": "com.toshcompany.photos.dailyphoto-sheet.png",
-          "width": 732,
-          "height": 749,
+          "source": "com.toshcompany.photos.photoframe-sheet.png",
+          "width": 750,
+          "height": 748,
           "contentType": "image/png"
         },
         {
@@ -2459,7 +2443,7 @@
         "version": "1.0.0",
         "releaseNotes": "Your best photos in the notch: frames, rotations, collages and memories",
         "artifact": {
-          "digest": "b932d892fb96ab4756161473c9ef03129be6e15d5da92bcb7e2730d91383f88f",
+          "digest": "595afef81bfb3244dc5a87d3a485028782e9da2a5921a6ee04ca37ffe8c4e5e6",
           "objectKey": "widgets/PhotosBridge/dist/PhotosBridge.notchbridge",
           "sizeBytes": 2394549,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -2514,11 +2498,28 @@
       ],
       "widgets": [
         {
+          "id": "com.toshcompany.reminders.checklist",
+          "title": "Checklist",
+          "sizes": [
+            "grand"
+          ],
+          "style": "dark glass"
+        },
+        {
           "id": "com.toshcompany.reminders.today",
           "title": "Today",
           "sizes": [
             "large",
             "full"
+          ],
+          "style": "dark glass"
+        },
+        {
+          "id": "com.toshcompany.reminders.completion",
+          "title": "Done",
+          "sizes": [
+            "half",
+            "large"
           ],
           "style": "dark glass"
         },
@@ -2532,19 +2533,11 @@
           "style": "dark glass"
         },
         {
-          "id": "com.toshcompany.reminders.overdue",
-          "title": "Overdue",
+          "id": "com.toshcompany.reminders.week",
+          "title": "This Week",
           "sizes": [
-            "half"
-          ],
-          "style": "dark glass"
-        },
-        {
-          "id": "com.toshcompany.reminders.completion",
-          "title": "Done",
-          "sizes": [
-            "half",
-            "large"
+            "large",
+            "full"
           ],
           "style": "dark glass"
         },
@@ -2576,14 +2569,6 @@
           "style": "dark glass"
         },
         {
-          "id": "com.toshcompany.reminders.checklist",
-          "title": "Checklist",
-          "sizes": [
-            "grand"
-          ],
-          "style": "dark glass"
-        },
-        {
           "id": "com.toshcompany.reminders.strip",
           "title": "Reminder Strip",
           "sizes": [
@@ -2593,11 +2578,10 @@
           "style": "dark glass"
         },
         {
-          "id": "com.toshcompany.reminders.week",
-          "title": "This Week",
+          "id": "com.toshcompany.reminders.overdue",
+          "title": "Overdue",
           "sizes": [
-            "large",
-            "full"
+            "half"
           ],
           "style": "dark glass"
         }
@@ -2605,9 +2589,9 @@
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.reminders/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 685,
+          "source": "com.toshcompany.reminders.checklist-sheet.png",
+          "width": 912,
+          "height": 800,
           "contentType": "image/png"
         },
         {
@@ -2619,16 +2603,16 @@
         },
         {
           "path": "/assets/tosh/tosh.reminders/shot-3.png",
-          "source": "com.toshcompany.reminders.next-sheet.png",
-          "width": 940,
-          "height": 504,
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 685,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.reminders/shot-4.png",
-          "source": "com.toshcompany.reminders.overdue-sheet.png",
+          "source": "com.toshcompany.reminders.completion-sheet.png",
           "width": 752,
-          "height": 356,
+          "height": 504,
           "contentType": "image/png"
         }
       ],
@@ -2641,7 +2625,7 @@
         "version": "1.0.0",
         "releaseNotes": "Today's reminders, the next due item and a live due alert on the notch.",
         "artifact": {
-          "digest": "85a59747e21504bbc63c5e050fb42ad1605ec539974ee33ee8f72b61bac5a229",
+          "digest": "819dc7003b9ab5a02adf16f1cfd21fb28ecdebdff11b44126e2c390b2b2d81f3",
           "objectKey": "widgets/RemindersBridge/dist/RemindersBridge.notchbridge",
           "sizeBytes": 2420031,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -2755,6 +2739,15 @@
           "style": "the next match with both crests, the kickoff time in your clock and a live countdown"
         },
         {
+          "id": "com.toshcompany.sports.team",
+          "title": "Team",
+          "sizes": [
+            "tall",
+            "large"
+          ],
+          "style": "one team with its crest, its next opponent, kickoff time and countdown"
+        },
+        {
           "id": "com.toshcompany.sports.scoreboard",
           "title": "Scoreboard",
           "sizes": [
@@ -2763,15 +2756,6 @@
             "extended"
           ],
           "style": "today's games for your teams with scores or kickoff times, live games first; larger sizes add the competition"
-        },
-        {
-          "id": "com.toshcompany.sports.team",
-          "title": "Team",
-          "sizes": [
-            "tall",
-            "large"
-          ],
-          "style": "one team with its crest, its next opponent, kickoff time and countdown"
         },
         {
           "id": "com.toshcompany.sports.fixtures",
@@ -2794,29 +2778,29 @@
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.sports/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 2314,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.sports/shot-2.png",
           "source": "com.toshcompany.sports.live-sheet.png",
           "width": 1756,
           "height": 504,
           "contentType": "image/png"
         },
         {
-          "path": "/assets/tosh/tosh.sports/shot-3.png",
+          "path": "/assets/tosh/tosh.sports/shot-2.png",
           "source": "com.toshcompany.sports.next-sheet.png",
           "width": 940,
           "height": 504,
           "contentType": "image/png"
         },
         {
+          "path": "/assets/tosh/tosh.sports/shot-3.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 2314,
+          "contentType": "image/png"
+        },
+        {
           "path": "/assets/tosh/tosh.sports/shot-4.png",
-          "source": "com.toshcompany.sports.scoreboard-sheet.png",
-          "width": 1376,
+          "source": "com.toshcompany.sports.team-sheet.png",
+          "width": 752,
           "height": 504,
           "contentType": "image/png"
         }
@@ -2830,7 +2814,7 @@
         "version": "1.0.0",
         "releaseNotes": "Your teams, live: football, NFL, NBA, MLB and NHL scores in the notch and on your desktop",
         "artifact": {
-          "digest": "2434da5d97ad17349ef8c33dbf23c80e7f12b920644c28901256f21c60d8fb33",
+          "digest": "ed7e7e90bd31a65e6cc5496d2de9de71c1072261228d5acba735c891e2c4ae67",
           "objectKey": "widgets/SportsBridge/dist/SportsBridge.notchbridge",
           "sizeBytes": 2535163,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -2907,6 +2891,15 @@
       ],
       "widgets": [
         {
+          "id": "com.toshcompany.stocks.heat-map",
+          "title": "Heat Map",
+          "sizes": [
+            "extended",
+            "grand"
+          ],
+          "style": "glass treemap, tiles sized by the day's traded value and tinted green or red by the move"
+        },
+        {
           "id": "com.toshcompany.stocks.price-graph",
           "title": "Price Graph",
           "sizes": [
@@ -2916,40 +2909,22 @@
           "style": "glass card, green or red area line with a dashed baseline, move beside the price"
         },
         {
-          "id": "com.toshcompany.stocks.ticker-strip",
-          "title": "Ticker Strip",
+          "id": "com.toshcompany.stocks.investment-chart",
+          "title": "Investment Chart",
           "sizes": [
-            "wide"
-          ],
-          "style": "glass strip with the mark, name, price and move, plus search and add buttons"
-        },
-        {
-          "id": "com.toshcompany.stocks.pill-row",
-          "title": "Pill Row",
-          "sizes": [
-            "compact",
-            "wide"
-          ],
-          "style": "glass capsule with the time, symbol and green or red move, plus a search button when wide"
-        },
-        {
-          "id": "com.toshcompany.stocks.mini-pill",
-          "title": "Mini Pill",
-          "sizes": [
-            "half",
-            "compact"
-          ],
-          "style": "glass capsule, green or red tint"
-        },
-        {
-          "id": "com.toshcompany.stocks.change-ring",
-          "title": "Change Ring",
-          "sizes": [
-            "half",
             "large",
-            "wide"
+            "extended"
           ],
-          "style": "glass ring, bell and green or red fill toward the alert threshold"
+          "style": "glass card, large price beside an area chart with a range tag"
+        },
+        {
+          "id": "com.toshcompany.stocks.watchlist",
+          "title": "Watchlist",
+          "sizes": [
+            "extended",
+            "grand"
+          ],
+          "style": "glass list, green or red sparklines and moves"
         },
         {
           "id": "com.toshcompany.stocks.weekly-bars",
@@ -2961,22 +2936,14 @@
           "style": "glass card, fifteen pill bars labelled by weekday, rising days in green"
         },
         {
-          "id": "com.toshcompany.stocks.day-range",
-          "title": "Day Range",
+          "id": "com.toshcompany.stocks.change-ring",
+          "title": "Change Ring",
           "sizes": [
-            "compact",
+            "half",
+            "large",
             "wide"
           ],
-          "style": "glass track with a marker between the day low and high"
-        },
-        {
-          "id": "com.toshcompany.stocks.watchlist",
-          "title": "Watchlist",
-          "sizes": [
-            "extended",
-            "grand"
-          ],
-          "style": "glass list, green or red sparklines and moves"
+          "style": "glass ring, bell and green or red fill toward the alert threshold"
         },
         {
           "id": "com.toshcompany.stocks.movers",
@@ -2997,22 +2964,39 @@
           "style": "glass tiles with letter marks, price and green or red bars for the day's moves"
         },
         {
-          "id": "com.toshcompany.stocks.heat-map",
-          "title": "Heat Map",
+          "id": "com.toshcompany.stocks.ticker-strip",
+          "title": "Ticker Strip",
           "sizes": [
-            "extended",
-            "grand"
+            "wide"
           ],
-          "style": "glass treemap, tiles sized by the day's traded value and tinted green or red by the move"
+          "style": "glass strip with the mark, name, price and move, plus search and add buttons"
         },
         {
-          "id": "com.toshcompany.stocks.investment-chart",
-          "title": "Investment Chart",
+          "id": "com.toshcompany.stocks.day-range",
+          "title": "Day Range",
           "sizes": [
-            "large",
-            "extended"
+            "compact",
+            "wide"
           ],
-          "style": "glass card, large price beside an area chart with a range tag"
+          "style": "glass track with a marker between the day low and high"
+        },
+        {
+          "id": "com.toshcompany.stocks.pill-row",
+          "title": "Pill Row",
+          "sizes": [
+            "compact",
+            "wide"
+          ],
+          "style": "glass capsule with the time, symbol and green or red move, plus a search button when wide"
+        },
+        {
+          "id": "com.toshcompany.stocks.mini-pill",
+          "title": "Mini Pill",
+          "sizes": [
+            "half",
+            "compact"
+          ],
+          "style": "glass capsule, green or red tint"
         },
         {
           "id": "com.toshcompany.stocks.compact-stat",
@@ -3026,9 +3010,9 @@
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.stocks/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 1196,
+          "source": "com.toshcompany.stocks.heat-map-sheet.png",
+          "width": 1552,
+          "height": 800,
           "contentType": "image/png"
         },
         {
@@ -3040,16 +3024,16 @@
         },
         {
           "path": "/assets/tosh/tosh.stocks/shot-3.png",
-          "source": "com.toshcompany.stocks.ticker-strip-sheet.png",
-          "width": 912,
-          "height": 356,
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 1196,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.stocks/shot-4.png",
-          "source": "com.toshcompany.stocks.pill-row-sheet.png",
-          "width": 1348,
-          "height": 356,
+          "source": "com.toshcompany.stocks.investment-chart-sheet.png",
+          "width": 1144,
+          "height": 504,
           "contentType": "image/png"
         }
       ],
@@ -3062,7 +3046,7 @@
         "version": "1.0.0",
         "releaseNotes": "Live prices, pill rows, sparklines and sudden-move alerts in the notch",
         "artifact": {
-          "digest": "194c76d642c0748269599efebf2ffcb1def93de35eb176e31756a395db46403f",
+          "digest": "d7c29a5e44b67389ec643754d86682ca777a40482da997c62b6e2bfe202a729f",
           "objectKey": "widgets/StocksBridge/dist/StocksBridge.notchbridge",
           "sizeBytes": 3280965,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -3152,14 +3136,13 @@
       ],
       "widgets": [
         {
-          "id": "com.toshcompany.studio.camera-mirror",
-          "title": "Camera",
+          "id": "com.toshcompany.studio.transform",
+          "title": "Transform",
           "sizes": [
-            "half",
-            "compact",
-            "large"
+            "extended",
+            "grand"
           ],
-          "style": "host-drawn mirrored live preview with a red Live label, tap to start or stop, asks for camera access on first start"
+          "style": "tray of dropped or picked files, an operation menu at extended size or operation tiles with a settings panel at grand size, one run button, and open or reveal for the result"
         },
         {
           "id": "com.toshcompany.studio.remove-background",
@@ -3171,13 +3154,23 @@
           "style": "drop zone with an engine picker (auto, on device or local model) that cuts out the subject, saves a PNG next to the original, then copies it or reveals it in the folder"
         },
         {
-          "id": "com.toshcompany.studio.transform",
-          "title": "Transform",
+          "id": "com.toshcompany.studio.camera-mirror",
+          "title": "Camera",
           "sizes": [
-            "extended",
-            "grand"
+            "half",
+            "compact",
+            "large"
           ],
-          "style": "tray of dropped or picked files, an operation menu at extended size or operation tiles with a settings panel at grand size, one run button, and open or reveal for the result"
+          "style": "host-drawn mirrored live preview with a red Live label, tap to start or stop, asks for camera access on first start"
+        },
+        {
+          "id": "com.toshcompany.studio.image-info",
+          "title": "Image Info",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "drop zone with pixel size, file size, type and capture details"
         },
         {
           "id": "com.toshcompany.studio.quick-convert",
@@ -3202,44 +3195,35 @@
             "half"
           ],
           "style": "drop zone that resizes images to the chosen width"
-        },
-        {
-          "id": "com.toshcompany.studio.image-info",
-          "title": "Image Info",
-          "sizes": [
-            "compact",
-            "large"
-          ],
-          "style": "drop zone with pixel size, file size, type and capture details"
         }
       ],
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.studio/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 2840,
+          "source": "com.toshcompany.studio.transform-sheet.png",
+          "width": 1552,
+          "height": 800,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.studio/shot-2.png",
-          "source": "com.toshcompany.studio.camera-mirror-sheet.png",
-          "width": 1172,
-          "height": 504,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.studio/shot-3.png",
           "source": "com.toshcompany.studio.remove-background-sheet.png",
           "width": 1348,
           "height": 504,
           "contentType": "image/png"
         },
         {
+          "path": "/assets/tosh/tosh.studio/shot-3.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 2840,
+          "contentType": "image/png"
+        },
+        {
           "path": "/assets/tosh/tosh.studio/shot-4.png",
-          "source": "com.toshcompany.studio.transform-sheet.png",
-          "width": 1552,
-          "height": 800,
+          "source": "com.toshcompany.studio.camera-mirror-sheet.png",
+          "width": 1172,
+          "height": 504,
           "contentType": "image/png"
         }
       ],
@@ -3252,7 +3236,7 @@
         "version": "1.0.0",
         "releaseNotes": "Mirror your camera and work on images from the notch",
         "artifact": {
-          "digest": "2fcdf69baa9b70a3ac00f8cd28d1f1075dfdc95260a4d7c08d97c3c2cf493c90",
+          "digest": "e39b70ba0c994df88b5e6af3d927b5f9a2c4a225a23386f0235727ee012952fa",
           "objectKey": "widgets/StudioBridge/dist/StudioBridge.notchbridge",
           "sizeBytes": 2878853,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -3355,31 +3339,13 @@
           "style": "smoked glass ring, green accent, red when low. Adding this widget enables the battery live activity in the notch."
         },
         {
-          "id": "com.toshcompany.system.battery-strip",
-          "title": "Battery Strip",
+          "id": "com.toshcompany.system.cpu-ram",
+          "title": "CPU and RAM",
           "sizes": [
-            "compact",
-            "wide"
-          ],
-          "style": "smoked glass segmented strip, green accent, red when low"
-        },
-        {
-          "id": "com.toshcompany.system.battery-detail",
-          "title": "Battery Details",
-          "sizes": [
-            "large",
+            "extended",
             "full"
           ],
-          "style": "smoked glass readout with time left, health and cycles, green accent"
-        },
-        {
-          "id": "com.toshcompany.system.devices-batteries",
-          "title": "Device Batteries",
-          "sizes": [
-            "wide",
-            "full"
-          ],
-          "style": "smoked glass ring row for this computer and Bluetooth devices, green accent, red when low. Adding this widget enables the headphone low battery alert in the notch."
+          "style": "smoked glass dual gauges with recent history, indigo and mint accents"
         },
         {
           "id": "com.toshcompany.system.cpu",
@@ -3400,15 +3366,6 @@
           "style": "smoked glass ring with memory history, mint accent. Adding this widget enables the memory live activity in the notch."
         },
         {
-          "id": "com.toshcompany.system.cpu-ram",
-          "title": "CPU and RAM",
-          "sizes": [
-            "extended",
-            "full"
-          ],
-          "style": "smoked glass dual gauges with recent history, indigo and mint accents"
-        },
-        {
           "id": "com.toshcompany.system.top-apps-cpu",
           "title": "Top Apps by CPU",
           "sizes": [
@@ -3418,6 +3375,24 @@
           "style": "smoked glass ranked list with app icons, orange accent"
         },
         {
+          "id": "com.toshcompany.system.battery-detail",
+          "title": "Battery Details",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "smoked glass readout with time left, health and cycles, green accent"
+        },
+        {
+          "id": "com.toshcompany.system.devices-batteries",
+          "title": "Device Batteries",
+          "sizes": [
+            "wide",
+            "full"
+          ],
+          "style": "smoked glass ring row for this computer and Bluetooth devices, green accent, red when low. Adding this widget enables the headphone low battery alert in the notch."
+        },
+        {
           "id": "com.toshcompany.system.top-apps-memory",
           "title": "Top Apps by Memory",
           "sizes": [
@@ -3425,6 +3400,15 @@
             "grand"
           ],
           "style": "smoked glass ranked list with app icons, blue accent"
+        },
+        {
+          "id": "com.toshcompany.system.battery-strip",
+          "title": "Battery Strip",
+          "sizes": [
+            "compact",
+            "wide"
+          ],
+          "style": "smoked glass segmented strip, green accent, red when low"
         },
         {
           "id": "com.toshcompany.system.memory-pressure",
@@ -3448,29 +3432,29 @@
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.system/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 2322,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.system/shot-2.png",
           "source": "com.toshcompany.system.battery-ring-sheet.png",
           "width": 752,
           "height": 504,
           "contentType": "image/png"
         },
         {
+          "path": "/assets/tosh/tosh.system/shot-2.png",
+          "source": "com.toshcompany.system.cpu-ram-sheet.png",
+          "width": 1552,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
           "path": "/assets/tosh/tosh.system/shot-3.png",
-          "source": "com.toshcompany.system.battery-strip-sheet.png",
-          "width": 1348,
-          "height": 356,
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 2322,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.system/shot-4.png",
-          "source": "com.toshcompany.system.battery-detail-sheet.png",
-          "width": 1348,
+          "source": "com.toshcompany.system.cpu-sheet.png",
+          "width": 940,
           "height": 504,
           "contentType": "image/png"
         }
@@ -3484,7 +3468,7 @@
         "version": "1.0.0",
         "releaseNotes": "Battery, CPU, memory, thermal and top-app widgets for your computer",
         "artifact": {
-          "digest": "7cb90c2fc41afcd55a1f5ba0786308dbe30d27c111afc7657c53d2244d84bbc1",
+          "digest": "c5f32692e4b372fbebf8570f38ca5cc8e8494ac954bf41c3ae7b4f3aca4ac56d",
           "objectKey": "widgets/SystemBridge/dist/SystemBridge.notchbridge",
           "sizeBytes": 2853563,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -3617,23 +3601,23 @@
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.terminal/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 648,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.terminal/shot-2.png",
           "source": "com.toshcompany.terminal.terminal-sheet.png",
           "width": 1756,
           "height": 800,
           "contentType": "image/png"
         },
         {
-          "path": "/assets/tosh/tosh.terminal/shot-3.png",
+          "path": "/assets/tosh/tosh.terminal/shot-2.png",
           "source": "com.toshcompany.terminal.compact-sheet.png",
           "width": 912,
           "height": 356,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.terminal/shot-3.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 648,
           "contentType": "image/png"
         },
         {
@@ -3820,6 +3804,75 @@
           "style": "steel watch with an octagonal bezel, visible screws, a waffle dial and a date window; the tall card adds the code and the date"
         },
         {
+          "id": "com.toshcompany.time-clocks.liquid-glass-clock",
+          "title": "Glass Clock",
+          "sizes": [
+            "large",
+            "full"
+          ],
+          "style": "translucent glass dial with a large time"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.flip-clock",
+          "title": "Flip Clock",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "split-flap tiles for hours and minutes"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.analog-lines",
+          "title": "Analog Lines",
+          "sizes": [
+            "half",
+            "large",
+            "tall",
+            "grand"
+          ],
+          "style": "round dial with bold diagonal hatching, large numerals at three and nine, a time and weekday line on the larger cards, and a red seconds hand"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.clock-wide",
+          "title": "Wide Clock",
+          "sizes": [
+            "wide",
+            "extended",
+            "full"
+          ],
+          "style": "wide rounded dial with a tick ring around the edge, big grey hour and minute numerals and a red seconds hand"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.digital-stacked",
+          "title": "Digital Stacked",
+          "sizes": [
+            "half",
+            "large",
+            "tall"
+          ],
+          "style": "hours stacked over minutes in heavy silver digits, with the lower row fading like a reflection"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.dual-time",
+          "title": "World Clock",
+          "sizes": [
+            "large",
+            "full",
+            "grand"
+          ],
+          "style": "round dials for your place and up to three more cities, in several styles; the Chunky style has number font, gradient and direction choices"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.digital-tall",
+          "title": "Digital Tall",
+          "sizes": [
+            "large",
+            "extended",
+            "tall"
+          ],
+          "style": "tall condensed digits in a metal gradient with a two-dot colon; the tall card stacks hours over minutes"
+        },
+        {
           "id": "com.toshcompany.time-clocks.analog-classic",
           "title": "Classic Clock",
           "sizes": [
@@ -3837,26 +3890,6 @@
             "large"
           ],
           "style": "plain ring dial with hands and no numerals"
-        },
-        {
-          "id": "com.toshcompany.time-clocks.analog-lines",
-          "title": "Analog Lines",
-          "sizes": [
-            "half",
-            "large",
-            "tall",
-            "grand"
-          ],
-          "style": "round dial with bold diagonal hatching, large numerals at three and nine, a time and weekday line on the larger cards, and a red seconds hand"
-        },
-        {
-          "id": "com.toshcompany.time-clocks.liquid-glass-clock",
-          "title": "Glass Clock",
-          "sizes": [
-            "large",
-            "full"
-          ],
-          "style": "translucent glass dial with a large time"
         },
         {
           "id": "com.toshcompany.time-clocks.digital-big",
@@ -3878,71 +3911,13 @@
           "style": "digits inside a tick-marked ring with an optional date"
         },
         {
-          "id": "com.toshcompany.time-clocks.digital-tall",
-          "title": "Digital Tall",
-          "sizes": [
-            "large",
-            "extended",
-            "tall"
-          ],
-          "style": "tall condensed digits in a metal gradient with a two-dot colon; the tall card stacks hours over minutes"
-        },
-        {
-          "id": "com.toshcompany.time-clocks.digital-stacked",
-          "title": "Digital Stacked",
-          "sizes": [
-            "half",
-            "large",
-            "tall"
-          ],
-          "style": "hours stacked over minutes in heavy silver digits, with the lower row fading like a reflection"
-        },
-        {
-          "id": "com.toshcompany.time-clocks.clock-wide",
-          "title": "Wide Clock",
-          "sizes": [
-            "wide",
-            "extended",
-            "full"
-          ],
-          "style": "wide rounded dial with a tick ring around the edge, big grey hour and minute numerals and a red seconds hand"
-        },
-        {
-          "id": "com.toshcompany.time-clocks.flip-clock",
-          "title": "Flip Clock",
+          "id": "com.toshcompany.time-clocks.sunrise-clock",
+          "title": "Sunrise",
           "sizes": [
             "compact",
             "large"
           ],
-          "style": "split-flap tiles for hours and minutes"
-        },
-        {
-          "id": "com.toshcompany.time-clocks.date-tile",
-          "title": "Date Tile",
-          "sizes": [
-            "half",
-            "large"
-          ],
-          "style": "calendar tile with a day-name band and a large day number"
-        },
-        {
-          "id": "com.toshcompany.time-clocks.dual-time",
-          "title": "World Clock",
-          "sizes": [
-            "large",
-            "full",
-            "grand"
-          ],
-          "style": "round dials for your place and up to three more cities, in several styles; the Chunky style has number font, gradient and direction choices"
-        },
-        {
-          "id": "com.toshcompany.time-clocks.time-strip",
-          "title": "Time Strip",
-          "sizes": [
-            "wide",
-            "large"
-          ],
-          "style": "a row or a list of zones, each with code and time"
+          "style": "local time with sunrise and sunset for a place you set or your current location"
         },
         {
           "id": "com.toshcompany.time-clocks.period-progress",
@@ -3955,13 +3930,22 @@
           "style": "progress ring for the day, week, month or year"
         },
         {
-          "id": "com.toshcompany.time-clocks.sunrise-clock",
-          "title": "Sunrise",
+          "id": "com.toshcompany.time-clocks.date-tile",
+          "title": "Date Tile",
           "sizes": [
-            "compact",
+            "half",
             "large"
           ],
-          "style": "local time with sunrise and sunset for a place you set or your current location"
+          "style": "calendar tile with a day-name band and a large day number"
+        },
+        {
+          "id": "com.toshcompany.time-clocks.time-strip",
+          "title": "Time Strip",
+          "sizes": [
+            "wide",
+            "large"
+          ],
+          "style": "a row or a list of zones, each with code and time"
         },
         {
           "id": "com.toshcompany.time-clocks.countdown",
@@ -4013,7 +3997,7 @@
         "version": "1.0.0",
         "releaseNotes": "Analog, digital, word, date and world clocks, plus a collection of watches, for the notch",
         "artifact": {
-          "digest": "fdf0458eb7c4cf715919beaccbc49980f202686be78f0b663419020e5d69c916",
+          "digest": "1510c1765f953aad9d03b7fbddb154bd0b3b9cbed90bb294aad237c429df51c3",
           "objectKey": "widgets/TimeClocksBridge/dist/TimeClocksBridge.notchbridge",
           "sizeBytes": 2939201,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -4086,6 +4070,14 @@
       ],
       "widgets": [
         {
+          "id": "com.toshcompany.time-world.liquid-glass-world",
+          "title": "Liquid Glass World",
+          "sizes": [
+            "full"
+          ],
+          "style": "full-bleed dotted world map with a big local time and glass chips for your cities; tap a chip for its details"
+        },
+        {
           "id": "com.toshcompany.time-world.world-sun-map",
           "title": "Sun Map",
           "sizes": [
@@ -4095,22 +4087,22 @@
           "style": "dotted world map with a glowing sun, the day and night line, your place and your city times; dots, glass, solid and outline map styles; tap a city for its details"
         },
         {
-          "id": "com.toshcompany.time-world.liquid-glass-world",
-          "title": "Liquid Glass World",
+          "id": "com.toshcompany.time-world.daylight-length",
+          "title": "Daylight",
           "sizes": [
-            "full"
+            "half",
+            "large"
           ],
-          "style": "full-bleed dotted world map with a big local time and glass chips for your cities; tap a chip for its details"
+          "style": "hours of daylight today and the change from yesterday"
         },
         {
-          "id": "com.toshcompany.time-world.my-location-time",
-          "title": "My Location Time",
+          "id": "com.toshcompany.time-world.sun-arc",
+          "title": "Sun Arc",
           "sizes": [
-            "compact",
             "large",
-            "wide"
+            "full"
           ],
-          "style": "your local time with the next sunrise or sunset; optional sunset Live Activity"
+          "style": "today's sun path from sunrise to sunset with the sun's position now"
         },
         {
           "id": "com.toshcompany.time-world.world-clock",
@@ -4132,22 +4124,23 @@
           "style": "hourly daylight bars for your place and two cities on one clock"
         },
         {
-          "id": "com.toshcompany.time-world.sun-arc",
-          "title": "Sun Arc",
+          "id": "com.toshcompany.time-world.meeting-overlap",
+          "title": "Meeting Overlap",
           "sizes": [
-            "large",
+            "wide",
             "full"
           ],
-          "style": "today's sun path from sunrise to sunset with the sun's position now"
+          "style": "working-hour windows that three cities share, with the next shared slot"
         },
         {
-          "id": "com.toshcompany.time-world.daylight-length",
-          "title": "Daylight",
+          "id": "com.toshcompany.time-world.my-location-time",
+          "title": "My Location Time",
           "sizes": [
-            "half",
-            "large"
+            "compact",
+            "large",
+            "wide"
           ],
-          "style": "hours of daylight today and the change from yesterday"
+          "style": "your local time with the next sunrise or sunset; optional sunset Live Activity"
         },
         {
           "id": "com.toshcompany.time-world.time-difference",
@@ -4157,23 +4150,14 @@
             "wide"
           ],
           "style": "the hour difference between two cities"
-        },
-        {
-          "id": "com.toshcompany.time-world.meeting-overlap",
-          "title": "Meeting Overlap",
-          "sizes": [
-            "wide",
-            "full"
-          ],
-          "style": "working-hour windows that three cities share, with the next shared slot"
         }
       ],
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.time-world/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 648,
+          "source": "com.toshcompany.time-world.liquid-glass-world-sheet.png",
+          "width": 912,
+          "height": 504,
           "contentType": "image/png"
         },
         {
@@ -4185,15 +4169,15 @@
         },
         {
           "path": "/assets/tosh/tosh.time-world/shot-3.png",
-          "source": "com.toshcompany.time-world.liquid-glass-world-sheet.png",
-          "width": 912,
-          "height": 504,
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 648,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.time-world/shot-4.png",
-          "source": "com.toshcompany.time-world.my-location-time-sheet.png",
-          "width": 1784,
+          "source": "com.toshcompany.time-world.daylight-length-sheet.png",
+          "width": 752,
           "height": 504,
           "contentType": "image/png"
         }
@@ -4207,7 +4191,7 @@
         "version": "1.0.0",
         "releaseNotes": "World clocks, sun position and the day and night line for your notch and desktop",
         "artifact": {
-          "digest": "cdc02725cb701ef9a3e8f01c85621f90925a9e3c9b2039b82e30884b061fe506",
+          "digest": "07204d1de15874dab59e8ce63aa00f78a0e1bbfd15a32d8f8d4282db1a941128",
           "objectKey": "widgets/TimeWorldBridge/dist/TimeWorldBridge.notchbridge",
           "sizeBytes": 2355769,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -4286,12 +4270,13 @@
           "style": "round checkmarks, one accent, default 2x2, plus button to add a task"
         },
         {
-          "id": "com.toshcompany.todo.compact",
-          "title": "Todo Compact",
+          "id": "com.toshcompany.todo.weekly",
+          "title": "Weekly Progress",
           "sizes": [
-            "compact"
+            "extended",
+            "wide"
           ],
-          "style": "open count with the next task, round checkmark accent"
+          "style": "seven day bar chart of tasks completed, one accent"
         },
         {
           "id": "com.toshcompany.todo.ring",
@@ -4300,6 +4285,23 @@
             "half"
           ],
           "style": "progress ring of tasks done today"
+        },
+        {
+          "id": "com.toshcompany.todo.focus",
+          "title": "Focus Task",
+          "sizes": [
+            "large"
+          ],
+          "style": "one chosen task with its due time and a round checkmark"
+        },
+        {
+          "id": "com.toshcompany.todo.full",
+          "title": "Todo Full",
+          "sizes": [
+            "full",
+            "grand"
+          ],
+          "style": "all, today, later and done chips with counts, round checkmarks, plus button to add a task; the tallest size adds search and card rows"
         },
         {
           "id": "com.toshcompany.todo.nextup",
@@ -4318,52 +4320,34 @@
           "style": "single line of the next open tasks with round checkmarks"
         },
         {
-          "id": "com.toshcompany.todo.full",
-          "title": "Todo Full",
+          "id": "com.toshcompany.todo.compact",
+          "title": "Todo Compact",
           "sizes": [
-            "full",
-            "grand"
+            "compact"
           ],
-          "style": "all, today, later and done chips with counts, round checkmarks, plus button to add a task; the tallest size adds search and card rows"
-        },
-        {
-          "id": "com.toshcompany.todo.focus",
-          "title": "Focus Task",
-          "sizes": [
-            "large"
-          ],
-          "style": "one chosen task with its due time and a round checkmark"
-        },
-        {
-          "id": "com.toshcompany.todo.weekly",
-          "title": "Weekly Progress",
-          "sizes": [
-            "extended",
-            "wide"
-          ],
-          "style": "seven day bar chart of tasks completed, one accent"
+          "style": "open count with the next task, round checkmark accent"
         }
       ],
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.todo/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 1196,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.todo/shot-2.png",
           "source": "com.toshcompany.todo.list-sheet.png",
           "width": 1144,
           "height": 504,
           "contentType": "image/png"
         },
         {
+          "path": "/assets/tosh/tosh.todo/shot-2.png",
+          "source": "com.toshcompany.todo.weekly-sheet.png",
+          "width": 1552,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
           "path": "/assets/tosh/tosh.todo/shot-3.png",
-          "source": "com.toshcompany.todo.compact-sheet.png",
-          "width": 752,
-          "height": 356,
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 1196,
           "contentType": "image/png"
         },
         {
@@ -4383,7 +4367,7 @@
         "version": "1.0.0",
         "releaseNotes": "Your tasks on the desktop, one tap away in the notch",
         "artifact": {
-          "digest": "34603db1616a5f996612565c4a84a4b7a5e7d3a966a81794744f58407066c09a",
+          "digest": "9a7a5cb257f79148aa9d2afad7379ee03e16ae051372972cbabcb91dc4bc7071",
           "objectKey": "widgets/TodoBridge/dist/TodoBridge.notchbridge",
           "sizeBytes": 2715588,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -4488,6 +4472,15 @@
       ],
       "widgets": [
         {
+          "id": "com.toshcompany.transfers.download-speed",
+          "title": "Download Speed",
+          "sizes": [
+            "half",
+            "large"
+          ],
+          "style": "glass card, blue speed value and a history area chart"
+        },
+        {
           "id": "com.toshcompany.transfers.downloads-now",
           "title": "Downloads Now",
           "sizes": [
@@ -4507,23 +4500,6 @@
           "style": "glass card, picture thumbnails or file glyphs with names, sizes and ages"
         },
         {
-          "id": "com.toshcompany.transfers.latest-download",
-          "title": "Latest Download",
-          "sizes": [
-            "half"
-          ],
-          "style": "glass card, newest file with a picture thumbnail or file glyph, tap reveals it in the folder"
-        },
-        {
-          "id": "com.toshcompany.transfers.download-speed",
-          "title": "Download Speed",
-          "sizes": [
-            "half",
-            "large"
-          ],
-          "style": "glass card, blue speed value and a history area chart"
-        },
-        {
           "id": "com.toshcompany.transfers.folder-storage",
           "title": "Folder Storage",
           "sizes": [
@@ -4533,12 +4509,13 @@
           "style": "glass card, segmented bar by file type"
         },
         {
-          "id": "com.toshcompany.transfers.summary",
-          "title": "Summary",
+          "id": "com.toshcompany.transfers.airdrop-recent",
+          "title": "Nearby Recent",
           "sizes": [
-            "wide"
+            "large",
+            "full"
           ],
-          "style": "glass strip, four figures in a row"
+          "style": "glass card, receive outcomes with times"
         },
         {
           "id": "com.toshcompany.transfers.airdrop-status",
@@ -4550,21 +4527,28 @@
           "style": "glass capsule, blue nearby glyph and receive state"
         },
         {
-          "id": "com.toshcompany.transfers.airdrop-recent",
-          "title": "Nearby Recent",
+          "id": "com.toshcompany.transfers.summary",
+          "title": "Summary",
           "sizes": [
-            "large",
-            "full"
+            "wide"
           ],
-          "style": "glass card, receive outcomes with times"
+          "style": "glass strip, four figures in a row"
+        },
+        {
+          "id": "com.toshcompany.transfers.latest-download",
+          "title": "Latest Download",
+          "sizes": [
+            "half"
+          ],
+          "style": "glass card, newest file with a picture thumbnail or file glyph, tap reveals it in the folder"
         }
       ],
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.transfers/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 1264,
+          "source": "com.toshcompany.transfers.download-speed-sheet.png",
+          "width": 752,
+          "height": 504,
           "contentType": "image/png"
         },
         {
@@ -4576,16 +4560,16 @@
         },
         {
           "path": "/assets/tosh/tosh.transfers/shot-3.png",
-          "source": "com.toshcompany.transfers.recent-downloads-sheet.png",
-          "width": 1144,
-          "height": 504,
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 1264,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.transfers/shot-4.png",
-          "source": "com.toshcompany.transfers.latest-download-sheet.png",
-          "width": 752,
-          "height": 356,
+          "source": "com.toshcompany.transfers.recent-downloads-sheet.png",
+          "width": 1144,
+          "height": 504,
           "contentType": "image/png"
         }
       ],
@@ -4598,7 +4582,7 @@
         "version": "1.0.0",
         "releaseNotes": "Downloads, transfer speed, folder storage and nearby transfers in the notch",
         "artifact": {
-          "digest": "e136ea6bc66e91d71896418e44362976e918f7f4bf82bef7daf67d24b420013d",
+          "digest": "cda566b3438a2ff3c3f666f8f2828e1a8fe5495ea35bacccc6def152e7743073",
           "objectKey": "widgets/TransfersBridge/dist/TransfersBridge.notchbridge",
           "sizeBytes": 2908283,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -4737,22 +4721,20 @@
           "style": "scene with a large temperature beside its condition icon, the condition and the high and low; full adds a header row, a divider and six hourly cells"
         },
         {
-          "id": "com.toshcompany.weather.minimal",
-          "title": "Temperature",
+          "id": "com.toshcompany.weather.rainglass",
+          "title": "Rain Glass",
           "sizes": [
-            "half",
-            "compact"
+            "extended"
           ],
-          "style": "one sentence of bright and dim words with the temperature, the condition and, at 2x1, the place"
+          "style": "rain outlook in one sentence with the temperature top right, wind and humidity, and a row of the next hours"
         },
         {
-          "id": "com.toshcompany.weather.hourly",
-          "title": "Hourly Forecast",
+          "id": "com.toshcompany.weather.frosted",
+          "title": "Frosted",
           "sizes": [
-            "compact",
-            "wide"
+            "large"
           ],
-          "style": "glass capsules, one per hour with the first lifted; 2x1 shows four and 4x1 shows eight"
+          "style": "light frosted card with the place, a large temperature in front of a big condition icon, and wind, humidity and rain chance along the bottom"
         },
         {
           "id": "com.toshcompany.weather.daily",
@@ -4765,14 +4747,29 @@
           "style": "tall glass capsules with the day, a color icon, the high and the low and today lifted; 3x2 shows five and 4x2 shows seven; 1x2 lists five days with today in a soft capsule"
         },
         {
-          "id": "com.toshcompany.weather.precipitation",
-          "title": "Precipitation",
+          "id": "com.toshcompany.weather.seasonal",
+          "title": "Season Dial",
           "sizes": [
-            "compact",
-            "large",
-            "extended"
+            "large"
           ],
-          "style": "one sentence about the next two hours of rain with dim bars below, one per quarter hour"
+          "style": "centred season name over a dial of ticks, a needle at the year's progress and the temperature in the centre, glowing warmer as it heats"
+        },
+        {
+          "id": "com.toshcompany.weather.stripes",
+          "title": "Stripes",
+          "sizes": [
+            "large"
+          ],
+          "style": "black tile with white and amber streaks across the top, the condition and the temperature in the bottom corner"
+        },
+        {
+          "id": "com.toshcompany.weather.glow",
+          "title": "Glow",
+          "sizes": [
+            "extended",
+            "full"
+          ],
+          "style": "dark card with a large temperature, the condition, high and low, and a glow along the bottom that turns from blue when cold to red when hot"
         },
         {
           "id": "com.toshcompany.weather.wind",
@@ -4784,14 +4781,6 @@
           "style": "2x1 is one sentence with a turning arrow, the speed, the compass point and the gusts; 2x2 is a compass dial with the speed in its centre and a needle on the wind direction"
         },
         {
-          "id": "com.toshcompany.weather.details",
-          "title": "Conditions",
-          "sizes": [
-            "large"
-          ],
-          "style": "card with the temperature and its high and low, then four readings: feels like, humidity, clouds and air quality"
-        },
-        {
           "id": "com.toshcompany.weather.uv",
           "title": "UV Index",
           "sizes": [
@@ -4799,6 +4788,31 @@
             "large"
           ],
           "style": "ring for the UV index in its category color; 2x2 adds a sentence with the level, when it changes and today's peak"
+        },
+        {
+          "id": "com.toshcompany.weather.sun",
+          "title": "Sun",
+          "sizes": [
+            "large"
+          ],
+          "style": "sunrise time in large type, a sun arc with the sun's position now and the sunset time"
+        },
+        {
+          "id": "com.toshcompany.weather.month",
+          "title": "Month",
+          "sizes": [
+            "grand"
+          ],
+          "style": "grid of dots for the month, one per day, colored by that day's condition, with weekday names across the top and today's dot glowing"
+        },
+        {
+          "id": "com.toshcompany.weather.hourly",
+          "title": "Hourly Forecast",
+          "sizes": [
+            "compact",
+            "wide"
+          ],
+          "style": "glass capsules, one per hour with the first lifted; 2x1 shows four and 4x1 shows eight"
         },
         {
           "id": "com.toshcompany.weather.airquality",
@@ -4810,6 +4824,24 @@
           "style": "ring for the air quality index beside a short sentence; 2x2 adds four pollutant readings"
         },
         {
+          "id": "com.toshcompany.weather.details",
+          "title": "Conditions",
+          "sizes": [
+            "large"
+          ],
+          "style": "card with the temperature and its high and low, then four readings: feels like, humidity, clouds and air quality"
+        },
+        {
+          "id": "com.toshcompany.weather.precipitation",
+          "title": "Precipitation",
+          "sizes": [
+            "compact",
+            "large",
+            "extended"
+          ],
+          "style": "one sentence about the next two hours of rain with dim bars below, one per quarter hour"
+        },
+        {
           "id": "com.toshcompany.weather.pressure",
           "title": "Pressure",
           "sizes": [
@@ -4819,20 +4851,12 @@
           "style": "24 hour pressure sparkline and trend; 2x2 draws a line with the last point highlighted"
         },
         {
-          "id": "com.toshcompany.weather.visibility",
-          "title": "Visibility",
-          "sizes": [
-            "half"
-          ],
-          "style": "one sentence with the visibility distance"
-        },
-        {
-          "id": "com.toshcompany.weather.sun",
-          "title": "Sun",
+          "id": "com.toshcompany.weather.daylight",
+          "title": "Daylight",
           "sizes": [
             "large"
           ],
-          "style": "sunrise time in large type, a sun arc with the sun's position now and the sunset time"
+          "style": "day progress bar with a sun marker between sunrise and sunset, the temperature, humidity and the sunrise time"
         },
         {
           "id": "com.toshcompany.weather.cities",
@@ -4853,90 +4877,50 @@
           "style": "plain sentences of bright and dim words: the sky until it changes and what to bring; 2x2 reads like 17 degrees now in the place, feels like, then the rain outlook with a symbol"
         },
         {
-          "id": "com.toshcompany.weather.glow",
-          "title": "Glow",
+          "id": "com.toshcompany.weather.minimal",
+          "title": "Temperature",
           "sizes": [
-            "extended",
-            "full"
+            "half",
+            "compact"
           ],
-          "style": "dark card with a large temperature, the condition, high and low, and a glow along the bottom that turns from blue when cold to red when hot"
+          "style": "one sentence of bright and dim words with the temperature, the condition and, at 2x1, the place"
         },
         {
-          "id": "com.toshcompany.weather.daylight",
-          "title": "Daylight",
+          "id": "com.toshcompany.weather.visibility",
+          "title": "Visibility",
           "sizes": [
-            "large"
+            "half"
           ],
-          "style": "day progress bar with a sun marker between sunrise and sunset, the temperature, humidity and the sunrise time"
-        },
-        {
-          "id": "com.toshcompany.weather.month",
-          "title": "Month",
-          "sizes": [
-            "grand"
-          ],
-          "style": "grid of dots for the month, one per day, colored by that day's condition, with weekday names across the top and today's dot glowing"
-        },
-        {
-          "id": "com.toshcompany.weather.rainglass",
-          "title": "Rain Glass",
-          "sizes": [
-            "extended"
-          ],
-          "style": "rain outlook in one sentence with the temperature top right, wind and humidity, and a row of the next hours"
-        },
-        {
-          "id": "com.toshcompany.weather.frosted",
-          "title": "Frosted",
-          "sizes": [
-            "large"
-          ],
-          "style": "light frosted card with the place, a large temperature in front of a big condition icon, and wind, humidity and rain chance along the bottom"
-        },
-        {
-          "id": "com.toshcompany.weather.stripes",
-          "title": "Stripes",
-          "sizes": [
-            "large"
-          ],
-          "style": "black tile with white and amber streaks across the top, the condition and the temperature in the bottom corner"
-        },
-        {
-          "id": "com.toshcompany.weather.seasonal",
-          "title": "Season Dial",
-          "sizes": [
-            "large"
-          ],
-          "style": "centred season name over a dial of ticks, a needle at the year's progress and the temperature in the centre, glowing warmer as it heats"
+          "style": "one sentence with the visibility distance"
         }
       ],
       "screenshots": [
         {
           "path": "/assets/tosh/tosh.weather/shot-1.png",
-          "source": "live-activities.png",
-          "width": 1072,
-          "height": 1250,
-          "contentType": "image/png"
-        },
-        {
-          "path": "/assets/tosh/tosh.weather/shot-2.png",
           "source": "com.toshcompany.weather.current-sheet.png",
           "width": 1078,
           "height": 403,
           "contentType": "image/png"
         },
         {
-          "path": "/assets/tosh/tosh.weather/shot-3.png",
-          "source": "com.toshcompany.weather.minimal-sheet.png",
+          "path": "/assets/tosh/tosh.weather/shot-2.png",
+          "source": "com.toshcompany.weather.rainglass-sheet.png",
           "width": 752,
-          "height": 356,
+          "height": 504,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/assets/tosh/tosh.weather/shot-3.png",
+          "source": "live-activities.png",
+          "width": 1072,
+          "height": 1250,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.weather/shot-4.png",
-          "source": "com.toshcompany.weather.hourly-sheet.png",
-          "width": 1348,
-          "height": 356,
+          "source": "com.toshcompany.weather.frosted-sheet.png",
+          "width": 752,
+          "height": 504,
           "contentType": "image/png"
         }
       ],
@@ -4949,7 +4933,7 @@
         "version": "1.0.0",
         "releaseNotes": "Live weather for the notch and your desktop: conditions, forecasts, air quality, sun path and rain alerts",
         "artifact": {
-          "digest": "729b960133982fa2051324b863e744f1958d944ca8710c012e79bb781c1b53e3",
+          "digest": "002e9bcf2126678b3b1cc1d1607fa355b6b9092c14dc83dc375aa710e6059322",
           "objectKey": "widgets/WeatherBridge/dist/WeatherBridge.notchbridge",
           "sizeBytes": 3406176,
           "contentType": "application/vnd.tosh.notchbridge",
@@ -5039,15 +5023,6 @@
           "style": "a dot for each day of the year in a grid, with the elapsed days bright, today glowing and the future days dim, the year and percent on top and the date at the bottom"
         },
         {
-          "id": "com.toshcompany.year.month-dots",
-          "title": "Month Dots",
-          "sizes": [
-            "compact",
-            "large"
-          ],
-          "style": "a dot for each day of the current month, with the elapsed days bright and the future days dim; the large card adds a week grid and the days left"
-        },
-        {
           "id": "com.toshcompany.year.days-left",
           "title": "Days Left",
           "sizes": [
@@ -5056,6 +5031,15 @@
             "large"
           ],
           "style": "a big numeral with the days left in the year, with a progress bar on the large card"
+        },
+        {
+          "id": "com.toshcompany.year.month-dots",
+          "title": "Month Dots",
+          "sizes": [
+            "compact",
+            "large"
+          ],
+          "style": "a dot for each day of the current month, with the elapsed days bright and the future days dim; the large card adds a week grid and the days left"
         },
         {
           "id": "com.toshcompany.year.year-weeks",
@@ -5077,15 +5061,15 @@
         },
         {
           "path": "/assets/tosh/tosh.year-progress/shot-2.png",
-          "source": "com.toshcompany.year.month-dots-sheet.png",
-          "width": 940,
+          "source": "com.toshcompany.year.days-left-sheet.png",
+          "width": 1172,
           "height": 504,
           "contentType": "image/png"
         },
         {
           "path": "/assets/tosh/tosh.year-progress/shot-3.png",
-          "source": "com.toshcompany.year.days-left-sheet.png",
-          "width": 1172,
+          "source": "com.toshcompany.year.month-dots-sheet.png",
+          "width": 940,
           "height": 504,
           "contentType": "image/png"
         },
@@ -5106,7 +5090,7 @@
         "version": "1.0.0",
         "releaseNotes": "The year, the month and the week as a field of dots, with the days left at a glance",
         "artifact": {
-          "digest": "3f34920f511e0c0678fda32a414cfa089bc3b2872e744f1ce6346d1d0d16e3d5",
+          "digest": "78a2833859014027a7feb937feea989ffaae1b14fd51fce0f3ffbdad765c0ade",
           "objectKey": "widgets/YearBridge/dist/YearBridge.notchbridge",
           "sizeBytes": 2360733,
           "contentType": "application/vnd.tosh.notchbridge",
